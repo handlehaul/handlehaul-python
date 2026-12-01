@@ -1,0 +1,102 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "handlehaul"
+version = "0.1.0"
+description = "Official Python client for the HandleHaul API: public Instagram and TikTok data as JSON. Profiles, newest-first followers and following, posts, reels, stories, comments, TikTok videos, transcripts and search."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "HandleHaul (Oxynlabs, LLC)", email = "support@handlehaul.com" }]
+keywords = [
+  "handlehaul",
+  "instagram",
+  "tiktok",
+  "instagram api",
+  "tiktok api",
+  "instagram followers api",
+  "instagram following api",
+  "tiktok followers api",
+  "tiktok transcript",
+  "instagram scraper",
+  "tiktok scraper",
+  "scraper",
+  "scraping api",
+  "social media api",
+  "public data",
+  "newest first",
+  "mcp",
+  "httpx",
+  "asyncio",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Framework :: AsyncIO",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = ["httpx>=0.23,<1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-asyncio>=0.21", "respx>=0.20", "mypy>=1.8", "ruff>=0.5"]
+
+[project.urls]
+Homepage = "https://handlehaul.com"
+Documentation = "https://api.handlehaul.com/docs"
+Repository = "https://github.com/handlehaul/handlehaul-python"
+Issues = "https://github.com/handlehaul/handlehaul-python/issues"
+Changelog = "https://github.com/handlehaul/handlehaul-python/blob/main/CHANGELOG.md"
+Pricing = "https://api.handlehaul.com/pricing"
+"OpenAPI" = "https://api.handlehaul.com/openapi.json"
+"MCP server" = "https://api.handlehaul.com/docs/mcp"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/handlehaul"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/handlehaul",
+  "tests",
+  "examples",
+  "scripts",
+  "README.md",
+  "CHANGELOG.md",
+  "LICENSE",
+  "AGENTS.md",
+  "llms.txt",
+  "pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E501"]
+
+[tool.mypy]
+# mypy itself needs 3.10+ as a target; CI runs the tests on 3.9 for runtime compatibility.
+python_version = "3.10"
+strict = true
+files = ["src/handlehaul"]

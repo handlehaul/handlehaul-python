@@ -1,0 +1,33 @@
+# handlehaul (PyPI)
+
+> Official Python client for the HandleHaul API: public Instagram and TikTok data as JSON. Instagram profiles, followers and following in real newest-first order, posts, reels, stories, comments, hashtags, places, audio and search; TikTok profiles, posts, followers, comments, transcripts, music, hashtags and search. Sync (`HandleHaul`) and async (`AsyncHandleHaul`), httpx, Python 3.9+, fully typed.
+
+Install: `pip install handlehaul`. Auth: API key in the `HANDLEHAUL_API_KEY` environment variable (server-side only). `kd_test_` keys return sample data and are free.
+
+```python
+from handlehaul import HandleHaul
+hh = HandleHaul()
+page = hh.instagram.following("natgeo")  # page.data[0] = most recent follow
+for user in hh.instagram.followers.iterate("natgeo", limit=100):
+    print(user["username"])
+videos = hh.tiktok.posts("tiktok").data
+```
+
+## Docs
+
+- [README](https://github.com/handlehaul/handlehaul-python#readme): install, quickstart, Instagram, TikTok, async, pagination, errors, all methods
+- [AGENTS.md](https://github.com/handlehaul/handlehaul-python/blob/main/AGENTS.md): rules for coding agents
+- [HandleHaul API docs](https://api.handlehaul.com/docs)
+- [OpenAPI 3.1](https://api.handlehaul.com/openapi.json)
+- [All API docs as one file](https://api.handlehaul.com/llms-full.txt)
+- [Errors](https://api.handlehaul.com/docs/errors.md)
+- [Pricing](https://api.handlehaul.com/pricing): 1 credit per successful call; failed calls and cache hits are free
+- [MCP server](https://api.handlehaul.com/docs/mcp)
+
+## Examples
+
+- [Recent follows of an Instagram user](https://github.com/handlehaul/handlehaul-python/blob/main/examples/recent_follows.py)
+- [New followers since the last run](https://github.com/handlehaul/handlehaul-python/blob/main/examples/new_followers_diff.py)
+- [Export following to CSV](https://github.com/handlehaul/handlehaul-python/blob/main/examples/export_following_csv.py)
+- [TikTok video transcripts](https://github.com/handlehaul/handlehaul-python/blob/main/examples/tiktok_transcripts.py)
+- [FastAPI endpoint](https://github.com/handlehaul/handlehaul-python/blob/main/examples/fastapi_app.py)

@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to this package are documented here. This project follows [Semantic Versioning](https://semver.org/).
+
+## 0.1.0 (2026-12-01)
+
+First release.
+
+- `HandleHaul` (sync) and `AsyncHandleHaul` (async) clients for all 54 HandleHaul API v1 routes, generated from the OpenAPI spec.
+- `hh.instagram`: profiles, newest-first followers and following, posts, reels, tagged, reposts, stories, highlights, account details, related accounts, posts and post stats, comments and replies, likers, hashtags, places, audio, search (users, hashtags, places, audio) and URL resolve.
+- `hh.tiktok`: profiles, posts, reposts, liked, followers, following, playlists, stories, suggested accounts, posts, comments and replies, transcripts (by post or URL), music, hashtags and search.
+- `account()`, `status()` and `get()` for any v1 route.
+- `.iterate()` and `.pages()` on every paginated method (lazy iterators that follow `next_cursor`, with `limit` and `max_pages`).
+- Typed exceptions (`HandleHaulError` and subclasses, including `PrivateAccountError` and `UserNotFoundError`) with `status`, `code`, `request_id`, `retry_after`; `ErrorCode` literal of every API error code.
+- Retries with exponential backoff and jitter on 429/5xx/network errors, honouring `Retry-After`.
+- Per-client and per-call `timeout`; bring your own `httpx` client.
+- `meta.warning` surfaced as `HandleHaulWarning` (or `on_warning`).
+- `py.typed`, `TypedDict` response items. Python 3.9+.
