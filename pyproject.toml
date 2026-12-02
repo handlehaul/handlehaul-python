@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "handlehaul"
-version = "0.1.0"
+version = "0.1.1"
 description = "Official Python client for the HandleHaul API: public Instagram and TikTok data as JSON. Profiles, newest-first followers and following, posts, reels, stories, comments, TikTok videos, transcripts and search."
 readme = "README.md"
 requires-python = ">=3.9"

@@ -88,7 +88,7 @@ class InstagramFollowersMethod(SyncListMethod[FollowItem]):
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
-            f"/users/{seg(user)}/followers",
+            f"/instagram/users/{seg(user)}/followers",
             {"by": by, "strict_order": strict_order, "cursor": cursor, "fresh": fresh},
             timeout,
         )
@@ -200,7 +200,7 @@ class InstagramFollowingMethod(SyncListMethod[FollowItem]):
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
-            f"/users/{seg(user)}/following",
+            f"/instagram/users/{seg(user)}/following",
             {"by": by, "strict_order": strict_order, "cursor": cursor, "fresh": fresh},
             timeout,
         )
@@ -309,7 +309,7 @@ class InstagramPostsMethod(SyncListMethod[Post]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return self._page(f"/users/{seg(user)}/posts", {"by": by, "cursor": cursor, "fresh": fresh}, timeout)
+        return self._page(f"/instagram/users/{seg(user)}/posts", {"by": by, "cursor": cursor, "fresh": fresh}, timeout)
 
     def iterate(
         self,
@@ -388,7 +388,7 @@ class InstagramSearchUsersMethod(SyncListMethod[User]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return self._page("/search/users", {"q": q, "cursor": cursor, "fresh": fresh}, timeout)
+        return self._page("/instagram/search/users", {"q": q, "cursor": cursor, "fresh": fresh}, timeout)
 
     def iterate(
         self,
@@ -475,7 +475,7 @@ class InstagramReelsMethod(SyncListMethod[Media]):
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
-            f"/users/{seg(user)}/reels", {"sort": sort, "by": by, "cursor": cursor, "fresh": fresh}, timeout
+            f"/instagram/users/{seg(user)}/reels", {"sort": sort, "by": by, "cursor": cursor, "fresh": fresh}, timeout
         )
 
     def iterate(
@@ -573,7 +573,7 @@ class InstagramTaggedMethod(SyncListMethod[Media]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return self._page(f"/users/{seg(user)}/tagged", {"by": by, "cursor": cursor, "fresh": fresh}, timeout)
+        return self._page(f"/instagram/users/{seg(user)}/tagged", {"by": by, "cursor": cursor, "fresh": fresh}, timeout)
 
     def iterate(
         self,
@@ -662,7 +662,9 @@ class InstagramRepostsMethod(SyncListMethod[Media]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return self._page(f"/users/{seg(user)}/reposts", {"by": by, "cursor": cursor, "fresh": fresh}, timeout)
+        return self._page(
+            f"/instagram/users/{seg(user)}/reposts", {"by": by, "cursor": cursor, "fresh": fresh}, timeout
+        )
 
     def iterate(
         self,
@@ -751,7 +753,9 @@ class InstagramStoriesMethod(SyncListMethod[Story]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return self._page(f"/users/{seg(user)}/stories", {"by": by, "cursor": cursor, "fresh": fresh}, timeout)
+        return self._page(
+            f"/instagram/users/{seg(user)}/stories", {"by": by, "cursor": cursor, "fresh": fresh}, timeout
+        )
 
     def iterate(
         self,
@@ -840,7 +844,9 @@ class InstagramHighlightsMethod(SyncListMethod[Highlight]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return self._page(f"/users/{seg(user)}/highlights", {"by": by, "cursor": cursor, "fresh": fresh}, timeout)
+        return self._page(
+            f"/instagram/users/{seg(user)}/highlights", {"by": by, "cursor": cursor, "fresh": fresh}, timeout
+        )
 
     def iterate(
         self,
@@ -929,7 +935,9 @@ class InstagramRelatedMethod(SyncListMethod[User]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return self._page(f"/users/{seg(user)}/related", {"by": by, "cursor": cursor, "fresh": fresh}, timeout)
+        return self._page(
+            f"/instagram/users/{seg(user)}/related", {"by": by, "cursor": cursor, "fresh": fresh}, timeout
+        )
 
     def iterate(
         self,
@@ -1017,7 +1025,9 @@ class InstagramPostCommentsMethod(SyncListMethod[Comment]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return self._page(f"/posts/{seg(post)}/comments", {"sort": sort, "cursor": cursor, "fresh": fresh}, timeout)
+        return self._page(
+            f"/instagram/posts/{seg(post)}/comments", {"sort": sort, "cursor": cursor, "fresh": fresh}, timeout
+        )
 
     def iterate(
         self,
@@ -1098,7 +1108,7 @@ class InstagramPostLikersMethod(SyncListMethod[User]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return self._page(f"/posts/{seg(post)}/likers", {"cursor": cursor, "fresh": fresh}, timeout)
+        return self._page(f"/instagram/posts/{seg(post)}/likers", {"cursor": cursor, "fresh": fresh}, timeout)
 
     def iterate(
         self,
@@ -1180,7 +1190,7 @@ class InstagramCommentRepliesMethod(SyncListMethod[Comment]):
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
-            f"/comments/{seg(comment_id)}/replies", {"post": post, "cursor": cursor, "fresh": fresh}, timeout
+            f"/instagram/comments/{seg(comment_id)}/replies", {"post": post, "cursor": cursor, "fresh": fresh}, timeout
         )
 
     def iterate(
@@ -1269,7 +1279,7 @@ class InstagramCommentLikersMethod(SyncListMethod[User]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return self._page(f"/comments/{seg(comment_id)}/likers", {"cursor": cursor, "fresh": fresh}, timeout)
+        return self._page(f"/instagram/comments/{seg(comment_id)}/likers", {"cursor": cursor, "fresh": fresh}, timeout)
 
     def iterate(
         self,
@@ -1348,7 +1358,7 @@ class InstagramHighlightMethod(SyncListMethod[Story]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return self._page(f"/highlights/{seg(highlight_id)}", {"cursor": cursor, "fresh": fresh}, timeout)
+        return self._page(f"/instagram/highlights/{seg(highlight_id)}", {"cursor": cursor, "fresh": fresh}, timeout)
 
     def iterate(
         self,
@@ -1425,7 +1435,7 @@ class InstagramSearchHashtagsMethod(SyncListMethod[Hashtag]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return self._page("/search/hashtags", {"q": q, "cursor": cursor, "fresh": fresh}, timeout)
+        return self._page("/instagram/search/hashtags", {"q": q, "cursor": cursor, "fresh": fresh}, timeout)
 
     def iterate(
         self,
@@ -1508,7 +1518,9 @@ class InstagramSearchPlacesMethod(SyncListMethod[Place]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return self._page("/search/places", {"q": q, "lat": lat, "lng": lng, "cursor": cursor, "fresh": fresh}, timeout)
+        return self._page(
+            "/instagram/search/places", {"q": q, "lat": lat, "lng": lng, "cursor": cursor, "fresh": fresh}, timeout
+        )
 
     def iterate(
         self,
@@ -1595,7 +1607,7 @@ class InstagramSearchAudioMethod(SyncListMethod[Audio]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return self._page("/search/audio", {"q": q, "cursor": cursor, "fresh": fresh}, timeout)
+        return self._page("/instagram/search/audio", {"q": q, "cursor": cursor, "fresh": fresh}, timeout)
 
     def iterate(
         self,
@@ -1669,7 +1681,7 @@ class InstagramHashtagPostsMethod(SyncListMethod[Media]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return self._page(f"/hashtags/{seg(tag)}/posts", {"cursor": cursor, "fresh": fresh}, timeout)
+        return self._page(f"/instagram/hashtags/{seg(tag)}/posts", {"cursor": cursor, "fresh": fresh}, timeout)
 
     def iterate(
         self,
@@ -1750,7 +1762,9 @@ class InstagramPlacePostsMethod(SyncListMethod[Media]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return self._page(f"/places/{seg(place_id)}/posts", {"sort": sort, "cursor": cursor, "fresh": fresh}, timeout)
+        return self._page(
+            f"/instagram/places/{seg(place_id)}/posts", {"sort": sort, "cursor": cursor, "fresh": fresh}, timeout
+        )
 
     def iterate(
         self,
@@ -1832,7 +1846,7 @@ class InstagramAudioTrendingMethod(SyncListMethod[Audio]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return self._page("/audio/trending", {"cursor": cursor, "fresh": fresh}, timeout)
+        return self._page("/instagram/audio/trending", {"cursor": cursor, "fresh": fresh}, timeout)
 
     def iterate(
         self,
@@ -1907,7 +1921,7 @@ class InstagramAudioReelsMethod(SyncListMethod[Media]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return self._page(f"/audio/{seg(audio_id)}/reels", {"cursor": cursor, "fresh": fresh}, timeout)
+        return self._page(f"/instagram/audio/{seg(audio_id)}/reels", {"cursor": cursor, "fresh": fresh}, timeout)
 
     def iterate(
         self,
@@ -3155,7 +3169,7 @@ class AsyncInstagramFollowersMethod(AsyncListMethod[FollowItem]):
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
-            f"/users/{seg(user)}/followers",
+            f"/instagram/users/{seg(user)}/followers",
             {"by": by, "strict_order": strict_order, "cursor": cursor, "fresh": fresh},
             timeout,
         )
@@ -3267,7 +3281,7 @@ class AsyncInstagramFollowingMethod(AsyncListMethod[FollowItem]):
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
-            f"/users/{seg(user)}/following",
+            f"/instagram/users/{seg(user)}/following",
             {"by": by, "strict_order": strict_order, "cursor": cursor, "fresh": fresh},
             timeout,
         )
@@ -3376,7 +3390,9 @@ class AsyncInstagramPostsMethod(AsyncListMethod[Post]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return await self._page(f"/users/{seg(user)}/posts", {"by": by, "cursor": cursor, "fresh": fresh}, timeout)
+        return await self._page(
+            f"/instagram/users/{seg(user)}/posts", {"by": by, "cursor": cursor, "fresh": fresh}, timeout
+        )
 
     def iterate(
         self,
@@ -3455,7 +3471,7 @@ class AsyncInstagramSearchUsersMethod(AsyncListMethod[User]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return await self._page("/search/users", {"q": q, "cursor": cursor, "fresh": fresh}, timeout)
+        return await self._page("/instagram/search/users", {"q": q, "cursor": cursor, "fresh": fresh}, timeout)
 
     def iterate(
         self,
@@ -3542,7 +3558,7 @@ class AsyncInstagramReelsMethod(AsyncListMethod[Media]):
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
-            f"/users/{seg(user)}/reels", {"sort": sort, "by": by, "cursor": cursor, "fresh": fresh}, timeout
+            f"/instagram/users/{seg(user)}/reels", {"sort": sort, "by": by, "cursor": cursor, "fresh": fresh}, timeout
         )
 
     def iterate(
@@ -3640,7 +3656,9 @@ class AsyncInstagramTaggedMethod(AsyncListMethod[Media]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return await self._page(f"/users/{seg(user)}/tagged", {"by": by, "cursor": cursor, "fresh": fresh}, timeout)
+        return await self._page(
+            f"/instagram/users/{seg(user)}/tagged", {"by": by, "cursor": cursor, "fresh": fresh}, timeout
+        )
 
     def iterate(
         self,
@@ -3729,7 +3747,9 @@ class AsyncInstagramRepostsMethod(AsyncListMethod[Media]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return await self._page(f"/users/{seg(user)}/reposts", {"by": by, "cursor": cursor, "fresh": fresh}, timeout)
+        return await self._page(
+            f"/instagram/users/{seg(user)}/reposts", {"by": by, "cursor": cursor, "fresh": fresh}, timeout
+        )
 
     def iterate(
         self,
@@ -3818,7 +3838,9 @@ class AsyncInstagramStoriesMethod(AsyncListMethod[Story]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return await self._page(f"/users/{seg(user)}/stories", {"by": by, "cursor": cursor, "fresh": fresh}, timeout)
+        return await self._page(
+            f"/instagram/users/{seg(user)}/stories", {"by": by, "cursor": cursor, "fresh": fresh}, timeout
+        )
 
     def iterate(
         self,
@@ -3907,7 +3929,9 @@ class AsyncInstagramHighlightsMethod(AsyncListMethod[Highlight]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return await self._page(f"/users/{seg(user)}/highlights", {"by": by, "cursor": cursor, "fresh": fresh}, timeout)
+        return await self._page(
+            f"/instagram/users/{seg(user)}/highlights", {"by": by, "cursor": cursor, "fresh": fresh}, timeout
+        )
 
     def iterate(
         self,
@@ -3996,7 +4020,9 @@ class AsyncInstagramRelatedMethod(AsyncListMethod[User]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return await self._page(f"/users/{seg(user)}/related", {"by": by, "cursor": cursor, "fresh": fresh}, timeout)
+        return await self._page(
+            f"/instagram/users/{seg(user)}/related", {"by": by, "cursor": cursor, "fresh": fresh}, timeout
+        )
 
     def iterate(
         self,
@@ -4085,7 +4111,7 @@ class AsyncInstagramPostCommentsMethod(AsyncListMethod[Comment]):
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
-            f"/posts/{seg(post)}/comments", {"sort": sort, "cursor": cursor, "fresh": fresh}, timeout
+            f"/instagram/posts/{seg(post)}/comments", {"sort": sort, "cursor": cursor, "fresh": fresh}, timeout
         )
 
     def iterate(
@@ -4167,7 +4193,7 @@ class AsyncInstagramPostLikersMethod(AsyncListMethod[User]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return await self._page(f"/posts/{seg(post)}/likers", {"cursor": cursor, "fresh": fresh}, timeout)
+        return await self._page(f"/instagram/posts/{seg(post)}/likers", {"cursor": cursor, "fresh": fresh}, timeout)
 
     def iterate(
         self,
@@ -4249,7 +4275,7 @@ class AsyncInstagramCommentRepliesMethod(AsyncListMethod[Comment]):
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
-            f"/comments/{seg(comment_id)}/replies", {"post": post, "cursor": cursor, "fresh": fresh}, timeout
+            f"/instagram/comments/{seg(comment_id)}/replies", {"post": post, "cursor": cursor, "fresh": fresh}, timeout
         )
 
     def iterate(
@@ -4338,7 +4364,9 @@ class AsyncInstagramCommentLikersMethod(AsyncListMethod[User]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return await self._page(f"/comments/{seg(comment_id)}/likers", {"cursor": cursor, "fresh": fresh}, timeout)
+        return await self._page(
+            f"/instagram/comments/{seg(comment_id)}/likers", {"cursor": cursor, "fresh": fresh}, timeout
+        )
 
     def iterate(
         self,
@@ -4417,7 +4445,9 @@ class AsyncInstagramHighlightMethod(AsyncListMethod[Story]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return await self._page(f"/highlights/{seg(highlight_id)}", {"cursor": cursor, "fresh": fresh}, timeout)
+        return await self._page(
+            f"/instagram/highlights/{seg(highlight_id)}", {"cursor": cursor, "fresh": fresh}, timeout
+        )
 
     def iterate(
         self,
@@ -4494,7 +4524,7 @@ class AsyncInstagramSearchHashtagsMethod(AsyncListMethod[Hashtag]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return await self._page("/search/hashtags", {"q": q, "cursor": cursor, "fresh": fresh}, timeout)
+        return await self._page("/instagram/search/hashtags", {"q": q, "cursor": cursor, "fresh": fresh}, timeout)
 
     def iterate(
         self,
@@ -4578,7 +4608,7 @@ class AsyncInstagramSearchPlacesMethod(AsyncListMethod[Place]):
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
-            "/search/places", {"q": q, "lat": lat, "lng": lng, "cursor": cursor, "fresh": fresh}, timeout
+            "/instagram/search/places", {"q": q, "lat": lat, "lng": lng, "cursor": cursor, "fresh": fresh}, timeout
         )
 
     def iterate(
@@ -4666,7 +4696,7 @@ class AsyncInstagramSearchAudioMethod(AsyncListMethod[Audio]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return await self._page("/search/audio", {"q": q, "cursor": cursor, "fresh": fresh}, timeout)
+        return await self._page("/instagram/search/audio", {"q": q, "cursor": cursor, "fresh": fresh}, timeout)
 
     def iterate(
         self,
@@ -4740,7 +4770,7 @@ class AsyncInstagramHashtagPostsMethod(AsyncListMethod[Media]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return await self._page(f"/hashtags/{seg(tag)}/posts", {"cursor": cursor, "fresh": fresh}, timeout)
+        return await self._page(f"/instagram/hashtags/{seg(tag)}/posts", {"cursor": cursor, "fresh": fresh}, timeout)
 
     def iterate(
         self,
@@ -4822,7 +4852,7 @@ class AsyncInstagramPlacePostsMethod(AsyncListMethod[Media]):
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
-            f"/places/{seg(place_id)}/posts", {"sort": sort, "cursor": cursor, "fresh": fresh}, timeout
+            f"/instagram/places/{seg(place_id)}/posts", {"sort": sort, "cursor": cursor, "fresh": fresh}, timeout
         )
 
     def iterate(
@@ -4905,7 +4935,7 @@ class AsyncInstagramAudioTrendingMethod(AsyncListMethod[Audio]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return await self._page("/audio/trending", {"cursor": cursor, "fresh": fresh}, timeout)
+        return await self._page("/instagram/audio/trending", {"cursor": cursor, "fresh": fresh}, timeout)
 
     def iterate(
         self,
@@ -4980,7 +5010,7 @@ class AsyncInstagramAudioReelsMethod(AsyncListMethod[Media]):
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return await self._page(f"/audio/{seg(audio_id)}/reels", {"cursor": cursor, "fresh": fresh}, timeout)
+        return await self._page(f"/instagram/audio/{seg(audio_id)}/reels", {"cursor": cursor, "fresh": fresh}, timeout)
 
     def iterate(
         self,
@@ -6274,7 +6304,7 @@ class Instagram:
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
-            self._client.get(f"/users/by-username/{seg(username)}", {"fresh": fresh}, timeout=timeout)
+            self._client.get(f"/instagram/users/by-username/{seg(username)}", {"fresh": fresh}, timeout=timeout)
         )
 
     def profile_by_id(
@@ -6287,7 +6317,9 @@ class Instagram:
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return Response._from(self._client.get(f"/users/by-id/{seg(user_id)}", {"fresh": fresh}, timeout=timeout))
+        return Response._from(
+            self._client.get(f"/instagram/users/by-id/{seg(user_id)}", {"fresh": fresh}, timeout=timeout)
+        )
 
     def profile(
         self, user: str, *, by: Optional[UserBy] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
@@ -6302,7 +6334,9 @@ class Instagram:
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return Response._from(self._client.get(f"/users/{seg(user)}", {"by": by, "fresh": fresh}, timeout=timeout))
+        return Response._from(
+            self._client.get(f"/instagram/users/{seg(user)}", {"by": by, "fresh": fresh}, timeout=timeout)
+        )
 
     def account_details(
         self, user: str, *, by: Optional[UserBy] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
@@ -6320,7 +6354,9 @@ class Instagram:
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
-            self._client.get(f"/users/{seg(user)}/account-details", {"by": by, "fresh": fresh}, timeout=timeout)
+            self._client.get(
+                f"/instagram/users/{seg(user)}/account-details", {"by": by, "fresh": fresh}, timeout=timeout
+            )
         )
 
     def post_stats(
@@ -6336,7 +6372,7 @@ class Instagram:
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return Response._from(self._client.get("/posts/stats", {"ids": ids, "fresh": fresh}, timeout=timeout))
+        return Response._from(self._client.get("/instagram/posts/stats", {"ids": ids, "fresh": fresh}, timeout=timeout))
 
     def post(self, post: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None) -> Response[Media]:
         """One post or reel by shortcode, id or URL. One post or reel by shortcode, id or URL. 1 credit.
@@ -6348,7 +6384,7 @@ class Instagram:
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return Response._from(self._client.get(f"/posts/{seg(post)}", {"fresh": fresh}, timeout=timeout))
+        return Response._from(self._client.get(f"/instagram/posts/{seg(post)}", {"fresh": fresh}, timeout=timeout))
 
     def story(self, story_id: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None) -> Response[Story]:
         """One story by id. One story by id. 1 credit.
@@ -6360,7 +6396,9 @@ class Instagram:
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return Response._from(self._client.get(f"/stories/{seg(story_id)}", {"fresh": fresh}, timeout=timeout))
+        return Response._from(
+            self._client.get(f"/instagram/stories/{seg(story_id)}", {"fresh": fresh}, timeout=timeout)
+        )
 
     def hashtag(self, tag: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None) -> Response[Hashtag]:
         """A hashtag and its post count. A hashtag and its post count. 1 credit.
@@ -6372,7 +6410,7 @@ class Instagram:
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return Response._from(self._client.get(f"/hashtags/{seg(tag)}", {"fresh": fresh}, timeout=timeout))
+        return Response._from(self._client.get(f"/instagram/hashtags/{seg(tag)}", {"fresh": fresh}, timeout=timeout))
 
     def place(self, place_id: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None) -> Response[Place]:
         """A place: name, category, address, contact. A place: name, category, address, contact. 1 credit.
@@ -6384,7 +6422,7 @@ class Instagram:
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return Response._from(self._client.get(f"/places/{seg(place_id)}", {"fresh": fresh}, timeout=timeout))
+        return Response._from(self._client.get(f"/instagram/places/{seg(place_id)}", {"fresh": fresh}, timeout=timeout))
 
     def audio(self, audio_id: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None) -> Response[Audio]:
         """A song or original audio. A song or original audio. 1 credit.
@@ -6396,7 +6434,7 @@ class Instagram:
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return Response._from(self._client.get(f"/audio/{seg(audio_id)}", {"fresh": fresh}, timeout=timeout))
+        return Response._from(self._client.get(f"/instagram/audio/{seg(audio_id)}", {"fresh": fresh}, timeout=timeout))
 
     def resolve(self, url: str, *, timeout: Optional[float] = None) -> Response[ResolveResult]:
         """Instagram URL to type and ids (free).
@@ -6405,7 +6443,7 @@ class Instagram:
             url: An instagram.com link (profile, post, reel, story, highlight, hashtag, place or audio).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return Response._from(self._client.get("/resolve", {"url": url}, timeout=timeout))
+        return Response._from(self._client.get("/instagram/resolve", {"url": url}, timeout=timeout))
 
 
 class TikTok:
@@ -6715,7 +6753,7 @@ class AsyncInstagram:
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
-            await self._client.get(f"/users/by-username/{seg(username)}", {"fresh": fresh}, timeout=timeout)
+            await self._client.get(f"/instagram/users/by-username/{seg(username)}", {"fresh": fresh}, timeout=timeout)
         )
 
     async def profile_by_id(
@@ -6728,7 +6766,9 @@ class AsyncInstagram:
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return Response._from(await self._client.get(f"/users/by-id/{seg(user_id)}", {"fresh": fresh}, timeout=timeout))
+        return Response._from(
+            await self._client.get(f"/instagram/users/by-id/{seg(user_id)}", {"fresh": fresh}, timeout=timeout)
+        )
 
     async def profile(
         self, user: str, *, by: Optional[UserBy] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
@@ -6744,7 +6784,7 @@ class AsyncInstagram:
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
-            await self._client.get(f"/users/{seg(user)}", {"by": by, "fresh": fresh}, timeout=timeout)
+            await self._client.get(f"/instagram/users/{seg(user)}", {"by": by, "fresh": fresh}, timeout=timeout)
         )
 
     async def account_details(
@@ -6763,7 +6803,9 @@ class AsyncInstagram:
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
-            await self._client.get(f"/users/{seg(user)}/account-details", {"by": by, "fresh": fresh}, timeout=timeout)
+            await self._client.get(
+                f"/instagram/users/{seg(user)}/account-details", {"by": by, "fresh": fresh}, timeout=timeout
+            )
         )
 
     async def post_stats(
@@ -6779,7 +6821,9 @@ class AsyncInstagram:
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return Response._from(await self._client.get("/posts/stats", {"ids": ids, "fresh": fresh}, timeout=timeout))
+        return Response._from(
+            await self._client.get("/instagram/posts/stats", {"ids": ids, "fresh": fresh}, timeout=timeout)
+        )
 
     async def post(
         self, post: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None
@@ -6793,7 +6837,9 @@ class AsyncInstagram:
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return Response._from(await self._client.get(f"/posts/{seg(post)}", {"fresh": fresh}, timeout=timeout))
+        return Response._from(
+            await self._client.get(f"/instagram/posts/{seg(post)}", {"fresh": fresh}, timeout=timeout)
+        )
 
     async def story(
         self, story_id: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None
@@ -6807,7 +6853,9 @@ class AsyncInstagram:
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return Response._from(await self._client.get(f"/stories/{seg(story_id)}", {"fresh": fresh}, timeout=timeout))
+        return Response._from(
+            await self._client.get(f"/instagram/stories/{seg(story_id)}", {"fresh": fresh}, timeout=timeout)
+        )
 
     async def hashtag(
         self, tag: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None
@@ -6821,7 +6869,9 @@ class AsyncInstagram:
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return Response._from(await self._client.get(f"/hashtags/{seg(tag)}", {"fresh": fresh}, timeout=timeout))
+        return Response._from(
+            await self._client.get(f"/instagram/hashtags/{seg(tag)}", {"fresh": fresh}, timeout=timeout)
+        )
 
     async def place(
         self, place_id: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None
@@ -6835,7 +6885,9 @@ class AsyncInstagram:
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return Response._from(await self._client.get(f"/places/{seg(place_id)}", {"fresh": fresh}, timeout=timeout))
+        return Response._from(
+            await self._client.get(f"/instagram/places/{seg(place_id)}", {"fresh": fresh}, timeout=timeout)
+        )
 
     async def audio(
         self, audio_id: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None
@@ -6849,7 +6901,9 @@ class AsyncInstagram:
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return Response._from(await self._client.get(f"/audio/{seg(audio_id)}", {"fresh": fresh}, timeout=timeout))
+        return Response._from(
+            await self._client.get(f"/instagram/audio/{seg(audio_id)}", {"fresh": fresh}, timeout=timeout)
+        )
 
     async def resolve(self, url: str, *, timeout: Optional[float] = None) -> Response[ResolveResult]:
         """Instagram URL to type and ids (free).
@@ -6858,7 +6912,7 @@ class AsyncInstagram:
             url: An instagram.com link (profile, post, reel, story, highlight, hashtag, place or audio).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return Response._from(await self._client.get("/resolve", {"url": url}, timeout=timeout))
+        return Response._from(await self._client.get("/instagram/resolve", {"url": url}, timeout=timeout))
 
 
 class AsyncTikTok:

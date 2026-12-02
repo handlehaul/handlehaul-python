@@ -218,7 +218,7 @@ class ResolveResult(TypedDict, total=False):
     shortcode_from_id: str
     username: str
     name: str
-    api: str  #: The API path to fetch it, e.g. "/v1/posts/C0abc123".
+    api: str  #: The API path to fetch it, e.g. "/v1/instagram/posts/C0abc123".
 
 
 # ---------------------------------------------------------------- TikTok

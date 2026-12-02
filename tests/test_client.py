@@ -55,7 +55,9 @@ def page(start: int, count: int, next_cursor: Optional[str]) -> Dict[str, Any]:
 
 @respx.mock
 def test_sends_key_and_builds_url() -> None:
-    route = respx.get(f"{BASE}/users/natgeo/following").mock(return_value=httpx.Response(200, json=page(1, 2, None)))
+    route = respx.get(f"{BASE}/instagram/users/natgeo/following").mock(
+        return_value=httpx.Response(200, json=page(1, 2, None))
+    )
     hh = HandleHaul(api_key="kd_test_abc")
     res = hh.instagram.following("natgeo", strict_order=True, by="username")
 
@@ -87,7 +89,7 @@ def test_reads_env_key_and_base_url(monkeypatch: pytest.MonkeyPatch) -> None:
 
 @respx.mock
 def test_missing_key_raises_before_any_call() -> None:
-    route = respx.get(f"{BASE}/users/natgeo").mock(return_value=httpx.Response(200, json={}))
+    route = respx.get(f"{BASE}/instagram/users/natgeo").mock(return_value=httpx.Response(200, json={}))
     with pytest.raises(AuthenticationError) as exc:
         HandleHaul().instagram.profile("natgeo")
     assert exc.value.code == "missing_api_key"
@@ -126,22 +128,22 @@ def test_instagram_paths_and_params() -> None:
 
     paths = [str(c.request.url).replace(BASE, "") for c in respx.calls]
     assert paths == [
-        "/users/%4012345",
-        "/users/by-username/natgeo",
-        "/users/by-id/25025320?fresh=true",
-        "/users/25025320/followers?cursor=abcdefghijklmnopq",
-        "/users/natgeo/posts",
-        "/users/natgeo/reels?sort=views",
-        "/search/places?lat=1.5&lng=2.5",
-        "/posts/https%3A%2F%2Fwww.instagram.com%2Fp%2FC0abc123%2F",
-        "/posts/stats?ids=a1%2Cb2",
-        "/posts/stats?ids=a1%2Cb2",
-        "/posts/C0abc123/comments?sort=newest",
-        "/comments/111/replies?post=C0abc123",
-        "/hashtags/%23space",
-        "/places/444/posts?sort=recent",
-        "/audio/trending",
-        "/resolve?url=https%3A%2F%2Finstagram.com%2Fnatgeo",
+        "/instagram/users/%4012345",
+        "/instagram/users/by-username/natgeo",
+        "/instagram/users/by-id/25025320?fresh=true",
+        "/instagram/users/25025320/followers?cursor=abcdefghijklmnopq",
+        "/instagram/users/natgeo/posts",
+        "/instagram/users/natgeo/reels?sort=views",
+        "/instagram/search/places?lat=1.5&lng=2.5",
+        "/instagram/posts/https%3A%2F%2Fwww.instagram.com%2Fp%2FC0abc123%2F",
+        "/instagram/posts/stats?ids=a1%2Cb2",
+        "/instagram/posts/stats?ids=a1%2Cb2",
+        "/instagram/posts/C0abc123/comments?sort=newest",
+        "/instagram/comments/111/replies?post=C0abc123",
+        "/instagram/hashtags/%23space",
+        "/instagram/places/444/posts?sort=recent",
+        "/instagram/audio/trending",
+        "/instagram/resolve?url=https%3A%2F%2Finstagram.com%2Fnatgeo",
     ]
 
 
@@ -230,7 +232,9 @@ def test_custom_base_url() -> None:
 
 @respx.mock
 def test_default_headers_and_per_call_timeout() -> None:
-    route = respx.get(f"{BASE}/users/natgeo").mock(return_value=httpx.Response(200, json={"data": {}, "meta": meta()}))
+    route = respx.get(f"{BASE}/instagram/users/natgeo").mock(
+        return_value=httpx.Response(200, json={"data": {}, "meta": meta()})
+    )
     HandleHaul(api_key="kd_test_x", default_headers={"X-Trace": "abc"}).instagram.profile("natgeo", timeout=5.0)
     req = route.calls.last.request
     assert req.headers["x-trace"] == "abc"
@@ -242,7 +246,7 @@ def test_default_headers_and_per_call_timeout() -> None:
 
 @respx.mock
 def test_iterate_follows_cursor_and_stops_at_limit() -> None:
-    route = respx.get(f"{BASE}/users/natgeo/following").mock(
+    route = respx.get(f"{BASE}/instagram/users/natgeo/following").mock(
         side_effect=[
             httpx.Response(200, json=page(1, 200, "cursor_page_2_xxxxxxx")),
             httpx.Response(200, json=page(201, 200, "cursor_page_3_xxxxxxx")),
@@ -259,7 +263,7 @@ def test_iterate_follows_cursor_and_stops_at_limit() -> None:
 
 @respx.mock
 def test_iterate_ends_on_null_cursor() -> None:
-    respx.get(f"{BASE}/users/natgeo/followers").mock(
+    respx.get(f"{BASE}/instagram/users/natgeo/followers").mock(
         side_effect=[
             httpx.Response(200, json=page(1, 25, "c2_xxxxxxxxxxxxxxxx")),
             httpx.Response(200, json=page(26, 10, None)),
@@ -273,14 +277,16 @@ def test_iterate_ends_on_null_cursor() -> None:
 def test_iterate_stops_when_has_more_is_false() -> None:
     body = page(1, 5, "c2_xxxxxxxxxxxxxxxx")
     body["pagination"]["has_more"] = False
-    route = respx.get(f"{BASE}/users/natgeo/followers").mock(return_value=httpx.Response(200, json=body))
+    route = respx.get(f"{BASE}/instagram/users/natgeo/followers").mock(return_value=httpx.Response(200, json=body))
     assert len(list(HandleHaul(api_key="kd_test_x").instagram.followers.iterate("natgeo"))) == 5
     assert route.call_count == 1
 
 
 @respx.mock
 def test_iterate_limit_zero_makes_no_call() -> None:
-    route = respx.get(f"{BASE}/users/natgeo/followers").mock(return_value=httpx.Response(200, json=page(1, 5, None)))
+    route = respx.get(f"{BASE}/instagram/users/natgeo/followers").mock(
+        return_value=httpx.Response(200, json=page(1, 5, None))
+    )
     assert list(HandleHaul(api_key="kd_test_x").instagram.followers.iterate("natgeo", limit=0)) == []
     assert not route.called
 
@@ -300,7 +306,7 @@ def test_pages_respects_max_pages_and_start_cursor() -> None:
 
 @respx.mock
 def test_keyless_list_iterates() -> None:
-    respx.get(f"{BASE}/audio/trending").mock(
+    respx.get(f"{BASE}/instagram/audio/trending").mock(
         return_value=httpx.Response(
             200,
             json={
@@ -352,7 +358,9 @@ def test_tiktok_search_iterates_with_params_on_every_page() -> None:
 )
 @respx.mock
 def test_maps_errors_without_retry(status: int, code: str, cls: type) -> None:
-    route = respx.get(f"{BASE}/users/natgeo").mock(return_value=httpx.Response(status, json=error_body(code, "nope")))
+    route = respx.get(f"{BASE}/instagram/users/natgeo").mock(
+        return_value=httpx.Response(status, json=error_body(code, "nope"))
+    )
     with pytest.raises(cls) as exc:
         HandleHaul(api_key="kd_live_x").instagram.profile("natgeo")
     err = exc.value
@@ -375,7 +383,7 @@ def test_error_subclasses() -> None:
 
 @respx.mock
 def test_non_json_error_body() -> None:
-    respx.get(f"{BASE}/users/natgeo").mock(return_value=httpx.Response(400, text="<html>bad</html>"))
+    respx.get(f"{BASE}/instagram/users/natgeo").mock(return_value=httpx.Response(400, text="<html>bad</html>"))
     with pytest.raises(InvalidRequestError) as exc:
         HandleHaul(api_key="kd_live_x").instagram.profile("natgeo")
     assert exc.value.code == "invalid_request"
@@ -383,14 +391,14 @@ def test_non_json_error_body() -> None:
 
 @respx.mock
 def test_non_json_success_raises() -> None:
-    respx.get(f"{BASE}/users/natgeo").mock(return_value=httpx.Response(200, text="oops"))
+    respx.get(f"{BASE}/instagram/users/natgeo").mock(return_value=httpx.Response(200, text="oops"))
     with pytest.raises(HandleHaulError):
         HandleHaul(api_key="kd_live_x").instagram.profile("natgeo")
 
 
 @respx.mock
 def test_retries_429_after_retry_after(no_sleep: List[float]) -> None:
-    route = respx.get(f"{BASE}/users/natgeo").mock(
+    route = respx.get(f"{BASE}/instagram/users/natgeo").mock(
         side_effect=[
             httpx.Response(429, json=error_body("rate_limited"), headers={"Retry-After": "2"}),
             httpx.Response(200, json={"data": {"id": "1"}, "meta": meta()}),
@@ -404,7 +412,7 @@ def test_retries_429_after_retry_after(no_sleep: List[float]) -> None:
 
 @respx.mock
 def test_retry_after_http_date(no_sleep: List[float]) -> None:
-    respx.get(f"{BASE}/users/natgeo").mock(
+    respx.get(f"{BASE}/instagram/users/natgeo").mock(
         side_effect=[
             httpx.Response(
                 429, json=error_body("rate_limited"), headers={"Retry-After": "Wed, 21 Oct 2015 07:28:00 GMT"}
@@ -418,7 +426,7 @@ def test_retry_after_http_date(no_sleep: List[float]) -> None:
 
 @respx.mock
 def test_retries_5xx_then_gives_up(no_sleep: List[float]) -> None:
-    route = respx.get(f"{BASE}/users/natgeo/following").mock(
+    route = respx.get(f"{BASE}/instagram/users/natgeo/following").mock(
         side_effect=[
             httpx.Response(502, json=error_body("upstream_unavailable")),
             httpx.Response(504, json=error_body("upstream_timeout")),
@@ -446,7 +454,7 @@ def test_no_retry_when_waiting_will_not_help(status: int, code: str) -> None:
 
 @respx.mock
 def test_no_retry_when_retry_after_too_long() -> None:
-    route = respx.get(f"{BASE}/users/natgeo").mock(
+    route = respx.get(f"{BASE}/instagram/users/natgeo").mock(
         return_value=httpx.Response(429, json=error_body("rate_limited"), headers={"Retry-After": "120"})
     )
     with pytest.raises(RateLimitError) as exc:
@@ -457,7 +465,7 @@ def test_no_retry_when_retry_after_too_long() -> None:
 
 @respx.mock
 def test_max_retry_after_is_configurable(no_sleep: List[float]) -> None:
-    route = respx.get(f"{BASE}/users/natgeo").mock(
+    route = respx.get(f"{BASE}/instagram/users/natgeo").mock(
         side_effect=[
             httpx.Response(429, json=error_body("rate_limited"), headers={"Retry-After": "120"}),
             httpx.Response(200, json={"data": {}, "meta": meta()}),
@@ -470,7 +478,7 @@ def test_max_retry_after_is_configurable(no_sleep: List[float]) -> None:
 
 @respx.mock
 def test_connection_error_after_retries() -> None:
-    route = respx.get(f"{BASE}/users/natgeo").mock(side_effect=httpx.ConnectError("boom"))
+    route = respx.get(f"{BASE}/instagram/users/natgeo").mock(side_effect=httpx.ConnectError("boom"))
     with pytest.raises(HandleHaulConnectionError) as exc:
         HandleHaul(api_key="kd_live_x", max_retries=1).instagram.profile("natgeo")
     assert exc.value.code == "connection_error"
@@ -479,7 +487,7 @@ def test_connection_error_after_retries() -> None:
 
 @respx.mock
 def test_timeout_error() -> None:
-    respx.get(f"{BASE}/users/natgeo").mock(side_effect=httpx.ReadTimeout("slow"))
+    respx.get(f"{BASE}/instagram/users/natgeo").mock(side_effect=httpx.ReadTimeout("slow"))
     with pytest.raises(HandleHaulTimeoutError) as exc:
         HandleHaul(api_key="kd_live_x", max_retries=0).instagram.profile("natgeo")
     assert exc.value.code == "timeout"
@@ -487,7 +495,7 @@ def test_timeout_error() -> None:
 
 @respx.mock
 def test_meta_warning_is_surfaced_once() -> None:
-    respx.get(f"{BASE}/users/natgeo").mock(
+    respx.get(f"{BASE}/instagram/users/natgeo").mock(
         return_value=httpx.Response(200, json={"data": {}, "meta": meta(warning="live key from a browser")})
     )
     seen: List[str] = []
@@ -523,8 +531,8 @@ def test_raw_get_with_injected_http_client() -> None:
         return httpx.Response(200, json={"data": {"path": request.url.path}, "meta": meta()})
 
     http = httpx.Client(transport=httpx.MockTransport(handler))
-    body = HandleHaul(api_key="kd_test_x", http_client=http).get("/users/natgeo/new-route", {"x": 1})
-    assert json.loads(json.dumps(body))["data"]["path"] == "/v1/users/natgeo/new-route"
+    body = HandleHaul(api_key="kd_test_x", http_client=http).get("/instagram/users/natgeo/new-route", {"x": 1})
+    assert json.loads(json.dumps(body))["data"]["path"] == "/v1/instagram/users/natgeo/new-route"
 
 
 # ------------------------------------------------------------------ async
@@ -532,7 +540,7 @@ def test_raw_get_with_injected_http_client() -> None:
 
 @respx.mock
 async def test_async_page_and_iterate() -> None:
-    route = respx.get(f"{BASE}/users/natgeo/followers").mock(
+    route = respx.get(f"{BASE}/instagram/users/natgeo/followers").mock(
         side_effect=[
             httpx.Response(200, json=page(1, 25, "c2_xxxxxxxxxxxxxxxx")),
             httpx.Response(200, json=page(26, 25, "c3_xxxxxxxxxxxxxxxx")),
@@ -548,13 +556,15 @@ async def test_async_page_and_iterate() -> None:
 
 @respx.mock
 async def test_async_single_and_errors(no_sleep: List[float]) -> None:
-    respx.get(f"{BASE}/users/natgeo").mock(
+    respx.get(f"{BASE}/instagram/users/natgeo").mock(
         side_effect=[
             httpx.Response(503, json=error_body("service_busy")),
             httpx.Response(200, json={"data": {"id": "1", "username": "natgeo"}, "meta": meta()}),
         ]
     )
-    respx.get(f"{BASE}/users/ghost_x").mock(return_value=httpx.Response(404, json=error_body("user_not_found")))
+    respx.get(f"{BASE}/instagram/users/ghost_x").mock(
+        return_value=httpx.Response(404, json=error_body("user_not_found"))
+    )
     async with AsyncHandleHaul(api_key="kd_test_x") as hh:
         res = await hh.instagram.profile("natgeo")
         assert res.data["username"] == "natgeo"
@@ -565,7 +575,7 @@ async def test_async_single_and_errors(no_sleep: List[float]) -> None:
 
 @respx.mock
 async def test_async_tiktok_pages_and_keyless() -> None:
-    respx.get(f"{BASE}/search/places").mock(
+    respx.get(f"{BASE}/instagram/search/places").mock(
         return_value=httpx.Response(
             200, json={"data": [{"id": "p1"}], "pagination": {"next_cursor": None, "has_more": False}, "meta": meta()}
         )

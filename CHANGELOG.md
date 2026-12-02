@@ -2,6 +2,10 @@
 
 All notable changes to this package are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## 0.1.1 (2026-12-02)
+
+- `hh.instagram` methods now call the platform-prefixed paths `/v1/instagram/...` (for example `/v1/instagram/users/{user}/followers`), matching `/v1/tiktok/...`. Method names are unchanged, and the old unprefixed paths keep working on the API.
+
 ## 0.1.0 (2026-12-01)
 
 First release.

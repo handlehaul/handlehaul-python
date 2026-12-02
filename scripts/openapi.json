@@ -64,7 +64,7 @@
     }
   ],
   "paths": {
-    "/users/by-username/{username}": {
+    "/instagram/users/by-username/{username}": {
       "get": {
         "tags": [
           "Users"
@@ -244,7 +244,7 @@
         }
       }
     },
-    "/users/by-id/{id}": {
+    "/instagram/users/by-id/{id}": {
       "get": {
         "tags": [
           "Users"
@@ -424,7 +424,7 @@
         }
       }
     },
-    "/users/{user}": {
+    "/instagram/users/{user}": {
       "get": {
         "tags": [
           "Users"
@@ -621,7 +621,7 @@
         }
       }
     },
-    "/users/{user}/followers": {
+    "/instagram/users/{user}/followers": {
       "get": {
         "tags": [
           "Users"
@@ -844,7 +844,7 @@
         }
       }
     },
-    "/users/{user}/following": {
+    "/instagram/users/{user}/following": {
       "get": {
         "tags": [
           "Users"
@@ -1067,7 +1067,7 @@
         }
       }
     },
-    "/users/{user}/posts": {
+    "/instagram/users/{user}/posts": {
       "get": {
         "tags": [
           "Users"
@@ -1281,7 +1281,7 @@
         }
       }
     },
-    "/search/users": {
+    "/instagram/search/users": {
       "get": {
         "tags": [
           "Search"
@@ -1479,7 +1479,7 @@
         }
       }
     },
-    "/users/{user}/reels": {
+    "/instagram/users/{user}/reels": {
       "get": {
         "tags": [
           "Users"
@@ -1702,7 +1702,7 @@
         }
       }
     },
-    "/users/{user}/tagged": {
+    "/instagram/users/{user}/tagged": {
       "get": {
         "tags": [
           "Users"
@@ -1912,7 +1912,7 @@
         }
       }
     },
-    "/users/{user}/reposts": {
+    "/instagram/users/{user}/reposts": {
       "get": {
         "tags": [
           "Users"
@@ -2122,7 +2122,7 @@
         }
       }
     },
-    "/users/{user}/stories": {
+    "/instagram/users/{user}/stories": {
       "get": {
         "tags": [
           "Users"
@@ -2332,7 +2332,7 @@
         }
       }
     },
-    "/users/{user}/highlights": {
+    "/instagram/users/{user}/highlights": {
       "get": {
         "tags": [
           "Users"
@@ -2542,7 +2542,7 @@
         }
       }
     },
-    "/users/{user}/account-details": {
+    "/instagram/users/{user}/account-details": {
       "get": {
         "tags": [
           "Users"
@@ -2735,7 +2735,7 @@
         }
       }
     },
-    "/users/{user}/related": {
+    "/instagram/users/{user}/related": {
       "get": {
         "tags": [
           "Users"
@@ -2945,7 +2945,7 @@
         }
       }
     },
-    "/posts/stats": {
+    "/instagram/posts/stats": {
       "get": {
         "tags": [
           "Posts"
@@ -3128,7 +3128,7 @@
         }
       }
     },
-    "/posts/{post}": {
+    "/instagram/posts/{post}": {
       "get": {
         "tags": [
           "Posts"
@@ -3308,7 +3308,7 @@
         }
       }
     },
-    "/posts/{post}/comments": {
+    "/instagram/posts/{post}/comments": {
       "get": {
         "tags": [
           "Posts"
@@ -3518,7 +3518,7 @@
         }
       }
     },
-    "/posts/{post}/likers": {
+    "/instagram/posts/{post}/likers": {
       "get": {
         "tags": [
           "Posts"
@@ -3715,7 +3715,7 @@
         }
       }
     },
-    "/comments/{comment}/replies": {
+    "/instagram/comments/{comment}/replies": {
       "get": {
         "tags": [
           "Comments"
@@ -3921,7 +3921,7 @@
         }
       }
     },
-    "/comments/{comment}/likers": {
+    "/instagram/comments/{comment}/likers": {
       "get": {
         "tags": [
           "Comments"
@@ -4118,7 +4118,7 @@
         }
       }
     },
-    "/stories/{story}": {
+    "/instagram/stories/{story}": {
       "get": {
         "tags": [
           "Stories"
@@ -4298,7 +4298,7 @@
         }
       }
     },
-    "/highlights/{highlight}": {
+    "/instagram/highlights/{highlight}": {
       "get": {
         "tags": [
           "Highlights"
@@ -4495,7 +4495,7 @@
         }
       }
     },
-    "/search/hashtags": {
+    "/instagram/search/hashtags": {
       "get": {
         "tags": [
           "Search"
@@ -4693,7 +4693,7 @@
         }
       }
     },
-    "/search/places": {
+    "/instagram/search/places": {
       "get": {
         "tags": [
           "Search"
@@ -4913,7 +4913,7 @@
         }
       }
     },
-    "/search/audio": {
+    "/instagram/search/audio": {
       "get": {
         "tags": [
           "Search"
@@ -5111,7 +5111,7 @@
         }
       }
     },
-    "/hashtags/{tag}": {
+    "/instagram/hashtags/{tag}": {
       "get": {
         "tags": [
           "Hashtags"
@@ -5291,7 +5291,7 @@
         }
       }
     },
-    "/hashtags/{tag}/posts": {
+    "/instagram/hashtags/{tag}/posts": {
       "get": {
         "tags": [
           "Hashtags"
@@ -5488,7 +5488,7 @@
         }
       }
     },
-    "/places/{place}": {
+    "/instagram/places/{place}": {
       "get": {
         "tags": [
           "Places"
@@ -5668,7 +5668,7 @@
         }
       }
     },
-    "/places/{place}/posts": {
+    "/instagram/places/{place}/posts": {
       "get": {
         "tags": [
           "Places"
@@ -5878,7 +5878,7 @@
         }
       }
     },
-    "/audio/trending": {
+    "/instagram/audio/trending": {
       "get": {
         "tags": [
           "Audio"
@@ -6066,7 +6066,7 @@
         }
       }
     },
-    "/audio/{audio}": {
+    "/instagram/audio/{audio}": {
       "get": {
         "tags": [
           "Audio"
@@ -6246,7 +6246,7 @@
         }
       }
     },
-    "/audio/{audio}/reels": {
+    "/instagram/audio/{audio}/reels": {
       "get": {
         "tags": [
           "Audio"
@@ -10292,7 +10292,7 @@
         }
       }
     },
-    "/resolve": {
+    "/instagram/resolve": {
       "get": {
         "tags": [
           "Utilities"
