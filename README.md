@@ -1,9 +1,11 @@
+<a href="https://handlehaul.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/handlehaul/handlehaul-python/main/.github/assets/logo-on-dark.png"><img src="https://raw.githubusercontent.com/handlehaul/handlehaul-python/main/.github/assets/logo.png" alt="HandleHaul" width="233" height="48"></picture></a>
+
 # handlehaul
 
-[![PyPI](https://img.shields.io/pypi/v/handlehaul.svg)](https://pypi.org/project/handlehaul/)
-[![Python](https://img.shields.io/pypi/pyversions/handlehaul.svg)](https://pypi.org/project/handlehaul/)
+[![PyPI](https://img.shields.io/pypi/v/handlehaul.svg?color=0A0A0A)](https://pypi.org/project/handlehaul/)
+[![Python](https://img.shields.io/pypi/pyversions/handlehaul.svg?color=0A0A0A)](https://pypi.org/project/handlehaul/)
 [![CI](https://github.com/handlehaul/handlehaul-python/actions/workflows/ci.yml/badge.svg)](https://github.com/handlehaul/handlehaul-python/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0A0A0A.svg)](LICENSE)
 
 Official Python client for the [HandleHaul API](https://handlehaul.com): give it a handle, get public Instagram and TikTok data back as clean JSON.
 
