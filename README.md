@@ -89,7 +89,7 @@ ig.resolve("https://www.instagram.com/reel/C0abc123/")
 
 Instagram does not share follow dates with anyone. To know *when* a follow happened, save the first page on a schedule and compare: see [`examples/new_followers_diff.py`](examples/new_followers_diff.py). An account missing from a single call is not an unfollow (a page can come back one row short); confirm over several calls before acting on it.
 
-Want only newest-first answers? Pass `strict_order=True` to `followers()` / `following()`: on the rare call where only another order is available you get `503 order_unavailable` (free) instead of a list in a different order. Every follow list says its order in `meta["order"]`.
+Want only newest-first answers? Pass `strict_order=True` to `followers()` / `following()`: it always asks for newest first, and if no newest-first list is available you get `meta["order"] == "unspecified"` or `503 order_unavailable`. Every follow list says its order in `meta["order"]`: check it and retry.
 
 ## TikTok
 

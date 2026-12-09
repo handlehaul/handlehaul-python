@@ -82,7 +82,8 @@ class InstagramFollowersMethod(SyncListMethod[FollowItem]):
                 all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
                 credit (meta.lookup_credits).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: true: always ask for newest first; if no newest-first list is available you get
+                meta.order "unspecified" or 503 order_unavailable.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -112,7 +113,8 @@ class InstagramFollowersMethod(SyncListMethod[FollowItem]):
                 all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
                 credit (meta.lookup_credits).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: true: always ask for newest first; if no newest-first list is available you get
+                meta.order "unspecified" or 503 order_unavailable.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -152,7 +154,8 @@ class InstagramFollowersMethod(SyncListMethod[FollowItem]):
                 all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
                 credit (meta.lookup_credits).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: true: always ask for newest first; if no newest-first list is available you get
+                meta.order "unspecified" or 503 order_unavailable.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -194,7 +197,8 @@ class InstagramFollowingMethod(SyncListMethod[FollowItem]):
                 all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
                 credit (meta.lookup_credits).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: true: always ask for newest first; if no newest-first list is available you get
+                meta.order "unspecified" or 503 order_unavailable.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -224,7 +228,8 @@ class InstagramFollowingMethod(SyncListMethod[FollowItem]):
                 all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
                 credit (meta.lookup_credits).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: true: always ask for newest first; if no newest-first list is available you get
+                meta.order "unspecified" or 503 order_unavailable.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -264,7 +269,8 @@ class InstagramFollowingMethod(SyncListMethod[FollowItem]):
                 all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
                 credit (meta.lookup_credits).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: true: always ask for newest first; if no newest-first list is available you get
+                meta.order "unspecified" or 503 order_unavailable.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -3163,7 +3169,8 @@ class AsyncInstagramFollowersMethod(AsyncListMethod[FollowItem]):
                 all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
                 credit (meta.lookup_credits).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: true: always ask for newest first; if no newest-first list is available you get
+                meta.order "unspecified" or 503 order_unavailable.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3193,7 +3200,8 @@ class AsyncInstagramFollowersMethod(AsyncListMethod[FollowItem]):
                 all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
                 credit (meta.lookup_credits).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: true: always ask for newest first; if no newest-first list is available you get
+                meta.order "unspecified" or 503 order_unavailable.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -3233,7 +3241,8 @@ class AsyncInstagramFollowersMethod(AsyncListMethod[FollowItem]):
                 all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
                 credit (meta.lookup_credits).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: true: always ask for newest first; if no newest-first list is available you get
+                meta.order "unspecified" or 503 order_unavailable.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -3275,7 +3284,8 @@ class AsyncInstagramFollowingMethod(AsyncListMethod[FollowItem]):
                 all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
                 credit (meta.lookup_credits).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: true: always ask for newest first; if no newest-first list is available you get
+                meta.order "unspecified" or 503 order_unavailable.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3305,7 +3315,8 @@ class AsyncInstagramFollowingMethod(AsyncListMethod[FollowItem]):
                 all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
                 credit (meta.lookup_credits).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: true: always ask for newest first; if no newest-first list is available you get
+                meta.order "unspecified" or 503 order_unavailable.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -3345,7 +3356,8 @@ class AsyncInstagramFollowingMethod(AsyncListMethod[FollowItem]):
                 all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
                 credit (meta.lookup_credits).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: true: always ask for newest first; if no newest-first list is available you get
+                meta.order "unspecified" or 503 order_unavailable.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.

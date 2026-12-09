@@ -222,7 +222,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -402,7 +402,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -599,7 +599,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -670,7 +670,7 @@
             "name": "strict_order",
             "in": "query",
             "required": false,
-            "description": "true: answer order_unavailable (free) instead of a list that is not newest first.",
+            "description": "true: always ask for newest first; if no newest-first list is available you get meta.order \"unspecified\" or 503 order_unavailable.",
             "schema": {
               "type": "boolean"
             }
@@ -822,7 +822,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -893,7 +893,7 @@
             "name": "strict_order",
             "in": "query",
             "required": false,
-            "description": "true: answer order_unavailable (free) instead of a list that is not newest first.",
+            "description": "true: always ask for newest first; if no newest-first list is available you get meta.order \"unspecified\" or 503 order_unavailable.",
             "schema": {
               "type": "boolean"
             }
@@ -1045,7 +1045,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -1259,7 +1259,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -1457,7 +1457,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -1680,7 +1680,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -1890,7 +1890,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -2100,7 +2100,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -2310,7 +2310,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -2520,7 +2520,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -2713,7 +2713,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -2923,7 +2923,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -3106,7 +3106,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -3286,7 +3286,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -3496,7 +3496,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -3693,7 +3693,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -3899,7 +3899,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -4096,7 +4096,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -4276,7 +4276,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -4473,7 +4473,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -4671,7 +4671,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -4891,7 +4891,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -5089,7 +5089,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -5269,7 +5269,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -5466,7 +5466,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -5646,7 +5646,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -5856,7 +5856,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -6044,7 +6044,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -6224,7 +6224,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -6421,7 +6421,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -6610,7 +6610,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -6816,7 +6816,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -7022,7 +7022,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -7228,7 +7228,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -7434,7 +7434,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -7640,7 +7640,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -7846,7 +7846,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -8052,7 +8052,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -8248,7 +8248,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -8437,7 +8437,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -8643,7 +8643,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -8832,7 +8832,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -9047,7 +9047,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -9236,7 +9236,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -9442,7 +9442,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -9631,7 +9631,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -9837,7 +9837,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -10071,7 +10071,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
@@ -10270,7 +10270,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity, or strict order not available",
             "content": {
               "application/json": {
                 "schema": {
