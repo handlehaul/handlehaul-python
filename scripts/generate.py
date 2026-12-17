@@ -539,7 +539,7 @@ class {name}({base}):
         {ind}videos = {aw}hh.tiktok.posts("tiktok")
 
     Args:
-        api_key: ``kd_live_...`` or ``kd_test_...`` (sample data, free). Defaults to the ``HANDLEHAUL_API_KEY``
+        api_key: ``hh_live_...`` or ``hh_test_...`` (sample data, free). Defaults to the ``HANDLEHAUL_API_KEY``
             environment variable.
         base_url: Defaults to https://api.handlehaul.com/v1 (or ``HANDLEHAUL_BASE_URL``).
         timeout: Seconds per attempt. Default 60.

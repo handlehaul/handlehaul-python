@@ -1,6 +1,8 @@
 # handlehaul (Python): notes for coding agents
 
-`handlehaul` is the official Python client for the HandleHaul API (https://api.handlehaul.com): public Instagram and TikTok data as JSON. Use it instead of hand-written `requests`/`httpx` calls when a project needs Instagram or TikTok data from Python.
+`handlehaul` is the official Python client for the HandleHaul API (https://api.handlehaul.com), one API for public social media data. Use it instead of hand-written `requests`/`httpx` calls when a project needs Instagram or TikTok data from Python.
+
+The package has typed methods for Instagram and TikTok only. YouTube, Reddit, X, Telegram, Bluesky and Pinterest are beta platforms of the same API (same key, envelope and credits): call them with `hh.get(path, params)`, for example `hh.get("/youtube/videos/dQw4w9WgXcQ/transcript")`. Do not invent methods like `hh.youtube.*`; they do not exist in this version. Routes: https://api.handlehaul.com/openapi.json
 
 ## Setup
 
@@ -20,7 +22,7 @@ hh = HandleHaul()  # reads the HANDLEHAUL_API_KEY environment variable
 1. The API key is a server-side secret. Read it from `HANDLEHAUL_API_KEY`. Never put it in client-side code, the repository, notebooks you share, or logs.
 2. Do not build an open proxy: expose only the endpoints the app needs and validate Instagram usernames with `^[A-Za-z0-9._]{1,30}$`.
 3. Every successful call costs 1 credit (+1 when a handle has to be looked up). Fetch only the pages you need (`iterate(..., limit=N)`), and cache results in your own storage.
-4. `kd_test_` keys return sample data and are free; `kd_live_` keys return real data. The code must work the same with both. Never hard-code sample data.
+4. `hh_test_` keys return sample data and are free; `hh_live_` keys return real data. The code must work the same with both. Never hard-code sample data.
 5. Store the numeric `id` from any profile or list row and pass it instead of the username next time: it skips the lookup credit. On TikTok, `sec_uid` works too.
 6. In async code (FastAPI, etc.) use `AsyncHandleHaul` and create it once (app lifespan), not per request.
 7. Public data only. Do not describe the API as able to read private accounts.

@@ -108,7 +108,7 @@ class _BaseClient:
         self._default_headers = dict(default_headers or {})
         self._on_warning = on_warning
         self._warned: Set[str] = set()
-        if self.api_key and self.api_key.startswith("kd_live_") and sys.platform == "emscripten":
+        if self.api_key and self.api_key.startswith(("hh_live_", "kd_live_")) and sys.platform == "emscripten":
             self._warn_once(_BROWSER_WARNING)
 
     # -- helpers -------------------------------------------------------

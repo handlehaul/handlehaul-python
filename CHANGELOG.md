@@ -2,6 +2,11 @@
 
 All notable changes to this package are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- The live-key warning under Pyodide now also fires for `hh_live_` keys (HandleHaul's key prefix); older `kd_live_` keys still trigger it.
+- README, AGENTS.md and llms.txt: the API now covers 8 platforms. Instagram and TikTok keep their typed methods; YouTube, Reddit, X, Telegram, Bluesky and Pinterest (beta) are called with `hh.get()`. Sandbox keys are `hh_test_`, and pricing points to handlehaul.com/pricing.
+
 ## 0.1.1 (2026-12-02)
 
 - `hh.instagram` methods now call the platform-prefixed paths `/v1/instagram/...` (for example `/v1/instagram/users/{user}/followers`), matching `/v1/tiktok/...`. Method names are unchanged, and the old unprefixed paths keep working on the API.

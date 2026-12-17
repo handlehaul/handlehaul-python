@@ -7,12 +7,14 @@
 [![CI](https://github.com/handlehaul/handlehaul-python/actions/workflows/ci.yml/badge.svg)](https://github.com/handlehaul/handlehaul-python/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0A0A0A.svg)](LICENSE)
 
-Official Python client for the [HandleHaul API](https://handlehaul.com): give it a handle, get public Instagram and TikTok data back as clean JSON.
+Official Python client for the [HandleHaul API](https://handlehaul.com), one API for public social media data: give it a handle, get public data back as clean JSON.
+
+The API covers 8 platforms with 77 endpoints. Instagram (36) and TikTok (19) are generally available; YouTube, Reddit, X, Telegram, Bluesky and Pinterest are in beta. This package has typed methods for Instagram and TikTok; call the beta platforms with `hh.get()`, as shown in [Other platforms (beta)](#other-platforms-beta).
 
 - **Instagram:** profiles, followers and following in real **newest-first** order, posts, reels, tagged posts, stories, highlights, comments, likers, hashtags, places, audio, search and URL resolve.
 - **TikTok:** profiles, videos and photo posts, reposts, liked videos, followers and following, playlists, stories, comments and replies, **transcripts**, music, hashtags and search.
 - **Sync and async:** `HandleHaul` and `AsyncHandleHaul`, built on `httpx` (the only dependency). Python 3.9+.
-- **Typed:** `py.typed`, `TypedDict` items, a fully annotated method for each of the 54 API routes, generated from the [OpenAPI spec](https://api.handlehaul.com/openapi.json).
+- **Typed:** `py.typed`, `TypedDict` items, a fully annotated method for each of 54 routes (Instagram, TikTok, account and status), generated from the [OpenAPI spec](https://api.handlehaul.com/openapi.json).
 - **Batteries included:** auto-pagination iterators, retries with backoff that honour `Retry-After`, timeouts, typed exceptions, and what every call cost in `meta`.
 
 Public data only: private accounts answer `private_account`, and that call is free.
@@ -24,7 +26,7 @@ pip install handlehaul
 # or: uv add handlehaul / poetry add handlehaul
 ```
 
-Get an API key at [api.handlehaul.com/signup](https://api.handlehaul.com/signup) and set it as `HANDLEHAUL_API_KEY` on your server.
+Get an API key at [api.handlehaul.com/signup](https://api.handlehaul.com/signup) (email code or Google) and set it as `HANDLEHAUL_API_KEY` on your server. Sandbox keys (`hh_test_...`) return sample data at no cost.
 
 ## Quickstart
 
@@ -116,6 +118,35 @@ tt.search("coffee", type="videos", region="US")  # top | users | videos | photo 
 ```
 
 Every TikTok method also takes `raw=True` to get TikTok's own JSON in `data` instead of HandleHaul's fields (same price).
+
+## Other platforms (beta)
+
+YouTube (8 endpoints), Reddit (5), X (3), Telegram (1), Bluesky (3) and Pinterest (2) are in beta. They use the same API key, the same `data` / `pagination` / `meta` envelope and the same credits as Instagram and TikTok. Beta means the routes and fields are stable enough to build on, and fields may still be added. This package has no typed methods for them yet: `hh.get(path, params)` calls any `/v1` path with the same auth, retries, timeouts and exceptions, and returns the JSON body as a `dict`.
+
+```python
+from urllib.parse import quote
+
+channel = hh.get("/youtube/channels/@nasa")["data"]
+print(channel["title"], channel["counts"])
+
+hh.get("/youtube/videos/dQw4w9WgXcQ/transcript", {"lang": "en"})
+hh.get("/reddit/subreddits/python/posts", {"sort": "top", "time": "week", "limit": 50})
+hh.get("/x/posts/" + quote("https://x.com/nasa/status/1234567890", safe=""))  # encode links in the path
+hh.get("/telegram/channels/durov/posts")
+
+# Walk a cursor by hand: each page is one billed call
+params = {"q": "espresso", "type": "video"}
+for _ in range(2):
+    body = hh.get("/youtube/search", params)
+    for video in body["data"]:
+        print(video["title"])
+    cursor = body["pagination"]["next_cursor"]
+    if not cursor:
+        break
+    params["cursor"] = cursor
+```
+
+`AsyncHandleHaul.get()` works the same way with `await`. Routes, parameters and fields per platform: [YouTube](https://api.handlehaul.com/docs/youtube-api), [Reddit](https://api.handlehaul.com/docs/reddit-api), [X](https://api.handlehaul.com/docs/x-api), [Telegram](https://api.handlehaul.com/docs/telegram-api), [Bluesky](https://api.handlehaul.com/docs/bluesky-api), [Pinterest](https://api.handlehaul.com/docs/pinterest-api). Four newer Instagram routes (`/instagram/users/{user}/following/search`, `/instagram/posts/{post}/likers/all`, `/instagram/search/posts`, `/instagram/oembed`) have no typed method in this version either; `hh.get()` calls them the same way.
 
 ## Async
 
@@ -221,7 +252,7 @@ hh = HandleHaul(
 hh.instagram.profile("natgeo", timeout=10.0)   # per call
 ```
 
-Bring your own `httpx.Client` / `httpx.AsyncClient` (proxies, custom transports, test mocks) with `http_client=`. For a route newer than this package, `hh.get("/some/new-route", {"param": "value"})` returns the raw JSON body with the same auth, retries and errors.
+Bring your own `httpx.Client` / `httpx.AsyncClient` (proxies, custom transports, test mocks) with `http_client=`. For a route this package has no method for (the beta platforms, or a newer route), `hh.get("/some/route", {"param": "value"})` returns the raw JSON body with the same auth, retries and errors.
 
 ## Credits, cache and meta
 
@@ -243,7 +274,7 @@ Check your balance and limits without being charged with `hh.account()`. `hh.sta
 
 ## Sandbox keys
 
-Keys that start with `kd_test_` return realistic sample data in exactly the live schema, are free and never fetch anything live. Use them in development and CI. Special usernames test your error handling: `private_anything` (403), `ghost_anything` (404), `hidden_anything` (empty list with `meta["list_hidden"]`). Code written against a test key works unchanged with a `kd_live_` key.
+Keys that start with `hh_test_` return realistic sample data in exactly the live schema, are free and never fetch anything live. Use them in development and CI. Special usernames test your error handling: `private_anything` (403), `ghost_anything` (404), `hidden_anything` (empty list with `meta["list_hidden"]`). Code written against a test key works unchanged with an `hh_live_` key.
 
 ## Keep your key on the server
 
@@ -319,17 +350,17 @@ Account and service (on the client):
 |---|---|---|
 | `account()` | `GET /v1/account` | `Response[Account]` (free) |
 | `status()` | `GET /v1/status` | `Response[Status]` (no key) |
-| `get(path, params)` | any `GET /v1/...` | raw JSON `dict` |
+| `get(path, params)` | any `GET /v1/...`, including the beta platforms | raw JSON `dict` |
 
 Every method that returns a `Page` and takes a cursor also has `.iterate()` and `.pages()`. All data methods accept `fresh=True` and a per-call `timeout=`.
 
 ## Pricing
 
-1 credit per successful call, a following page included; +1 credit when a handle has to be looked up first (send numeric ids to skip it). Cache hits, failed calls and our own 429s are free, and every answer shows its cost in `meta["credits_charged"]`. Credit packs start at $29 and never expire. See [api.handlehaul.com/pricing](https://api.handlehaul.com/pricing).
+1 credit per successful call on every platform, a following page included; +1 credit when a handle has to be looked up first (send numeric ids to skip it). Cache hits, failed calls and our own 429s are free, and every answer shows its cost in `meta["credits_charged"]`. Buy credits with a plan, or pay as you go from $20 at $2.50 per 1,000 calls with no plan needed ($2.00 per 1,000 for extra credits on a plan). Credits are kept until used. See [handlehaul.com/pricing](https://handlehaul.com/pricing).
 
 ## MCP server for AI assistants
 
-Prefer asking in plain words? The hosted HandleHaul MCP server gives Claude, Cursor, VS Code Copilot, Codex and other assistants the same endpoints with the same key: [api.handlehaul.com/docs/mcp](https://api.handlehaul.com/docs/mcp).
+Prefer asking in plain words? The hosted HandleHaul MCP server gives Claude, Cursor, VS Code Copilot, Codex and other assistants the same endpoints, beta platforms included, with the same key: [api.handlehaul.com/docs/mcp](https://api.handlehaul.com/docs/mcp).
 
 ## Development
 
@@ -351,10 +382,11 @@ python scripts/generate.py && ruff format src
 - Website: [handlehaul.com](https://handlehaul.com)
 - Docs: [api.handlehaul.com/docs](https://api.handlehaul.com/docs)
 - OpenAPI 3.1 spec: [api.handlehaul.com/openapi.json](https://api.handlehaul.com/openapi.json)
+- Pricing: [handlehaul.com/pricing](https://handlehaul.com/pricing)
 - All docs for LLMs: [api.handlehaul.com/llms-full.txt](https://api.handlehaul.com/llms-full.txt)
 - Notes for coding agents: [AGENTS.md](AGENTS.md)
 - Support: [support@handlehaul.com](mailto:support@handlehaul.com)
 
 ## License
 
-MIT © Oxynlabs, LLC
+MIT © Oxynlabs, LLC. HandleHaul is operated by Oxynlabs, LLC and is not affiliated with Instagram, Meta, TikTok, YouTube, Google, Reddit, X, Telegram, Bluesky or Pinterest.
