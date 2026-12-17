@@ -17,7 +17,8 @@ Nine new Instagram methods; the client now covers all 63 Instagram, TikTok and a
 - `CommentsSort` gains `"verified"`; `ListMeta` gains `truncated` and `like_count`; `Account["plan"]` is `payg`, `starter`, `growth` or `pro`.
 - `strict_order=True` on followers and following no longer answers `order_unavailable`: it asks for newest-first order even when that is slow. Check `meta["order"]`.
 - The beta platforms (YouTube, Reddit, X, Telegram, Bluesky, Pinterest) have no typed methods yet: reach them with `hh.get()`. The generator skips their routes, so pulling a newer spec does not break.
-- Docs use the `hh_live_` / `hh_test_` key prefixes; the browser-runtime live-key warning recognises them.
+- The live-key warning under Pyodide now also fires for `hh_live_` keys (HandleHaul's key prefix); older `kd_live_` keys still trigger it.
+- README, AGENTS.md and llms.txt: the API now covers 8 platforms. Instagram and TikTok keep their typed methods; YouTube, Reddit, X, Telegram, Bluesky and Pinterest (beta) are called with `hh.get()`. Sandbox keys are `hh_test_`, and pricing points to handlehaul.com/pricing.
 - Generated docstrings no longer repeat the summary.
 - Every successful call costs 1 credit (+1 when a username must be looked up on a user list); `hh_test_` keys return sample data for free; private accounts answer `403 private_account` (free).
 
