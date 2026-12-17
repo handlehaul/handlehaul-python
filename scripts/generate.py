@@ -234,11 +234,18 @@ def annotation_for(schema: Dict[str, Any]) -> str:
     return SCALARS.get(t, "str")
 
 
+def in_sdk(path: str) -> bool:
+    # The SDK covers Instagram, TikTok and the root utilities; other platforms (beta) are skipped, reachable via get().
+    return path.startswith(("/instagram/", "/tiktok/")) or path in ("/account", "/status")
+
+
 def load_ops() -> List[Op]:
     spec = json.loads(SPEC.read_text())
     ops: List[Op] = []
     missing = []
     for raw_path, item in spec["paths"].items():
+        if not in_sdk(raw_path):
+            continue
         for method, o in item.items():
             if method != "get":
                 raise SystemExit(f"{method.upper()} {raw_path}: only GET routes are supported")

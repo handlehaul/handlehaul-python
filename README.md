@@ -12,7 +12,7 @@ Official Python client for the [HandleHaul API](https://handlehaul.com): give it
 - **Instagram:** profiles, followers and following in real **newest-first** order, following search, posts, reels, long-form videos, tagged posts, stories, highlights, Add Yours, comments, likers, post insights, hashtags, places, audio, search, oEmbed and URL resolve.
 - **TikTok:** profiles, videos and photo posts, reposts, liked videos, followers and following, playlists, stories, comments and replies, **transcripts**, music, hashtags and search.
 - **Sync and async:** `HandleHaul` and `AsyncHandleHaul`, built on `httpx` (the only dependency). Python 3.9+.
-- **Typed:** `py.typed`, `TypedDict` items, a fully annotated method for each of the 63 API routes, generated from the [OpenAPI spec](https://api.handlehaul.com/openapi.json).
+- **Typed:** `py.typed`, `TypedDict` items, a fully annotated method for each of the 63 Instagram, TikTok and account API routes, generated from the [OpenAPI spec](https://api.handlehaul.com/openapi.json).
 - **Batteries included:** auto-pagination iterators, retries with backoff that honour `Retry-After`, timeouts, typed exceptions, and what every call cost in `meta`.
 
 Public data only: private accounts answer `403 private_account`, and that call is free.
@@ -232,7 +232,7 @@ hh = HandleHaul(
 hh.instagram.profile("natgeo", timeout=10.0)   # per call
 ```
 
-Bring your own `httpx.Client` / `httpx.AsyncClient` (proxies, custom transports, test mocks) with `http_client=`. For a route newer than this package, `hh.get("/some/new-route", {"param": "value"})` returns the raw JSON body with the same auth, retries and errors.
+Bring your own `httpx.Client` / `httpx.AsyncClient` (proxies, custom transports, test mocks) with `http_client=`. For a route newer than this package, `hh.get("/some/new-route", {"param": "value"})` returns the raw JSON body with the same auth, retries and errors. The beta platforms (YouTube, Reddit, X, Telegram, Bluesky, Pinterest) are reachable that way until they get typed methods, for example `hh.get("/youtube/videos/dQw4w9WgXcQ")`.
 
 ## Credits, cache and meta
 

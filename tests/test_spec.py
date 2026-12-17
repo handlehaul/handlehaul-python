@@ -20,10 +20,11 @@ from handlehaul._errors import ErrorCode
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SPEC = json.loads((ROOT / "scripts" / "openapi.json").read_text())
 sys.path.insert(0, str(ROOT / "scripts"))
-from generate import ROUTES  # noqa: E402
+from generate import ROUTES, in_sdk  # noqa: E402
 
+# The SDK covers Instagram, TikTok and the root utilities (beta platforms are skipped by the generator).
 OPERATIONS: List[Tuple[str, str, Dict[str, Any]]] = [
-    (path, op["operationId"], op) for path, item in SPEC["paths"].items() for op in item.values()
+    (path, op["operationId"], op) for path, item in SPEC["paths"].items() if in_sdk(path) for op in item.values()
 ]
 
 
