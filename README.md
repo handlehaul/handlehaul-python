@@ -9,15 +9,15 @@
 
 Official Python client for the [HandleHaul API](https://handlehaul.com), one API for public social media data: give it a handle, get public data back as clean JSON.
 
-The API covers 8 platforms with 77 endpoints. Instagram (36) and TikTok (19) are generally available; YouTube, Reddit, X, Telegram, Bluesky and Pinterest are in beta. This package has typed methods for Instagram and TikTok; call the beta platforms with `hh.get()`, as shown in [Other platforms (beta)](#other-platforms-beta).
+The API covers 8 platforms with 82 endpoints. Instagram (41) and TikTok (19) are generally available; YouTube, Reddit, X, Telegram, Bluesky and Pinterest are in beta. This package has typed methods for Instagram and TikTok; call the beta platforms with `hh.get()`, as shown in [Other platforms (beta)](#other-platforms-beta).
 
-- **Instagram:** profiles, followers and following in real **newest-first** order, posts, reels, tagged posts, stories, highlights, comments, likers, hashtags, places, audio, search and URL resolve.
+- **Instagram:** profiles, followers and following in real **newest-first** order, following search, posts, reels, long-form videos, tagged posts, stories, highlights, Add Yours, comments, likers, post insights, hashtags, places, audio, search, oEmbed and URL resolve.
 - **TikTok:** profiles, videos and photo posts, reposts, liked videos, followers and following, playlists, stories, comments and replies, **transcripts**, music, hashtags and search.
 - **Sync and async:** `HandleHaul` and `AsyncHandleHaul`, built on `httpx` (the only dependency). Python 3.9+.
-- **Typed:** `py.typed`, `TypedDict` items, a fully annotated method for each of 54 routes (Instagram, TikTok, account and status), generated from the [OpenAPI spec](https://api.handlehaul.com/openapi.json).
+- **Typed:** `py.typed`, `TypedDict` items, a fully annotated method for each of 63 routes (Instagram, TikTok, account and status), generated from the [OpenAPI spec](https://api.handlehaul.com/openapi.json).
 - **Batteries included:** auto-pagination iterators, retries with backoff that honour `Retry-After`, timeouts, typed exceptions, and what every call cost in `meta`.
 
-Public data only: private accounts answer `private_account`, and that call is free.
+Public data only: private accounts answer `403 private_account`, and that call is free.
 
 ## Install
 
@@ -62,19 +62,25 @@ ig.account_details("natgeo")                  # joined, country, former username
 # Followers and following, newest first: position 1 = most recent
 ig.followers("natgeo")                        # up to 25 a page
 ig.following("natgeo")                        # up to about 200 a page
+ig.search_following("natgeo", q="nasa")       # does @natgeo follow @nasa?
 
 # Content
 ig.posts("natgeo")
 ig.reels("natgeo", sort="views")
 ig.tagged("natgeo"); ig.reposts("natgeo")
 ig.stories("natgeo"); ig.highlights("natgeo"); ig.highlight("17900000000000000")
-ig.related("natgeo")                          # similar accounts
+ig.longform("natgeo")                         # long-form "Features" episodes
+ig.related("natgeo", with_posts=True)         # similar accounts, each with recent_posts and social_context
 
 # Posts, comments, likers
 ig.post("https://www.instagram.com/p/C0abc123/")
 ig.post_stats(["C0abc123", "C0def456"])       # 1 to 20 posts in one call
-ig.post_comments("C0abc123", sort="newest")
+ig.post_insights("C0abc123")                  # likes, comments, created_at, boosted
+ig.post_comments("C0abc123", sort="newest")   # or "top", "verified"
 ig.post_likers("C0abc123")
+likers = ig.post_likers_all("C0abc123")       # up to about 100 likers in one call
+likers.meta["truncated"]                      # True = partial, False = complete, None = likes hidden
+ig.embed("https://www.instagram.com/reel/C0abc123/")  # oEmbed data, or where an instagram.com/s/ link points
 ig.comment_replies("17800000000000000", post="C0abc123")
 ig.comment_likers("17800000000000000")
 
@@ -82,8 +88,13 @@ ig.comment_likers("17800000000000000")
 ig.hashtag("travel"); ig.hashtag_posts("travel")
 ig.place("213385402"); ig.place_posts("213385402", sort="recent")
 ig.audio("1000000000000000"); ig.audio_reels("1000000000000000"); ig.audio_trending()
-ig.search_users("coffee"); ig.search_hashtags("coffee"); ig.search_audio("coffee")
+ig.search_users("coffee"); ig.search_hashtags("coffee"); ig.search_audio("coffee"); ig.search_posts("coffee")
 ig.search_places(q="cafe")                    # or lat=..., lng=...
+
+# Add Yours stickers (template_id comes from a story's add_yours field)
+ig.add_yours_template("18012345678901234")
+joined = ig.add_yours_participants("18012345678901234").data
+ig.add_yours_stories("18012345678901234", user_ids=[u["id"] for u in joined[:20]])  # or "1,2,3"
 
 # Any instagram.com link to its type and ids (free)
 ig.resolve("https://www.instagram.com/reel/C0abc123/")
@@ -91,7 +102,7 @@ ig.resolve("https://www.instagram.com/reel/C0abc123/")
 
 Instagram does not share follow dates with anyone. To know *when* a follow happened, save the first page on a schedule and compare: see [`examples/new_followers_diff.py`](examples/new_followers_diff.py). An account missing from a single call is not an unfollow (a page can come back one row short); confirm over several calls before acting on it.
 
-Want only newest-first answers? Pass `strict_order=True` to `followers()` / `following()`: on the rare call where only another order is available you get `503 order_unavailable` (free) instead of a list in a different order. Every follow list says its order in `meta["order"]`.
+Want newest-first order on every call? Pass `strict_order=True` to `followers()` / `following()`: the API keeps asking for that order even when it is slow to get (followers can take about 10 seconds). It never causes an error, so still check `meta["order"]`, which every follow list carries.
 
 ## TikTok
 
@@ -146,7 +157,7 @@ for _ in range(2):
     params["cursor"] = cursor
 ```
 
-`AsyncHandleHaul.get()` works the same way with `await`. Routes, parameters and fields per platform: [YouTube](https://api.handlehaul.com/docs/youtube-api), [Reddit](https://api.handlehaul.com/docs/reddit-api), [X](https://api.handlehaul.com/docs/x-api), [Telegram](https://api.handlehaul.com/docs/telegram-api), [Bluesky](https://api.handlehaul.com/docs/bluesky-api), [Pinterest](https://api.handlehaul.com/docs/pinterest-api). Four newer Instagram routes (`/instagram/users/{user}/following/search`, `/instagram/posts/{post}/likers/all`, `/instagram/search/posts`, `/instagram/oembed`) have no typed method in this version either; `hh.get()` calls them the same way.
+`AsyncHandleHaul.get()` works the same way with `await`. Routes, parameters and fields per platform: [YouTube](https://api.handlehaul.com/docs/youtube-api), [Reddit](https://api.handlehaul.com/docs/reddit-api), [X](https://api.handlehaul.com/docs/x-api), [Telegram](https://api.handlehaul.com/docs/telegram-api), [Bluesky](https://api.handlehaul.com/docs/bluesky-api), [Pinterest](https://api.handlehaul.com/docs/pinterest-api).
 
 ## Async
 
@@ -265,6 +276,8 @@ page.meta["credits_remaining"]   # your balance
 page.meta["cached"]              # True = served from cache, free
 page.meta.get("lookup_credits")  # present when 1 credit paid for looking up a handle
 page.meta.get("order")           # "newest_first" | "unspecified" (Instagram follow lists)
+# post_likers_all() only: meta["truncated"] (True = partial, False = complete, None = like count hidden)
+# and meta["like_count"]
 page.meta["request_id"]          # quote it to support
 ```
 
@@ -298,15 +311,21 @@ Instagram (`hh.instagram`):
 | `stories(user, by=)` | `GET /v1/instagram/users/{user}/stories` | `Page[Story]` |
 | `highlights(user, by=)` | `GET /v1/instagram/users/{user}/highlights` | `Page[Highlight]` |
 | `account_details(user, by=)` | `GET /v1/instagram/users/{user}/account-details` | `Response[AccountDetails]` |
-| `related(user, by=)` | `GET /v1/instagram/users/{user}/related` | `Page[User]` |
+| `search_following(user, q=, by=)` | `GET /v1/instagram/users/{user}/following/search` | `Page[User]` (accounts `user` follows that match `q`) |
+| `longform(user, by=)` | `GET /v1/instagram/users/{user}/longform` | `Page[Longform]` |
+| `related(user, with_posts=, by=)` | `GET /v1/instagram/users/{user}/related` | `Page[SuggestedUser]` (`recent_posts`, `social_context` with `with_posts=True`) |
 | `search_users(q)` | `GET /v1/instagram/search/users` | `Page[User]` |
 | `search_hashtags(q)` | `GET /v1/instagram/search/hashtags` | `Page[Hashtag]` |
 | `search_places(q=, lat=, lng=)` | `GET /v1/instagram/search/places` | `Page[Place]` |
 | `search_audio(q)` | `GET /v1/instagram/search/audio` | `Page[Audio]` |
+| `search_posts(q)` | `GET /v1/instagram/search/posts` | `Page[Media]` |
 | `post(post)` | `GET /v1/instagram/posts/{post}` | `Response[Media]` |
 | `post_stats(ids)` | `GET /v1/instagram/posts/stats` | `Response[List[MediaStats]]` |
-| `post_comments(post, sort=)` | `GET /v1/instagram/posts/{post}/comments` | `Page[Comment]` |
+| `post_insights(post)` | `GET /v1/instagram/posts/{post}/insights` | `Response[PostInsights]` |
+| `post_comments(post, sort=)` | `GET /v1/instagram/posts/{post}/comments` | `Page[Comment]` (`sort`: `top`, `newest`, `verified`) |
 | `post_likers(post)` | `GET /v1/instagram/posts/{post}/likers` | `Page[User]` |
+| `post_likers_all(post)` | `GET /v1/instagram/posts/{post}/likers/all` | `Page[User]`, one page of up to about 100 to 200 (`meta["truncated"]`, `meta["like_count"]`) |
+| `embed(url)` | `GET /v1/instagram/oembed` | `Response[Embed]` |
 | `comment_replies(comment_id, post=)` | `GET /v1/instagram/comments/{comment}/replies` | `Page[Comment]` |
 | `comment_likers(comment_id)` | `GET /v1/instagram/comments/{comment}/likers` | `Page[User]` |
 | `story(story_id)` | `GET /v1/instagram/stories/{story}` | `Response[Story]` |
@@ -318,6 +337,9 @@ Instagram (`hh.instagram`):
 | `audio(audio_id)` | `GET /v1/instagram/audio/{audio}` | `Response[Audio]` |
 | `audio_reels(audio_id)` | `GET /v1/instagram/audio/{audio}/reels` | `Page[Media]` |
 | `audio_trending()` | `GET /v1/instagram/audio/trending` | `Page[Audio]` |
+| `add_yours_template(template)` | `GET /v1/instagram/add-yours/{template}` | `Response[AddYoursTemplate]` |
+| `add_yours_participants(template)` | `GET /v1/instagram/add-yours/{template}/participants` | `Page[User]` |
+| `add_yours_stories(template, user_ids=)` | `GET /v1/instagram/add-yours/{template}/stories` | `Page[Story]` (1 to 20 user ids: a list or `"1,2"`) |
 | `resolve(url)` | `GET /v1/instagram/resolve` | `Response[ResolveResult]` (free) |
 
 TikTok (`hh.tiktok`):

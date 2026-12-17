@@ -20,24 +20,29 @@ from ._base import (
 from ._types import (
     Account,
     AccountDetails,
+    AddYoursTemplate,
     Audio,
     Comment,
     CommentsSort,
+    Embed,
     FollowItem,
     Hashtag,
     Highlight,
+    Longform,
     Media,
     MediaStats,
     Page,
     Place,
     PlacePostsSort,
     Post,
+    PostInsights,
     Profile,
     ReelsSort,
     ResolveResult,
     Response,
     Status,
     Story,
+    SuggestedUser,
     TikTokComment,
     TikTokHashtag,
     TikTokMusic,
@@ -78,11 +83,14 @@ class InstagramFollowersMethod(SyncListMethod[FollowItem]):
         """Followers, newest first. Up to 25 accounts a page. 1 credit a page.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
-                credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
+                (followers can take ~10 s). Never causes an error: check meta.order on each page.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -108,11 +116,14 @@ class InstagramFollowersMethod(SyncListMethod[FollowItem]):
         """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
-                credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
+                (followers can take ~10 s). Never causes an error: check meta.order on each page.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -148,11 +159,14 @@ class InstagramFollowersMethod(SyncListMethod[FollowItem]):
         """Every page, following ``next_cursor`` until it is None.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
-                credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
+                (followers can take ~10 s). Never causes an error: check meta.order on each page.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -168,7 +182,8 @@ class InstagramFollowersMethod(SyncListMethod[FollowItem]):
 
 
 class InstagramFollowingMethod(SyncListMethod[FollowItem]):
-    """Following, newest first. Up to about 200 accounts a page, newest first. 1 credit a page (free from cache).
+    """Following, newest first. Up to about 200 accounts a page, newest first when available (see meta.order). 1 credit
+    a page (free from cache).
 
     Call it for one page, or walk every page::
 
@@ -187,14 +202,18 @@ class InstagramFollowingMethod(SyncListMethod[FollowItem]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[FollowItem]:
-        """Following, newest first. Up to about 200 accounts a page, newest first. 1 credit a page (free from cache).
+        """Following, newest first. Up to about 200 accounts a page, newest first when available (see meta.order). 1 credit
+        a page (free from cache).
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
-                credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
+                (followers can take ~10 s). Never causes an error: check meta.order on each page.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -220,11 +239,14 @@ class InstagramFollowingMethod(SyncListMethod[FollowItem]):
         """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
-                credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
+                (followers can take ~10 s). Never causes an error: check meta.order on each page.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -260,11 +282,14 @@ class InstagramFollowingMethod(SyncListMethod[FollowItem]):
         """Every page, following ``next_cursor`` until it is None.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
-                credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
+                (followers can take ~10 s). Never causes an error: check meta.order on each page.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -301,9 +326,11 @@ class InstagramPostsMethod(SyncListMethod[Post]):
         """Recent posts. Newest posts first, about 12 a page. 1 credit a page.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
-                credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
@@ -325,9 +352,11 @@ class InstagramPostsMethod(SyncListMethod[Post]):
         """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
-                credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -354,9 +383,11 @@ class InstagramPostsMethod(SyncListMethod[Post]):
         """Every page, following ``next_cursor`` until it is None.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
-                credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -438,8 +469,7 @@ class InstagramSearchUsersMethod(SyncListMethod[User]):
 
 
 class InstagramReelsMethod(SyncListMethod[Media]):
-    """Reels of an account, newest first (or most viewed). Reels of an account, newest first (or most viewed). 1 credit
-    a page. Page size about 12.
+    """Reels of an account, newest first (or most viewed). 1 credit a page. Page size about 12.
 
     Docs: https://api.handlehaul.com/docs/instagram-reels-api
 
@@ -460,14 +490,16 @@ class InstagramReelsMethod(SyncListMethod[Media]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[Media]:
-        """Reels of an account, newest first (or most viewed). Reels of an account, newest first (or most viewed). 1 credit
-        a page. Page size about 12.
+        """Reels of an account, newest first (or most viewed). 1 credit a page. Page size about 12.
 
         Docs: https://api.handlehaul.com/docs/instagram-reels-api
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             sort: Order: recent or views (default recent).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
@@ -493,8 +525,11 @@ class InstagramReelsMethod(SyncListMethod[Media]):
         """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             sort: Order: recent or views (default recent).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
@@ -525,8 +560,11 @@ class InstagramReelsMethod(SyncListMethod[Media]):
         """Every page, following ``next_cursor`` until it is None.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             sort: Order: recent or views (default recent).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
@@ -541,7 +579,7 @@ class InstagramReelsMethod(SyncListMethod[Media]):
 
 
 class InstagramTaggedMethod(SyncListMethod[Media]):
-    """Posts the account is tagged in. Posts the account is tagged in. 1 credit a page. Page size about 12.
+    """Posts the account is tagged in. 1 credit a page. Page size about 12.
 
     Docs: https://api.handlehaul.com/docs/instagram-tagged-posts-api
 
@@ -561,13 +599,16 @@ class InstagramTaggedMethod(SyncListMethod[Media]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[Media]:
-        """Posts the account is tagged in. Posts the account is tagged in. 1 credit a page. Page size about 12.
+        """Posts the account is tagged in. 1 credit a page. Page size about 12.
 
         Docs: https://api.handlehaul.com/docs/instagram-tagged-posts-api
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
@@ -589,8 +630,11 @@ class InstagramTaggedMethod(SyncListMethod[Media]):
         """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -617,8 +661,11 @@ class InstagramTaggedMethod(SyncListMethod[Media]):
         """Every page, following ``next_cursor`` until it is None.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -630,7 +677,7 @@ class InstagramTaggedMethod(SyncListMethod[Media]):
 
 
 class InstagramRepostsMethod(SyncListMethod[Media]):
-    """Posts the account reposted. Posts the account reposted. 1 credit a page. Page size about 12.
+    """Posts the account reposted. 1 credit a page. Page size about 12.
 
     Docs: https://api.handlehaul.com/docs/instagram-tagged-posts-api
 
@@ -650,13 +697,16 @@ class InstagramRepostsMethod(SyncListMethod[Media]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[Media]:
-        """Posts the account reposted. Posts the account reposted. 1 credit a page. Page size about 12.
+        """Posts the account reposted. 1 credit a page. Page size about 12.
 
         Docs: https://api.handlehaul.com/docs/instagram-tagged-posts-api
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
@@ -680,8 +730,11 @@ class InstagramRepostsMethod(SyncListMethod[Media]):
         """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -708,8 +761,11 @@ class InstagramRepostsMethod(SyncListMethod[Media]):
         """Every page, following ``next_cursor`` until it is None.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -721,7 +777,7 @@ class InstagramRepostsMethod(SyncListMethod[Media]):
 
 
 class InstagramStoriesMethod(SyncListMethod[Story]):
-    """Live stories (last 24 hours). Live stories (last 24 hours). 1 credit a page.
+    """Live stories (last 24 hours). 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-stories-api
 
@@ -741,13 +797,16 @@ class InstagramStoriesMethod(SyncListMethod[Story]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[Story]:
-        """Live stories (last 24 hours). Live stories (last 24 hours). 1 credit a page.
+        """Live stories (last 24 hours). 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-stories-api
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
@@ -771,8 +830,11 @@ class InstagramStoriesMethod(SyncListMethod[Story]):
         """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -799,8 +861,11 @@ class InstagramStoriesMethod(SyncListMethod[Story]):
         """Every page, following ``next_cursor`` until it is None.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -812,7 +877,7 @@ class InstagramStoriesMethod(SyncListMethod[Story]):
 
 
 class InstagramHighlightsMethod(SyncListMethod[Highlight]):
-    """Story highlights of an account. Story highlights of an account. 1 credit a page.
+    """Story highlights of an account. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-highlights-api
 
@@ -832,13 +897,16 @@ class InstagramHighlightsMethod(SyncListMethod[Highlight]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[Highlight]:
-        """Story highlights of an account. Story highlights of an account. 1 credit a page.
+        """Story highlights of an account. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-highlights-api
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
@@ -862,8 +930,11 @@ class InstagramHighlightsMethod(SyncListMethod[Highlight]):
         """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -890,8 +961,11 @@ class InstagramHighlightsMethod(SyncListMethod[Highlight]):
         """Every page, following ``next_cursor`` until it is None.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -902,8 +976,8 @@ class InstagramHighlightsMethod(SyncListMethod[Highlight]):
         return self._walk(lambda c: self(user, by=by, cursor=c, fresh=fresh, timeout=timeout), cursor, limit, max_pages)
 
 
-class InstagramRelatedMethod(SyncListMethod[User]):
-    """Accounts similar to this one. Accounts similar to this one. 1 credit a page. Page size up to about 80.
+class InstagramRelatedMethod(SyncListMethod[SuggestedUser]):
+    """Accounts similar to this one. 1 credit a page. Page size up to about 80.
 
     Docs: https://api.handlehaul.com/docs/instagram-similar-accounts-api
 
@@ -918,43 +992,57 @@ class InstagramRelatedMethod(SyncListMethod[User]):
         self,
         user: str,
         *,
+        with_posts: Optional[bool] = None,
         by: Optional[UserBy] = None,
         cursor: Optional[str] = None,
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
-    ) -> Page[User]:
-        """Accounts similar to this one. Accounts similar to this one. 1 credit a page. Page size up to about 80.
+    ) -> Page[SuggestedUser]:
+        """Accounts similar to this one. 1 credit a page. Page size up to about 80.
 
         Docs: https://api.handlehaul.com/docs/instagram-similar-accounts-api
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
+            with_posts: true returns up to 30 accounts, each with recent_posts (id, shortcode, thumbnail) and
+                social_context. Same price.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
-            f"/instagram/users/{seg(user)}/related", {"by": by, "cursor": cursor, "fresh": fresh}, timeout
+            f"/instagram/users/{seg(user)}/related",
+            {"with_posts": with_posts, "by": by, "cursor": cursor, "fresh": fresh},
+            timeout,
         )
 
     def iterate(
         self,
         user: str,
         *,
+        with_posts: Optional[bool] = None,
         by: Optional[UserBy] = None,
         cursor: Optional[str] = None,
         fresh: Optional[bool] = None,
         limit: Optional[int] = None,
         max_pages: Optional[int] = None,
         timeout: Optional[float] = None,
-    ) -> Iterator[User]:
+    ) -> Iterator[SuggestedUser]:
         """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
+            with_posts: true returns up to 30 accounts, each with recent_posts (id, shortcode, thumbnail) and
+                social_context. Same price.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -963,7 +1051,16 @@ class InstagramRelatedMethod(SyncListMethod[User]):
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._items(
-            self.pages(user, by=by, cursor=cursor, fresh=fresh, limit=limit, max_pages=max_pages, timeout=timeout),
+            self.pages(
+                user,
+                with_posts=with_posts,
+                by=by,
+                cursor=cursor,
+                fresh=fresh,
+                limit=limit,
+                max_pages=max_pages,
+                timeout=timeout,
+            ),
             limit,
         )
 
@@ -971,18 +1068,24 @@ class InstagramRelatedMethod(SyncListMethod[User]):
         self,
         user: str,
         *,
+        with_posts: Optional[bool] = None,
         by: Optional[UserBy] = None,
         cursor: Optional[str] = None,
         fresh: Optional[bool] = None,
         limit: Optional[int] = None,
         max_pages: Optional[int] = None,
         timeout: Optional[float] = None,
-    ) -> Iterator[Page[User]]:
+    ) -> Iterator[Page[SuggestedUser]]:
         """Every page, following ``next_cursor`` until it is None.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
+            with_posts: true returns up to 30 accounts, each with recent_posts (id, shortcode, thumbnail) and
+                social_context. Same price.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -990,11 +1093,16 @@ class InstagramRelatedMethod(SyncListMethod[User]):
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return self._walk(lambda c: self(user, by=by, cursor=c, fresh=fresh, timeout=timeout), cursor, limit, max_pages)
+        return self._walk(
+            lambda c: self(user, with_posts=with_posts, by=by, cursor=c, fresh=fresh, timeout=timeout),
+            cursor,
+            limit,
+            max_pages,
+        )
 
 
 class InstagramPostCommentsMethod(SyncListMethod[Comment]):
-    """Comments on a post. Comments on a post. 1 credit a page. Page size about 15.
+    """Comments on a post. 1 credit a page. Page size about 15.
 
     Docs: https://api.handlehaul.com/docs/instagram-comments-api
 
@@ -1014,13 +1122,13 @@ class InstagramPostCommentsMethod(SyncListMethod[Comment]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[Comment]:
-        """Comments on a post. Comments on a post. 1 credit a page. Page size about 15.
+        """Comments on a post. 1 credit a page. Page size about 15.
 
         Docs: https://api.handlehaul.com/docs/instagram-comments-api
 
         Args:
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
-            sort: Order: top or newest (default top).
+            sort: Order: top or newest or verified (default top).
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1044,7 +1152,7 @@ class InstagramPostCommentsMethod(SyncListMethod[Comment]):
 
         Args:
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
-            sort: Order: top or newest (default top).
+            sort: Order: top or newest or verified (default top).
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -1071,7 +1179,7 @@ class InstagramPostCommentsMethod(SyncListMethod[Comment]):
 
         Args:
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
-            sort: Order: top or newest (default top).
+            sort: Order: top or newest or verified (default top).
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -1084,7 +1192,7 @@ class InstagramPostCommentsMethod(SyncListMethod[Comment]):
 
 
 class InstagramPostLikersMethod(SyncListMethod[User]):
-    """Accounts that liked a post. Accounts that liked a post. 1 credit a page. Page size about 100.
+    """Accounts that liked a post. 1 credit a page. Page size about 100.
 
     Docs: https://api.handlehaul.com/docs/instagram-likers-api
 
@@ -1098,7 +1206,7 @@ class InstagramPostLikersMethod(SyncListMethod[User]):
     def __call__(
         self, post: str, *, cursor: Optional[str] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Page[User]:
-        """Accounts that liked a post. Accounts that liked a post. 1 credit a page. Page size about 100.
+        """Accounts that liked a post. 1 credit a page. Page size about 100.
 
         Docs: https://api.handlehaul.com/docs/instagram-likers-api
 
@@ -1158,7 +1266,7 @@ class InstagramPostLikersMethod(SyncListMethod[User]):
 
 
 class InstagramCommentRepliesMethod(SyncListMethod[Comment]):
-    """Replies to a comment. Replies to a comment. 1 credit a page.
+    """Replies to a comment. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-comments-api
 
@@ -1178,7 +1286,7 @@ class InstagramCommentRepliesMethod(SyncListMethod[Comment]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[Comment]:
-        """Replies to a comment. Replies to a comment. 1 credit a page.
+        """Replies to a comment. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-comments-api
 
@@ -1250,7 +1358,7 @@ class InstagramCommentRepliesMethod(SyncListMethod[Comment]):
 
 
 class InstagramCommentLikersMethod(SyncListMethod[User]):
-    """Accounts that liked a comment. Accounts that liked a comment. 1 credit a page.
+    """Accounts that liked a comment. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-comments-api
 
@@ -1269,7 +1377,7 @@ class InstagramCommentLikersMethod(SyncListMethod[User]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[User]:
-        """Accounts that liked a comment. Accounts that liked a comment. 1 credit a page.
+        """Accounts that liked a comment. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-comments-api
 
@@ -1329,7 +1437,7 @@ class InstagramCommentLikersMethod(SyncListMethod[User]):
 
 
 class InstagramHighlightMethod(SyncListMethod[Story]):
-    """The stories inside a highlight. The stories inside a highlight. 1 credit a page.
+    """The stories inside a highlight. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-highlights-api
 
@@ -1348,7 +1456,7 @@ class InstagramHighlightMethod(SyncListMethod[Story]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[Story]:
-        """The stories inside a highlight. The stories inside a highlight. 1 credit a page.
+        """The stories inside a highlight. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-highlights-api
 
@@ -1411,7 +1519,7 @@ class InstagramHighlightMethod(SyncListMethod[Story]):
 
 
 class InstagramSearchHashtagsMethod(SyncListMethod[Hashtag]):
-    """Find hashtags. Find hashtags. 1 credit a page.
+    """Find hashtags. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-hashtag-api
 
@@ -1425,7 +1533,7 @@ class InstagramSearchHashtagsMethod(SyncListMethod[Hashtag]):
     def __call__(
         self, q: str, *, cursor: Optional[str] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Page[Hashtag]:
-        """Find hashtags. Find hashtags. 1 credit a page.
+        """Find hashtags. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-hashtag-api
 
@@ -1485,7 +1593,7 @@ class InstagramSearchHashtagsMethod(SyncListMethod[Hashtag]):
 
 
 class InstagramSearchPlacesMethod(SyncListMethod[Place]):
-    """Find places by name or near a point. Find places by name or near a point. 1 credit a page.
+    """Find places by name or near a point. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-location-api
 
@@ -1506,7 +1614,7 @@ class InstagramSearchPlacesMethod(SyncListMethod[Place]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[Place]:
-        """Find places by name or near a point. Find places by name or near a point. 1 credit a page.
+        """Find places by name or near a point. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-location-api
 
@@ -1583,7 +1691,7 @@ class InstagramSearchPlacesMethod(SyncListMethod[Place]):
 
 
 class InstagramSearchAudioMethod(SyncListMethod[Audio]):
-    """Find songs and original audio. Find songs and original audio. 1 credit a page.
+    """Find songs and original audio. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-audio-api
 
@@ -1597,7 +1705,7 @@ class InstagramSearchAudioMethod(SyncListMethod[Audio]):
     def __call__(
         self, q: str, *, cursor: Optional[str] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Page[Audio]:
-        """Find songs and original audio. Find songs and original audio. 1 credit a page.
+        """Find songs and original audio. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-audio-api
 
@@ -1657,7 +1765,7 @@ class InstagramSearchAudioMethod(SyncListMethod[Audio]):
 
 
 class InstagramHashtagPostsMethod(SyncListMethod[Media]):
-    """Top posts for a hashtag. Top posts for a hashtag. 1 credit a page.
+    """Top posts for a hashtag. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-hashtag-api
 
@@ -1671,7 +1779,7 @@ class InstagramHashtagPostsMethod(SyncListMethod[Media]):
     def __call__(
         self, tag: str, *, cursor: Optional[str] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Page[Media]:
-        """Top posts for a hashtag. Top posts for a hashtag. 1 credit a page.
+        """Top posts for a hashtag. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-hashtag-api
 
@@ -1731,7 +1839,7 @@ class InstagramHashtagPostsMethod(SyncListMethod[Media]):
 
 
 class InstagramPlacePostsMethod(SyncListMethod[Media]):
-    """Top or recent posts tagged at a place. Top or recent posts tagged at a place. 1 credit a page.
+    """Top or recent posts tagged at a place. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-location-api
 
@@ -1751,7 +1859,7 @@ class InstagramPlacePostsMethod(SyncListMethod[Media]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[Media]:
-        """Top or recent posts tagged at a place. Top or recent posts tagged at a place. 1 credit a page.
+        """Top or recent posts tagged at a place. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-location-api
 
@@ -1823,7 +1931,7 @@ class InstagramPlacePostsMethod(SyncListMethod[Media]):
 
 
 class InstagramAudioTrendingMethod(SyncListMethod[Audio]):
-    """Trending audio on Reels. Trending audio on Reels. 1 credit a page.
+    """Trending audio on Reels. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-audio-api
 
@@ -1837,7 +1945,7 @@ class InstagramAudioTrendingMethod(SyncListMethod[Audio]):
     def __call__(
         self, *, cursor: Optional[str] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Page[Audio]:
-        """Trending audio on Reels. Trending audio on Reels. 1 credit a page.
+        """Trending audio on Reels. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-audio-api
 
@@ -1892,7 +2000,7 @@ class InstagramAudioTrendingMethod(SyncListMethod[Audio]):
 
 
 class InstagramAudioReelsMethod(SyncListMethod[Media]):
-    """Reels that use an audio. Reels that use an audio. 1 credit a page.
+    """Reels that use an audio. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-audio-api
 
@@ -1911,7 +2019,7 @@ class InstagramAudioReelsMethod(SyncListMethod[Media]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[Media]:
-        """Reels that use an audio. Reels that use an audio. 1 credit a page.
+        """Reels that use an audio. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-audio-api
 
@@ -1970,9 +2078,559 @@ class InstagramAudioReelsMethod(SyncListMethod[Media]):
         return self._walk(lambda c: self(audio_id, cursor=c, fresh=fresh, timeout=timeout), cursor, limit, max_pages)
 
 
+class InstagramSearchFollowingMethod(SyncListMethod[User]):
+    """Search inside the accounts a user follows (does A follow B?). 1 credit a page. Page size the matches Instagram
+    returns, usually one page.
+
+    Docs: https://api.handlehaul.com/docs/instagram-following-api
+
+    Call it for one page, or walk every page::
+
+        page = hh.instagram.search_following("natgeo", q="...")
+        for item in hh.instagram.search_following.iterate("natgeo", q="...", limit=100):
+            ...
+    """
+
+    def __call__(
+        self,
+        user: str,
+        *,
+        q: str,
+        by: Optional[UserBy] = None,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        timeout: Optional[float] = None,
+    ) -> Page[User]:
+        """Search inside the accounts a user follows (does A follow B?). 1 credit a page. Page size the matches Instagram
+        returns, usually one page.
+
+        Docs: https://api.handlehaul.com/docs/instagram-following-api
+
+        Args:
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
+            q: What to search for (1 to 64 characters).
+            by: Optional: says whether user is a username or an id, instead of guessing from the digits.
+            cursor: ``next_cursor`` from the previous page.
+            fresh: True skips the cache (charged as a live call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._page(
+            f"/instagram/users/{seg(user)}/following/search",
+            {"q": q, "by": by, "cursor": cursor, "fresh": fresh},
+            timeout,
+        )
+
+    def iterate(
+        self,
+        user: str,
+        *,
+        q: str,
+        by: Optional[UserBy] = None,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> Iterator[User]:
+        """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
+
+        Args:
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
+            q: What to search for (1 to 64 characters).
+            by: Optional: says whether user is a username or an id, instead of guessing from the digits.
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._items(
+            self.pages(user, q=q, by=by, cursor=cursor, fresh=fresh, limit=limit, max_pages=max_pages, timeout=timeout),
+            limit,
+        )
+
+    def pages(
+        self,
+        user: str,
+        *,
+        q: str,
+        by: Optional[UserBy] = None,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> Iterator[Page[User]]:
+        """Every page, following ``next_cursor`` until it is None.
+
+        Args:
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
+            q: What to search for (1 to 64 characters).
+            by: Optional: says whether user is a username or an id, instead of guessing from the digits.
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._walk(
+            lambda c: self(user, q=q, by=by, cursor=c, fresh=fresh, timeout=timeout), cursor, limit, max_pages
+        )
+
+
+class InstagramPostLikersAllMethod(SyncListMethod[User]):
+    """Accounts that liked a post, in one call (Instagram returns up to about 100 to 200). 1 credit a page. Page size
+    one page, up to about 100 to 200 (meta.truncated says when it is partial).
+
+    Docs: https://api.handlehaul.com/docs/instagram-likers-api
+
+    Call it for one page, or walk every page::
+
+        page = hh.instagram.post_likers_all("...")
+        for item in hh.instagram.post_likers_all.iterate("...", limit=100):
+            ...
+    """
+
+    def __call__(
+        self, post: str, *, cursor: Optional[str] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
+    ) -> Page[User]:
+        """Accounts that liked a post, in one call (Instagram returns up to about 100 to 200). 1 credit a page. Page size
+        one page, up to about 100 to 200 (meta.truncated says when it is partial).
+
+        Docs: https://api.handlehaul.com/docs/instagram-likers-api
+
+        Args:
+            post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
+            cursor: ``next_cursor`` from the previous page.
+            fresh: True skips the cache (charged as a live call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._page(f"/instagram/posts/{seg(post)}/likers/all", {"cursor": cursor, "fresh": fresh}, timeout)
+
+    def iterate(
+        self,
+        post: str,
+        *,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> Iterator[User]:
+        """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
+
+        Args:
+            post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._items(
+            self.pages(post, cursor=cursor, fresh=fresh, limit=limit, max_pages=max_pages, timeout=timeout), limit
+        )
+
+    def pages(
+        self,
+        post: str,
+        *,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> Iterator[Page[User]]:
+        """Every page, following ``next_cursor`` until it is None.
+
+        Args:
+            post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._walk(lambda c: self(post, cursor=c, fresh=fresh, timeout=timeout), cursor, limit, max_pages)
+
+
+class InstagramSearchPostsMethod(SyncListMethod[Media]):
+    """Posts and reels for a keyword (Instagram top search results). 1 credit a page. Page size about 10.
+
+    Docs: https://api.handlehaul.com/docs/instagram-post-search-api
+
+    Call it for one page, or walk every page::
+
+        page = hh.instagram.search_posts("coffee")
+        for item in hh.instagram.search_posts.iterate("coffee", limit=100):
+            ...
+    """
+
+    def __call__(
+        self, q: str, *, cursor: Optional[str] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
+    ) -> Page[Media]:
+        """Posts and reels for a keyword (Instagram top search results). 1 credit a page. Page size about 10.
+
+        Docs: https://api.handlehaul.com/docs/instagram-post-search-api
+
+        Args:
+            q: What to search for (1 to 64 characters).
+            cursor: ``next_cursor`` from the previous page.
+            fresh: True skips the cache (charged as a live call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._page("/instagram/search/posts", {"q": q, "cursor": cursor, "fresh": fresh}, timeout)
+
+    def iterate(
+        self,
+        q: str,
+        *,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> Iterator[Media]:
+        """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
+
+        Args:
+            q: What to search for (1 to 64 characters).
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._items(
+            self.pages(q, cursor=cursor, fresh=fresh, limit=limit, max_pages=max_pages, timeout=timeout), limit
+        )
+
+    def pages(
+        self,
+        q: str,
+        *,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> Iterator[Page[Media]]:
+        """Every page, following ``next_cursor`` until it is None.
+
+        Args:
+            q: What to search for (1 to 64 characters).
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._walk(lambda c: self(q, cursor=c, fresh=fresh, timeout=timeout), cursor, limit, max_pages)
+
+
+class InstagramLongformMethod(SyncListMethod[Longform]):
+    """Long-form videos of an account (the profile's Features episodes). 1 credit a page.
+
+    Docs: https://api.handlehaul.com/docs/instagram-longform-api
+
+    Call it for one page, or walk every page::
+
+        page = hh.instagram.longform("natgeo")
+        for item in hh.instagram.longform.iterate("natgeo", limit=100):
+            ...
+    """
+
+    def __call__(
+        self,
+        user: str,
+        *,
+        by: Optional[UserBy] = None,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        timeout: Optional[float] = None,
+    ) -> Page[Longform]:
+        """Long-form videos of an account (the profile's Features episodes). 1 credit a page.
+
+        Docs: https://api.handlehaul.com/docs/instagram-longform-api
+
+        Args:
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
+            by: Optional: says whether user is a username or an id, instead of guessing from the digits.
+            cursor: ``next_cursor`` from the previous page.
+            fresh: True skips the cache (charged as a live call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._page(
+            f"/instagram/users/{seg(user)}/longform", {"by": by, "cursor": cursor, "fresh": fresh}, timeout
+        )
+
+    def iterate(
+        self,
+        user: str,
+        *,
+        by: Optional[UserBy] = None,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> Iterator[Longform]:
+        """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
+
+        Args:
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
+            by: Optional: says whether user is a username or an id, instead of guessing from the digits.
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._items(
+            self.pages(user, by=by, cursor=cursor, fresh=fresh, limit=limit, max_pages=max_pages, timeout=timeout),
+            limit,
+        )
+
+    def pages(
+        self,
+        user: str,
+        *,
+        by: Optional[UserBy] = None,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> Iterator[Page[Longform]]:
+        """Every page, following ``next_cursor`` until it is None.
+
+        Args:
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
+            by: Optional: says whether user is a username or an id, instead of guessing from the digits.
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._walk(lambda c: self(user, by=by, cursor=c, fresh=fresh, timeout=timeout), cursor, limit, max_pages)
+
+
+class InstagramAddYoursParticipantsMethod(SyncListMethod[User]):
+    """Accounts whose live story uses an Add Yours template. 1 credit a page.
+
+    Docs: https://api.handlehaul.com/docs/instagram-add-yours-api
+
+    Call it for one page, or walk every page::
+
+        page = hh.instagram.add_yours_participants("...")
+        for item in hh.instagram.add_yours_participants.iterate("...", limit=100):
+            ...
+    """
+
+    def __call__(
+        self,
+        template: str,
+        *,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        timeout: Optional[float] = None,
+    ) -> Page[User]:
+        """Accounts whose live story uses an Add Yours template. 1 credit a page.
+
+        Docs: https://api.handlehaul.com/docs/instagram-add-yours-api
+
+        Args:
+            template: Numeric Add Yours template id (add_yours.template_id on a story).
+            cursor: ``next_cursor`` from the previous page.
+            fresh: True skips the cache (charged as a live call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._page(
+            f"/instagram/add-yours/{seg(template)}/participants", {"cursor": cursor, "fresh": fresh}, timeout
+        )
+
+    def iterate(
+        self,
+        template: str,
+        *,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> Iterator[User]:
+        """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
+
+        Args:
+            template: Numeric Add Yours template id (add_yours.template_id on a story).
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._items(
+            self.pages(template, cursor=cursor, fresh=fresh, limit=limit, max_pages=max_pages, timeout=timeout), limit
+        )
+
+    def pages(
+        self,
+        template: str,
+        *,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> Iterator[Page[User]]:
+        """Every page, following ``next_cursor`` until it is None.
+
+        Args:
+            template: Numeric Add Yours template id (add_yours.template_id on a story).
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._walk(lambda c: self(template, cursor=c, fresh=fresh, timeout=timeout), cursor, limit, max_pages)
+
+
+class InstagramAddYoursStoriesMethod(SyncListMethod[Story]):
+    """The Add Yours stories of up to 20 participants, in one call. 1 credit a page. Page size one page, up to 20
+    stories.
+
+    Docs: https://api.handlehaul.com/docs/instagram-add-yours-api
+
+    Call it for one page, or walk every page::
+
+        page = hh.instagram.add_yours_stories("...", user_ids="...")
+        for item in hh.instagram.add_yours_stories.iterate("...", user_ids="...", limit=100):
+            ...
+    """
+
+    def __call__(
+        self,
+        template: str,
+        *,
+        user_ids: Union[str, Sequence[str]],
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        timeout: Optional[float] = None,
+    ) -> Page[Story]:
+        """The Add Yours stories of up to 20 participants, in one call. 1 credit a page. Page size one page, up to 20
+        stories.
+
+        Docs: https://api.handlehaul.com/docs/instagram-add-yours-api
+
+        Args:
+            template: Numeric Add Yours template id (add_yours.template_id on a story).
+            user_ids: 1 to 20 numeric user ids: a list, or one comma-separated string (from the participants
+                list).
+            cursor: ``next_cursor`` from the previous page.
+            fresh: True skips the cache (charged as a live call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._page(
+            f"/instagram/add-yours/{seg(template)}/stories",
+            {"user_ids": user_ids, "cursor": cursor, "fresh": fresh},
+            timeout,
+        )
+
+    def iterate(
+        self,
+        template: str,
+        *,
+        user_ids: Union[str, Sequence[str]],
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> Iterator[Story]:
+        """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
+
+        Args:
+            template: Numeric Add Yours template id (add_yours.template_id on a story).
+            user_ids: 1 to 20 numeric user ids: a list, or one comma-separated string (from the participants
+                list).
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._items(
+            self.pages(
+                template,
+                user_ids=user_ids,
+                cursor=cursor,
+                fresh=fresh,
+                limit=limit,
+                max_pages=max_pages,
+                timeout=timeout,
+            ),
+            limit,
+        )
+
+    def pages(
+        self,
+        template: str,
+        *,
+        user_ids: Union[str, Sequence[str]],
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> Iterator[Page[Story]]:
+        """Every page, following ``next_cursor`` until it is None.
+
+        Args:
+            template: Numeric Add Yours template id (add_yours.template_id on a story).
+            user_ids: 1 to 20 numeric user ids: a list, or one comma-separated string (from the participants
+                list).
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._walk(
+            lambda c: self(template, user_ids=user_ids, cursor=c, fresh=fresh, timeout=timeout),
+            cursor,
+            limit,
+            max_pages,
+        )
+
+
 class TikTokPostsMethod(SyncListMethod[TikTokPost]):
-    """Videos and photo posts of a TikTok account, newest first. Videos and photo posts of a TikTok account, newest
-    first. 1 credit a page. Page size about 16.
+    """Videos and photo posts of a TikTok account, newest first. 1 credit a page. Page size about 16.
 
     Docs: https://api.handlehaul.com/docs/tiktok-posts-api
 
@@ -1992,8 +2650,7 @@ class TikTokPostsMethod(SyncListMethod[TikTokPost]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokPost]:
-        """Videos and photo posts of a TikTok account, newest first. Videos and photo posts of a TikTok account, newest
-        first. 1 credit a page. Page size about 16.
+        """Videos and photo posts of a TikTok account, newest first. 1 credit a page. Page size about 16.
 
         Docs: https://api.handlehaul.com/docs/tiktok-posts-api
 
@@ -2067,7 +2724,7 @@ class TikTokPostsMethod(SyncListMethod[TikTokPost]):
 
 
 class TikTokRepostsMethod(SyncListMethod[TikTokPost]):
-    """Videos a TikTok account reposted. Videos a TikTok account reposted. 1 credit a page. Page size up to 30.
+    """Videos a TikTok account reposted. 1 credit a page. Page size up to 30.
 
     Docs: https://api.handlehaul.com/docs/tiktok-posts-api
 
@@ -2087,7 +2744,7 @@ class TikTokRepostsMethod(SyncListMethod[TikTokPost]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokPost]:
-        """Videos a TikTok account reposted. Videos a TikTok account reposted. 1 credit a page. Page size up to 30.
+        """Videos a TikTok account reposted. 1 credit a page. Page size up to 30.
 
         Docs: https://api.handlehaul.com/docs/tiktok-posts-api
 
@@ -2161,8 +2818,7 @@ class TikTokRepostsMethod(SyncListMethod[TikTokPost]):
 
 
 class TikTokLikedMethod(SyncListMethod[TikTokPost]):
-    """Videos a TikTok account liked (when its liked list is public). Videos a TikTok account liked (when its liked
-    list is public). 1 credit a page. Page size about 16.
+    """Videos a TikTok account liked (when its liked list is public). 1 credit a page. Page size about 16.
 
     Docs: https://api.handlehaul.com/docs/tiktok-posts-api
 
@@ -2182,8 +2838,7 @@ class TikTokLikedMethod(SyncListMethod[TikTokPost]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokPost]:
-        """Videos a TikTok account liked (when its liked list is public). Videos a TikTok account liked (when its liked
-        list is public). 1 credit a page. Page size about 16.
+        """Videos a TikTok account liked (when its liked list is public). 1 credit a page. Page size about 16.
 
         Docs: https://api.handlehaul.com/docs/tiktok-posts-api
 
@@ -2257,7 +2912,7 @@ class TikTokLikedMethod(SyncListMethod[TikTokPost]):
 
 
 class TikTokFollowersMethod(SyncListMethod[TikTokUser]):
-    """Followers of a TikTok account. Followers of a TikTok account. 1 credit a page. Page size about 30.
+    """Followers of a TikTok account. 1 credit a page. Page size about 30.
 
     Docs: https://api.handlehaul.com/docs/tiktok-followers-api
 
@@ -2277,7 +2932,7 @@ class TikTokFollowersMethod(SyncListMethod[TikTokUser]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokUser]:
-        """Followers of a TikTok account. Followers of a TikTok account. 1 credit a page. Page size about 30.
+        """Followers of a TikTok account. 1 credit a page. Page size about 30.
 
         Docs: https://api.handlehaul.com/docs/tiktok-followers-api
 
@@ -2353,7 +3008,7 @@ class TikTokFollowersMethod(SyncListMethod[TikTokUser]):
 
 
 class TikTokFollowingMethod(SyncListMethod[TikTokUser]):
-    """Accounts a TikTok account follows. Accounts a TikTok account follows. 1 credit a page. Page size about 30.
+    """Accounts a TikTok account follows. 1 credit a page. Page size about 30.
 
     Docs: https://api.handlehaul.com/docs/tiktok-followers-api
 
@@ -2373,7 +3028,7 @@ class TikTokFollowingMethod(SyncListMethod[TikTokUser]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokUser]:
-        """Accounts a TikTok account follows. Accounts a TikTok account follows. 1 credit a page. Page size about 30.
+        """Accounts a TikTok account follows. 1 credit a page. Page size about 30.
 
         Docs: https://api.handlehaul.com/docs/tiktok-followers-api
 
@@ -2449,7 +3104,7 @@ class TikTokFollowingMethod(SyncListMethod[TikTokUser]):
 
 
 class TikTokPlaylistsMethod(SyncListMethod[TikTokPlaylist]):
-    """Playlists of a TikTok account. Playlists of a TikTok account. 1 credit a page.
+    """Playlists of a TikTok account. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/tiktok-posts-api
 
@@ -2469,7 +3124,7 @@ class TikTokPlaylistsMethod(SyncListMethod[TikTokPlaylist]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokPlaylist]:
-        """Playlists of a TikTok account. Playlists of a TikTok account. 1 credit a page.
+        """Playlists of a TikTok account. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/tiktok-posts-api
 
@@ -2545,7 +3200,7 @@ class TikTokPlaylistsMethod(SyncListMethod[TikTokPlaylist]):
 
 
 class TikTokStoriesMethod(SyncListMethod[TikTokPost]):
-    """Live stories of a TikTok account. Live stories of a TikTok account. 1 credit a page.
+    """Live stories of a TikTok account. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/tiktok-posts-api
 
@@ -2565,7 +3220,7 @@ class TikTokStoriesMethod(SyncListMethod[TikTokPost]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokPost]:
-        """Live stories of a TikTok account. Live stories of a TikTok account. 1 credit a page.
+        """Live stories of a TikTok account. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/tiktok-posts-api
 
@@ -2639,7 +3294,7 @@ class TikTokStoriesMethod(SyncListMethod[TikTokPost]):
 
 
 class TikTokPostCommentsMethod(SyncListMethod[TikTokComment]):
-    """Comments on a TikTok post. Comments on a TikTok post. 1 credit a page. Page size about 20.
+    """Comments on a TikTok post. 1 credit a page. Page size about 20.
 
     Docs: https://api.handlehaul.com/docs/tiktok-comments-api
 
@@ -2659,7 +3314,7 @@ class TikTokPostCommentsMethod(SyncListMethod[TikTokComment]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokComment]:
-        """Comments on a TikTok post. Comments on a TikTok post. 1 credit a page. Page size about 20.
+        """Comments on a TikTok post. 1 credit a page. Page size about 20.
 
         Docs: https://api.handlehaul.com/docs/tiktok-comments-api
 
@@ -2729,7 +3384,7 @@ class TikTokPostCommentsMethod(SyncListMethod[TikTokComment]):
 
 
 class TikTokCommentRepliesMethod(SyncListMethod[TikTokComment]):
-    """Replies to a TikTok comment. Replies to a TikTok comment. 1 credit a page. Page size about 3.
+    """Replies to a TikTok comment. 1 credit a page. Page size about 3.
 
     Docs: https://api.handlehaul.com/docs/tiktok-comments-api
 
@@ -2750,7 +3405,7 @@ class TikTokCommentRepliesMethod(SyncListMethod[TikTokComment]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokComment]:
-        """Replies to a TikTok comment. Replies to a TikTok comment. 1 credit a page. Page size about 3.
+        """Replies to a TikTok comment. 1 credit a page. Page size about 3.
 
         Docs: https://api.handlehaul.com/docs/tiktok-comments-api
 
@@ -2839,7 +3494,7 @@ class TikTokCommentRepliesMethod(SyncListMethod[TikTokComment]):
 
 
 class TikTokMusicPostsMethod(SyncListMethod[TikTokPost]):
-    """Posts that use a TikTok sound. Posts that use a TikTok sound. 1 credit a page. Page size up to 30.
+    """Posts that use a TikTok sound. 1 credit a page. Page size up to 30.
 
     Docs: https://api.handlehaul.com/docs/tiktok-music-api
 
@@ -2859,7 +3514,7 @@ class TikTokMusicPostsMethod(SyncListMethod[TikTokPost]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokPost]:
-        """Posts that use a TikTok sound. Posts that use a TikTok sound. 1 credit a page. Page size up to 30.
+        """Posts that use a TikTok sound. 1 credit a page. Page size up to 30.
 
         Docs: https://api.handlehaul.com/docs/tiktok-music-api
 
@@ -2927,7 +3582,7 @@ class TikTokMusicPostsMethod(SyncListMethod[TikTokPost]):
 
 
 class TikTokHashtagPostsMethod(SyncListMethod[TikTokPost]):
-    """Posts under a TikTok hashtag. Posts under a TikTok hashtag. 1 credit a page. Page size up to 30.
+    """Posts under a TikTok hashtag. 1 credit a page. Page size up to 30.
 
     Docs: https://api.handlehaul.com/docs/tiktok-hashtag-api
 
@@ -2947,7 +3602,7 @@ class TikTokHashtagPostsMethod(SyncListMethod[TikTokPost]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokPost]:
-        """Posts under a TikTok hashtag. Posts under a TikTok hashtag. 1 credit a page. Page size up to 30.
+        """Posts under a TikTok hashtag. 1 credit a page. Page size up to 30.
 
         Docs: https://api.handlehaul.com/docs/tiktok-hashtag-api
 
@@ -3018,8 +3673,8 @@ class TikTokHashtagPostsMethod(SyncListMethod[TikTokPost]):
 
 
 class TikTokSearchMethod(SyncListMethod[TikTokSearchResult]):
-    """Search TikTok: top videos, users, videos, photo posts, live streams or sounds. Search TikTok: top videos, users,
-    videos, photo posts, live streams or sounds. 1 credit a page. Page size about 10 to 12.
+    """Search TikTok: top videos, users, videos, photo posts, live streams or sounds. 1 credit a page. Page size about
+    10 to 12.
 
     Docs: https://api.handlehaul.com/docs/tiktok-search-api
 
@@ -3041,8 +3696,8 @@ class TikTokSearchMethod(SyncListMethod[TikTokSearchResult]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokSearchResult]:
-        """Search TikTok: top videos, users, videos, photo posts, live streams or sounds. Search TikTok: top videos, users,
-        videos, photo posts, live streams or sounds. 1 credit a page. Page size about 10 to 12.
+        """Search TikTok: top videos, users, videos, photo posts, live streams or sounds. 1 credit a page. Page size about
+        10 to 12.
 
         Docs: https://api.handlehaul.com/docs/tiktok-search-api
 
@@ -3159,11 +3814,14 @@ class AsyncInstagramFollowersMethod(AsyncListMethod[FollowItem]):
         """Followers, newest first. Up to 25 accounts a page. 1 credit a page.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
-                credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
+                (followers can take ~10 s). Never causes an error: check meta.order on each page.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3189,11 +3847,14 @@ class AsyncInstagramFollowersMethod(AsyncListMethod[FollowItem]):
         """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
-                credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
+                (followers can take ~10 s). Never causes an error: check meta.order on each page.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -3229,11 +3890,14 @@ class AsyncInstagramFollowersMethod(AsyncListMethod[FollowItem]):
         """Every page, following ``next_cursor`` until it is None.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
-                credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
+                (followers can take ~10 s). Never causes an error: check meta.order on each page.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -3249,7 +3913,8 @@ class AsyncInstagramFollowersMethod(AsyncListMethod[FollowItem]):
 
 
 class AsyncInstagramFollowingMethod(AsyncListMethod[FollowItem]):
-    """Following, newest first. Up to about 200 accounts a page, newest first. 1 credit a page (free from cache).
+    """Following, newest first. Up to about 200 accounts a page, newest first when available (see meta.order). 1 credit
+    a page (free from cache).
 
     Call it for one page, or walk every page::
 
@@ -3268,14 +3933,18 @@ class AsyncInstagramFollowingMethod(AsyncListMethod[FollowItem]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[FollowItem]:
-        """Following, newest first. Up to about 200 accounts a page, newest first. 1 credit a page (free from cache).
+        """Following, newest first. Up to about 200 accounts a page, newest first when available (see meta.order). 1 credit
+        a page (free from cache).
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
-                credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
+                (followers can take ~10 s). Never causes an error: check meta.order on each page.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3301,11 +3970,14 @@ class AsyncInstagramFollowingMethod(AsyncListMethod[FollowItem]):
         """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
-                credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
+                (followers can take ~10 s). Never causes an error: check meta.order on each page.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -3341,11 +4013,14 @@ class AsyncInstagramFollowingMethod(AsyncListMethod[FollowItem]):
         """Every page, following ``next_cursor`` until it is None.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
-                credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: true: answer order_unavailable (free) instead of a list that is not newest first.
+            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
+                (followers can take ~10 s). Never causes an error: check meta.order on each page.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -3382,9 +4057,11 @@ class AsyncInstagramPostsMethod(AsyncListMethod[Post]):
         """Recent posts. Newest posts first, about 12 a page. 1 credit a page.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
-                credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
@@ -3408,9 +4085,11 @@ class AsyncInstagramPostsMethod(AsyncListMethod[Post]):
         """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
-                credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -3437,9 +4116,11 @@ class AsyncInstagramPostsMethod(AsyncListMethod[Post]):
         """Every page, following ``next_cursor`` until it is None.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
-                credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -3521,8 +4202,7 @@ class AsyncInstagramSearchUsersMethod(AsyncListMethod[User]):
 
 
 class AsyncInstagramReelsMethod(AsyncListMethod[Media]):
-    """Reels of an account, newest first (or most viewed). Reels of an account, newest first (or most viewed). 1 credit
-    a page. Page size about 12.
+    """Reels of an account, newest first (or most viewed). 1 credit a page. Page size about 12.
 
     Docs: https://api.handlehaul.com/docs/instagram-reels-api
 
@@ -3543,14 +4223,16 @@ class AsyncInstagramReelsMethod(AsyncListMethod[Media]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[Media]:
-        """Reels of an account, newest first (or most viewed). Reels of an account, newest first (or most viewed). 1 credit
-        a page. Page size about 12.
+        """Reels of an account, newest first (or most viewed). 1 credit a page. Page size about 12.
 
         Docs: https://api.handlehaul.com/docs/instagram-reels-api
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             sort: Order: recent or views (default recent).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
@@ -3576,8 +4258,11 @@ class AsyncInstagramReelsMethod(AsyncListMethod[Media]):
         """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             sort: Order: recent or views (default recent).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
@@ -3608,8 +4293,11 @@ class AsyncInstagramReelsMethod(AsyncListMethod[Media]):
         """Every page, following ``next_cursor`` until it is None.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             sort: Order: recent or views (default recent).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
@@ -3624,7 +4312,7 @@ class AsyncInstagramReelsMethod(AsyncListMethod[Media]):
 
 
 class AsyncInstagramTaggedMethod(AsyncListMethod[Media]):
-    """Posts the account is tagged in. Posts the account is tagged in. 1 credit a page. Page size about 12.
+    """Posts the account is tagged in. 1 credit a page. Page size about 12.
 
     Docs: https://api.handlehaul.com/docs/instagram-tagged-posts-api
 
@@ -3644,13 +4332,16 @@ class AsyncInstagramTaggedMethod(AsyncListMethod[Media]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[Media]:
-        """Posts the account is tagged in. Posts the account is tagged in. 1 credit a page. Page size about 12.
+        """Posts the account is tagged in. 1 credit a page. Page size about 12.
 
         Docs: https://api.handlehaul.com/docs/instagram-tagged-posts-api
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
@@ -3674,8 +4365,11 @@ class AsyncInstagramTaggedMethod(AsyncListMethod[Media]):
         """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -3702,8 +4396,11 @@ class AsyncInstagramTaggedMethod(AsyncListMethod[Media]):
         """Every page, following ``next_cursor`` until it is None.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -3715,7 +4412,7 @@ class AsyncInstagramTaggedMethod(AsyncListMethod[Media]):
 
 
 class AsyncInstagramRepostsMethod(AsyncListMethod[Media]):
-    """Posts the account reposted. Posts the account reposted. 1 credit a page. Page size about 12.
+    """Posts the account reposted. 1 credit a page. Page size about 12.
 
     Docs: https://api.handlehaul.com/docs/instagram-tagged-posts-api
 
@@ -3735,13 +4432,16 @@ class AsyncInstagramRepostsMethod(AsyncListMethod[Media]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[Media]:
-        """Posts the account reposted. Posts the account reposted. 1 credit a page. Page size about 12.
+        """Posts the account reposted. 1 credit a page. Page size about 12.
 
         Docs: https://api.handlehaul.com/docs/instagram-tagged-posts-api
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
@@ -3765,8 +4465,11 @@ class AsyncInstagramRepostsMethod(AsyncListMethod[Media]):
         """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -3793,8 +4496,11 @@ class AsyncInstagramRepostsMethod(AsyncListMethod[Media]):
         """Every page, following ``next_cursor`` until it is None.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -3806,7 +4512,7 @@ class AsyncInstagramRepostsMethod(AsyncListMethod[Media]):
 
 
 class AsyncInstagramStoriesMethod(AsyncListMethod[Story]):
-    """Live stories (last 24 hours). Live stories (last 24 hours). 1 credit a page.
+    """Live stories (last 24 hours). 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-stories-api
 
@@ -3826,13 +4532,16 @@ class AsyncInstagramStoriesMethod(AsyncListMethod[Story]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[Story]:
-        """Live stories (last 24 hours). Live stories (last 24 hours). 1 credit a page.
+        """Live stories (last 24 hours). 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-stories-api
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
@@ -3856,8 +4565,11 @@ class AsyncInstagramStoriesMethod(AsyncListMethod[Story]):
         """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -3884,8 +4596,11 @@ class AsyncInstagramStoriesMethod(AsyncListMethod[Story]):
         """Every page, following ``next_cursor`` until it is None.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -3897,7 +4612,7 @@ class AsyncInstagramStoriesMethod(AsyncListMethod[Story]):
 
 
 class AsyncInstagramHighlightsMethod(AsyncListMethod[Highlight]):
-    """Story highlights of an account. Story highlights of an account. 1 credit a page.
+    """Story highlights of an account. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-highlights-api
 
@@ -3917,13 +4632,16 @@ class AsyncInstagramHighlightsMethod(AsyncListMethod[Highlight]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[Highlight]:
-        """Story highlights of an account. Story highlights of an account. 1 credit a page.
+        """Story highlights of an account. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-highlights-api
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
@@ -3947,8 +4665,11 @@ class AsyncInstagramHighlightsMethod(AsyncListMethod[Highlight]):
         """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -3975,8 +4696,11 @@ class AsyncInstagramHighlightsMethod(AsyncListMethod[Highlight]):
         """Every page, following ``next_cursor`` until it is None.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -3987,8 +4711,8 @@ class AsyncInstagramHighlightsMethod(AsyncListMethod[Highlight]):
         return self._walk(lambda c: self(user, by=by, cursor=c, fresh=fresh, timeout=timeout), cursor, limit, max_pages)
 
 
-class AsyncInstagramRelatedMethod(AsyncListMethod[User]):
-    """Accounts similar to this one. Accounts similar to this one. 1 credit a page. Page size up to about 80.
+class AsyncInstagramRelatedMethod(AsyncListMethod[SuggestedUser]):
+    """Accounts similar to this one. 1 credit a page. Page size up to about 80.
 
     Docs: https://api.handlehaul.com/docs/instagram-similar-accounts-api
 
@@ -4003,43 +4727,57 @@ class AsyncInstagramRelatedMethod(AsyncListMethod[User]):
         self,
         user: str,
         *,
+        with_posts: Optional[bool] = None,
         by: Optional[UserBy] = None,
         cursor: Optional[str] = None,
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
-    ) -> Page[User]:
-        """Accounts similar to this one. Accounts similar to this one. 1 credit a page. Page size up to about 80.
+    ) -> Page[SuggestedUser]:
+        """Accounts similar to this one. 1 credit a page. Page size up to about 80.
 
         Docs: https://api.handlehaul.com/docs/instagram-similar-accounts-api
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
+            with_posts: true returns up to 30 accounts, each with recent_posts (id, shortcode, thumbnail) and
+                social_context. Same price.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
-            f"/instagram/users/{seg(user)}/related", {"by": by, "cursor": cursor, "fresh": fresh}, timeout
+            f"/instagram/users/{seg(user)}/related",
+            {"with_posts": with_posts, "by": by, "cursor": cursor, "fresh": fresh},
+            timeout,
         )
 
     def iterate(
         self,
         user: str,
         *,
+        with_posts: Optional[bool] = None,
         by: Optional[UserBy] = None,
         cursor: Optional[str] = None,
         fresh: Optional[bool] = None,
         limit: Optional[int] = None,
         max_pages: Optional[int] = None,
         timeout: Optional[float] = None,
-    ) -> AsyncIterator[User]:
+    ) -> AsyncIterator[SuggestedUser]:
         """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
+            with_posts: true returns up to 30 accounts, each with recent_posts (id, shortcode, thumbnail) and
+                social_context. Same price.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -4048,7 +4786,16 @@ class AsyncInstagramRelatedMethod(AsyncListMethod[User]):
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._items(
-            self.pages(user, by=by, cursor=cursor, fresh=fresh, limit=limit, max_pages=max_pages, timeout=timeout),
+            self.pages(
+                user,
+                with_posts=with_posts,
+                by=by,
+                cursor=cursor,
+                fresh=fresh,
+                limit=limit,
+                max_pages=max_pages,
+                timeout=timeout,
+            ),
             limit,
         )
 
@@ -4056,18 +4803,24 @@ class AsyncInstagramRelatedMethod(AsyncListMethod[User]):
         self,
         user: str,
         *,
+        with_posts: Optional[bool] = None,
         by: Optional[UserBy] = None,
         cursor: Optional[str] = None,
         fresh: Optional[bool] = None,
         limit: Optional[int] = None,
         max_pages: Optional[int] = None,
         timeout: Optional[float] = None,
-    ) -> AsyncIterator[Page[User]]:
+    ) -> AsyncIterator[Page[SuggestedUser]]:
         """Every page, following ``next_cursor`` until it is None.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
+            with_posts: true returns up to 30 accounts, each with recent_posts (id, shortcode, thumbnail) and
+                social_context. Same price.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
@@ -4075,11 +4828,16 @@ class AsyncInstagramRelatedMethod(AsyncListMethod[User]):
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
         """
-        return self._walk(lambda c: self(user, by=by, cursor=c, fresh=fresh, timeout=timeout), cursor, limit, max_pages)
+        return self._walk(
+            lambda c: self(user, with_posts=with_posts, by=by, cursor=c, fresh=fresh, timeout=timeout),
+            cursor,
+            limit,
+            max_pages,
+        )
 
 
 class AsyncInstagramPostCommentsMethod(AsyncListMethod[Comment]):
-    """Comments on a post. Comments on a post. 1 credit a page. Page size about 15.
+    """Comments on a post. 1 credit a page. Page size about 15.
 
     Docs: https://api.handlehaul.com/docs/instagram-comments-api
 
@@ -4099,13 +4857,13 @@ class AsyncInstagramPostCommentsMethod(AsyncListMethod[Comment]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[Comment]:
-        """Comments on a post. Comments on a post. 1 credit a page. Page size about 15.
+        """Comments on a post. 1 credit a page. Page size about 15.
 
         Docs: https://api.handlehaul.com/docs/instagram-comments-api
 
         Args:
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
-            sort: Order: top or newest (default top).
+            sort: Order: top or newest or verified (default top).
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -4129,7 +4887,7 @@ class AsyncInstagramPostCommentsMethod(AsyncListMethod[Comment]):
 
         Args:
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
-            sort: Order: top or newest (default top).
+            sort: Order: top or newest or verified (default top).
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -4156,7 +4914,7 @@ class AsyncInstagramPostCommentsMethod(AsyncListMethod[Comment]):
 
         Args:
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
-            sort: Order: top or newest (default top).
+            sort: Order: top or newest or verified (default top).
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -4169,7 +4927,7 @@ class AsyncInstagramPostCommentsMethod(AsyncListMethod[Comment]):
 
 
 class AsyncInstagramPostLikersMethod(AsyncListMethod[User]):
-    """Accounts that liked a post. Accounts that liked a post. 1 credit a page. Page size about 100.
+    """Accounts that liked a post. 1 credit a page. Page size about 100.
 
     Docs: https://api.handlehaul.com/docs/instagram-likers-api
 
@@ -4183,7 +4941,7 @@ class AsyncInstagramPostLikersMethod(AsyncListMethod[User]):
     async def __call__(
         self, post: str, *, cursor: Optional[str] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Page[User]:
-        """Accounts that liked a post. Accounts that liked a post. 1 credit a page. Page size about 100.
+        """Accounts that liked a post. 1 credit a page. Page size about 100.
 
         Docs: https://api.handlehaul.com/docs/instagram-likers-api
 
@@ -4243,7 +5001,7 @@ class AsyncInstagramPostLikersMethod(AsyncListMethod[User]):
 
 
 class AsyncInstagramCommentRepliesMethod(AsyncListMethod[Comment]):
-    """Replies to a comment. Replies to a comment. 1 credit a page.
+    """Replies to a comment. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-comments-api
 
@@ -4263,7 +5021,7 @@ class AsyncInstagramCommentRepliesMethod(AsyncListMethod[Comment]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[Comment]:
-        """Replies to a comment. Replies to a comment. 1 credit a page.
+        """Replies to a comment. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-comments-api
 
@@ -4335,7 +5093,7 @@ class AsyncInstagramCommentRepliesMethod(AsyncListMethod[Comment]):
 
 
 class AsyncInstagramCommentLikersMethod(AsyncListMethod[User]):
-    """Accounts that liked a comment. Accounts that liked a comment. 1 credit a page.
+    """Accounts that liked a comment. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-comments-api
 
@@ -4354,7 +5112,7 @@ class AsyncInstagramCommentLikersMethod(AsyncListMethod[User]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[User]:
-        """Accounts that liked a comment. Accounts that liked a comment. 1 credit a page.
+        """Accounts that liked a comment. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-comments-api
 
@@ -4416,7 +5174,7 @@ class AsyncInstagramCommentLikersMethod(AsyncListMethod[User]):
 
 
 class AsyncInstagramHighlightMethod(AsyncListMethod[Story]):
-    """The stories inside a highlight. The stories inside a highlight. 1 credit a page.
+    """The stories inside a highlight. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-highlights-api
 
@@ -4435,7 +5193,7 @@ class AsyncInstagramHighlightMethod(AsyncListMethod[Story]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[Story]:
-        """The stories inside a highlight. The stories inside a highlight. 1 credit a page.
+        """The stories inside a highlight. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-highlights-api
 
@@ -4500,7 +5258,7 @@ class AsyncInstagramHighlightMethod(AsyncListMethod[Story]):
 
 
 class AsyncInstagramSearchHashtagsMethod(AsyncListMethod[Hashtag]):
-    """Find hashtags. Find hashtags. 1 credit a page.
+    """Find hashtags. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-hashtag-api
 
@@ -4514,7 +5272,7 @@ class AsyncInstagramSearchHashtagsMethod(AsyncListMethod[Hashtag]):
     async def __call__(
         self, q: str, *, cursor: Optional[str] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Page[Hashtag]:
-        """Find hashtags. Find hashtags. 1 credit a page.
+        """Find hashtags. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-hashtag-api
 
@@ -4574,7 +5332,7 @@ class AsyncInstagramSearchHashtagsMethod(AsyncListMethod[Hashtag]):
 
 
 class AsyncInstagramSearchPlacesMethod(AsyncListMethod[Place]):
-    """Find places by name or near a point. Find places by name or near a point. 1 credit a page.
+    """Find places by name or near a point. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-location-api
 
@@ -4595,7 +5353,7 @@ class AsyncInstagramSearchPlacesMethod(AsyncListMethod[Place]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[Place]:
-        """Find places by name or near a point. Find places by name or near a point. 1 credit a page.
+        """Find places by name or near a point. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-location-api
 
@@ -4672,7 +5430,7 @@ class AsyncInstagramSearchPlacesMethod(AsyncListMethod[Place]):
 
 
 class AsyncInstagramSearchAudioMethod(AsyncListMethod[Audio]):
-    """Find songs and original audio. Find songs and original audio. 1 credit a page.
+    """Find songs and original audio. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-audio-api
 
@@ -4686,7 +5444,7 @@ class AsyncInstagramSearchAudioMethod(AsyncListMethod[Audio]):
     async def __call__(
         self, q: str, *, cursor: Optional[str] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Page[Audio]:
-        """Find songs and original audio. Find songs and original audio. 1 credit a page.
+        """Find songs and original audio. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-audio-api
 
@@ -4746,7 +5504,7 @@ class AsyncInstagramSearchAudioMethod(AsyncListMethod[Audio]):
 
 
 class AsyncInstagramHashtagPostsMethod(AsyncListMethod[Media]):
-    """Top posts for a hashtag. Top posts for a hashtag. 1 credit a page.
+    """Top posts for a hashtag. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-hashtag-api
 
@@ -4760,7 +5518,7 @@ class AsyncInstagramHashtagPostsMethod(AsyncListMethod[Media]):
     async def __call__(
         self, tag: str, *, cursor: Optional[str] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Page[Media]:
-        """Top posts for a hashtag. Top posts for a hashtag. 1 credit a page.
+        """Top posts for a hashtag. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-hashtag-api
 
@@ -4820,7 +5578,7 @@ class AsyncInstagramHashtagPostsMethod(AsyncListMethod[Media]):
 
 
 class AsyncInstagramPlacePostsMethod(AsyncListMethod[Media]):
-    """Top or recent posts tagged at a place. Top or recent posts tagged at a place. 1 credit a page.
+    """Top or recent posts tagged at a place. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-location-api
 
@@ -4840,7 +5598,7 @@ class AsyncInstagramPlacePostsMethod(AsyncListMethod[Media]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[Media]:
-        """Top or recent posts tagged at a place. Top or recent posts tagged at a place. 1 credit a page.
+        """Top or recent posts tagged at a place. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-location-api
 
@@ -4912,7 +5670,7 @@ class AsyncInstagramPlacePostsMethod(AsyncListMethod[Media]):
 
 
 class AsyncInstagramAudioTrendingMethod(AsyncListMethod[Audio]):
-    """Trending audio on Reels. Trending audio on Reels. 1 credit a page.
+    """Trending audio on Reels. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-audio-api
 
@@ -4926,7 +5684,7 @@ class AsyncInstagramAudioTrendingMethod(AsyncListMethod[Audio]):
     async def __call__(
         self, *, cursor: Optional[str] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Page[Audio]:
-        """Trending audio on Reels. Trending audio on Reels. 1 credit a page.
+        """Trending audio on Reels. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-audio-api
 
@@ -4981,7 +5739,7 @@ class AsyncInstagramAudioTrendingMethod(AsyncListMethod[Audio]):
 
 
 class AsyncInstagramAudioReelsMethod(AsyncListMethod[Media]):
-    """Reels that use an audio. Reels that use an audio. 1 credit a page.
+    """Reels that use an audio. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/instagram-audio-api
 
@@ -5000,7 +5758,7 @@ class AsyncInstagramAudioReelsMethod(AsyncListMethod[Media]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[Media]:
-        """Reels that use an audio. Reels that use an audio. 1 credit a page.
+        """Reels that use an audio. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/instagram-audio-api
 
@@ -5059,9 +5817,559 @@ class AsyncInstagramAudioReelsMethod(AsyncListMethod[Media]):
         return self._walk(lambda c: self(audio_id, cursor=c, fresh=fresh, timeout=timeout), cursor, limit, max_pages)
 
 
+class AsyncInstagramSearchFollowingMethod(AsyncListMethod[User]):
+    """Search inside the accounts a user follows (does A follow B?). 1 credit a page. Page size the matches Instagram
+    returns, usually one page.
+
+    Docs: https://api.handlehaul.com/docs/instagram-following-api
+
+    Call it for one page, or walk every page::
+
+        page = await hh.instagram.search_following("natgeo", q="...")
+        async for item in hh.instagram.search_following.iterate("natgeo", q="...", limit=100):
+            ...
+    """
+
+    async def __call__(
+        self,
+        user: str,
+        *,
+        q: str,
+        by: Optional[UserBy] = None,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        timeout: Optional[float] = None,
+    ) -> Page[User]:
+        """Search inside the accounts a user follows (does A follow B?). 1 credit a page. Page size the matches Instagram
+        returns, usually one page.
+
+        Docs: https://api.handlehaul.com/docs/instagram-following-api
+
+        Args:
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
+            q: What to search for (1 to 64 characters).
+            by: Optional: says whether user is a username or an id, instead of guessing from the digits.
+            cursor: ``next_cursor`` from the previous page.
+            fresh: True skips the cache (charged as a live call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return await self._page(
+            f"/instagram/users/{seg(user)}/following/search",
+            {"q": q, "by": by, "cursor": cursor, "fresh": fresh},
+            timeout,
+        )
+
+    def iterate(
+        self,
+        user: str,
+        *,
+        q: str,
+        by: Optional[UserBy] = None,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> AsyncIterator[User]:
+        """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
+
+        Args:
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
+            q: What to search for (1 to 64 characters).
+            by: Optional: says whether user is a username or an id, instead of guessing from the digits.
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._items(
+            self.pages(user, q=q, by=by, cursor=cursor, fresh=fresh, limit=limit, max_pages=max_pages, timeout=timeout),
+            limit,
+        )
+
+    def pages(
+        self,
+        user: str,
+        *,
+        q: str,
+        by: Optional[UserBy] = None,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> AsyncIterator[Page[User]]:
+        """Every page, following ``next_cursor`` until it is None.
+
+        Args:
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
+            q: What to search for (1 to 64 characters).
+            by: Optional: says whether user is a username or an id, instead of guessing from the digits.
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._walk(
+            lambda c: self(user, q=q, by=by, cursor=c, fresh=fresh, timeout=timeout), cursor, limit, max_pages
+        )
+
+
+class AsyncInstagramPostLikersAllMethod(AsyncListMethod[User]):
+    """Accounts that liked a post, in one call (Instagram returns up to about 100 to 200). 1 credit a page. Page size
+    one page, up to about 100 to 200 (meta.truncated says when it is partial).
+
+    Docs: https://api.handlehaul.com/docs/instagram-likers-api
+
+    Call it for one page, or walk every page::
+
+        page = await hh.instagram.post_likers_all("...")
+        async for item in hh.instagram.post_likers_all.iterate("...", limit=100):
+            ...
+    """
+
+    async def __call__(
+        self, post: str, *, cursor: Optional[str] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
+    ) -> Page[User]:
+        """Accounts that liked a post, in one call (Instagram returns up to about 100 to 200). 1 credit a page. Page size
+        one page, up to about 100 to 200 (meta.truncated says when it is partial).
+
+        Docs: https://api.handlehaul.com/docs/instagram-likers-api
+
+        Args:
+            post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
+            cursor: ``next_cursor`` from the previous page.
+            fresh: True skips the cache (charged as a live call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return await self._page(f"/instagram/posts/{seg(post)}/likers/all", {"cursor": cursor, "fresh": fresh}, timeout)
+
+    def iterate(
+        self,
+        post: str,
+        *,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> AsyncIterator[User]:
+        """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
+
+        Args:
+            post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._items(
+            self.pages(post, cursor=cursor, fresh=fresh, limit=limit, max_pages=max_pages, timeout=timeout), limit
+        )
+
+    def pages(
+        self,
+        post: str,
+        *,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> AsyncIterator[Page[User]]:
+        """Every page, following ``next_cursor`` until it is None.
+
+        Args:
+            post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._walk(lambda c: self(post, cursor=c, fresh=fresh, timeout=timeout), cursor, limit, max_pages)
+
+
+class AsyncInstagramSearchPostsMethod(AsyncListMethod[Media]):
+    """Posts and reels for a keyword (Instagram top search results). 1 credit a page. Page size about 10.
+
+    Docs: https://api.handlehaul.com/docs/instagram-post-search-api
+
+    Call it for one page, or walk every page::
+
+        page = await hh.instagram.search_posts("coffee")
+        async for item in hh.instagram.search_posts.iterate("coffee", limit=100):
+            ...
+    """
+
+    async def __call__(
+        self, q: str, *, cursor: Optional[str] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
+    ) -> Page[Media]:
+        """Posts and reels for a keyword (Instagram top search results). 1 credit a page. Page size about 10.
+
+        Docs: https://api.handlehaul.com/docs/instagram-post-search-api
+
+        Args:
+            q: What to search for (1 to 64 characters).
+            cursor: ``next_cursor`` from the previous page.
+            fresh: True skips the cache (charged as a live call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return await self._page("/instagram/search/posts", {"q": q, "cursor": cursor, "fresh": fresh}, timeout)
+
+    def iterate(
+        self,
+        q: str,
+        *,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> AsyncIterator[Media]:
+        """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
+
+        Args:
+            q: What to search for (1 to 64 characters).
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._items(
+            self.pages(q, cursor=cursor, fresh=fresh, limit=limit, max_pages=max_pages, timeout=timeout), limit
+        )
+
+    def pages(
+        self,
+        q: str,
+        *,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> AsyncIterator[Page[Media]]:
+        """Every page, following ``next_cursor`` until it is None.
+
+        Args:
+            q: What to search for (1 to 64 characters).
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._walk(lambda c: self(q, cursor=c, fresh=fresh, timeout=timeout), cursor, limit, max_pages)
+
+
+class AsyncInstagramLongformMethod(AsyncListMethod[Longform]):
+    """Long-form videos of an account (the profile's Features episodes). 1 credit a page.
+
+    Docs: https://api.handlehaul.com/docs/instagram-longform-api
+
+    Call it for one page, or walk every page::
+
+        page = await hh.instagram.longform("natgeo")
+        async for item in hh.instagram.longform.iterate("natgeo", limit=100):
+            ...
+    """
+
+    async def __call__(
+        self,
+        user: str,
+        *,
+        by: Optional[UserBy] = None,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        timeout: Optional[float] = None,
+    ) -> Page[Longform]:
+        """Long-form videos of an account (the profile's Features episodes). 1 credit a page.
+
+        Docs: https://api.handlehaul.com/docs/instagram-longform-api
+
+        Args:
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
+            by: Optional: says whether user is a username or an id, instead of guessing from the digits.
+            cursor: ``next_cursor`` from the previous page.
+            fresh: True skips the cache (charged as a live call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return await self._page(
+            f"/instagram/users/{seg(user)}/longform", {"by": by, "cursor": cursor, "fresh": fresh}, timeout
+        )
+
+    def iterate(
+        self,
+        user: str,
+        *,
+        by: Optional[UserBy] = None,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> AsyncIterator[Longform]:
+        """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
+
+        Args:
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
+            by: Optional: says whether user is a username or an id, instead of guessing from the digits.
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._items(
+            self.pages(user, by=by, cursor=cursor, fresh=fresh, limit=limit, max_pages=max_pages, timeout=timeout),
+            limit,
+        )
+
+    def pages(
+        self,
+        user: str,
+        *,
+        by: Optional[UserBy] = None,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> AsyncIterator[Page[Longform]]:
+        """Every page, following ``next_cursor`` until it is None.
+
+        Args:
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
+            by: Optional: says whether user is a username or an id, instead of guessing from the digits.
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._walk(lambda c: self(user, by=by, cursor=c, fresh=fresh, timeout=timeout), cursor, limit, max_pages)
+
+
+class AsyncInstagramAddYoursParticipantsMethod(AsyncListMethod[User]):
+    """Accounts whose live story uses an Add Yours template. 1 credit a page.
+
+    Docs: https://api.handlehaul.com/docs/instagram-add-yours-api
+
+    Call it for one page, or walk every page::
+
+        page = await hh.instagram.add_yours_participants("...")
+        async for item in hh.instagram.add_yours_participants.iterate("...", limit=100):
+            ...
+    """
+
+    async def __call__(
+        self,
+        template: str,
+        *,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        timeout: Optional[float] = None,
+    ) -> Page[User]:
+        """Accounts whose live story uses an Add Yours template. 1 credit a page.
+
+        Docs: https://api.handlehaul.com/docs/instagram-add-yours-api
+
+        Args:
+            template: Numeric Add Yours template id (add_yours.template_id on a story).
+            cursor: ``next_cursor`` from the previous page.
+            fresh: True skips the cache (charged as a live call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return await self._page(
+            f"/instagram/add-yours/{seg(template)}/participants", {"cursor": cursor, "fresh": fresh}, timeout
+        )
+
+    def iterate(
+        self,
+        template: str,
+        *,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> AsyncIterator[User]:
+        """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
+
+        Args:
+            template: Numeric Add Yours template id (add_yours.template_id on a story).
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._items(
+            self.pages(template, cursor=cursor, fresh=fresh, limit=limit, max_pages=max_pages, timeout=timeout), limit
+        )
+
+    def pages(
+        self,
+        template: str,
+        *,
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> AsyncIterator[Page[User]]:
+        """Every page, following ``next_cursor`` until it is None.
+
+        Args:
+            template: Numeric Add Yours template id (add_yours.template_id on a story).
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._walk(lambda c: self(template, cursor=c, fresh=fresh, timeout=timeout), cursor, limit, max_pages)
+
+
+class AsyncInstagramAddYoursStoriesMethod(AsyncListMethod[Story]):
+    """The Add Yours stories of up to 20 participants, in one call. 1 credit a page. Page size one page, up to 20
+    stories.
+
+    Docs: https://api.handlehaul.com/docs/instagram-add-yours-api
+
+    Call it for one page, or walk every page::
+
+        page = await hh.instagram.add_yours_stories("...", user_ids="...")
+        async for item in hh.instagram.add_yours_stories.iterate("...", user_ids="...", limit=100):
+            ...
+    """
+
+    async def __call__(
+        self,
+        template: str,
+        *,
+        user_ids: Union[str, Sequence[str]],
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        timeout: Optional[float] = None,
+    ) -> Page[Story]:
+        """The Add Yours stories of up to 20 participants, in one call. 1 credit a page. Page size one page, up to 20
+        stories.
+
+        Docs: https://api.handlehaul.com/docs/instagram-add-yours-api
+
+        Args:
+            template: Numeric Add Yours template id (add_yours.template_id on a story).
+            user_ids: 1 to 20 numeric user ids: a list, or one comma-separated string (from the participants
+                list).
+            cursor: ``next_cursor`` from the previous page.
+            fresh: True skips the cache (charged as a live call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return await self._page(
+            f"/instagram/add-yours/{seg(template)}/stories",
+            {"user_ids": user_ids, "cursor": cursor, "fresh": fresh},
+            timeout,
+        )
+
+    def iterate(
+        self,
+        template: str,
+        *,
+        user_ids: Union[str, Sequence[str]],
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> AsyncIterator[Story]:
+        """Every item across pages, following ``next_cursor``. Lazy: stopping early stops charging.
+
+        Args:
+            template: Numeric Add Yours template id (add_yours.template_id on a story).
+            user_ids: 1 to 20 numeric user ids: a list, or one comma-separated string (from the participants
+                list).
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._items(
+            self.pages(
+                template,
+                user_ids=user_ids,
+                cursor=cursor,
+                fresh=fresh,
+                limit=limit,
+                max_pages=max_pages,
+                timeout=timeout,
+            ),
+            limit,
+        )
+
+    def pages(
+        self,
+        template: str,
+        *,
+        user_ids: Union[str, Sequence[str]],
+        cursor: Optional[str] = None,
+        fresh: Optional[bool] = None,
+        limit: Optional[int] = None,
+        max_pages: Optional[int] = None,
+        timeout: Optional[float] = None,
+    ) -> AsyncIterator[Page[Story]]:
+        """Every page, following ``next_cursor`` until it is None.
+
+        Args:
+            template: Numeric Add Yours template id (add_yours.template_id on a story).
+            user_ids: 1 to 20 numeric user ids: a list, or one comma-separated string (from the participants
+                list).
+            cursor: ``next_cursor`` from the previous page (start point).
+            fresh: True skips the cache (charged as a live call).
+            limit: Stop after this many items.
+            max_pages: Stop after this many pages (each page is one charged call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return self._walk(
+            lambda c: self(template, user_ids=user_ids, cursor=c, fresh=fresh, timeout=timeout),
+            cursor,
+            limit,
+            max_pages,
+        )
+
+
 class AsyncTikTokPostsMethod(AsyncListMethod[TikTokPost]):
-    """Videos and photo posts of a TikTok account, newest first. Videos and photo posts of a TikTok account, newest
-    first. 1 credit a page. Page size about 16.
+    """Videos and photo posts of a TikTok account, newest first. 1 credit a page. Page size about 16.
 
     Docs: https://api.handlehaul.com/docs/tiktok-posts-api
 
@@ -5081,8 +6389,7 @@ class AsyncTikTokPostsMethod(AsyncListMethod[TikTokPost]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokPost]:
-        """Videos and photo posts of a TikTok account, newest first. Videos and photo posts of a TikTok account, newest
-        first. 1 credit a page. Page size about 16.
+        """Videos and photo posts of a TikTok account, newest first. 1 credit a page. Page size about 16.
 
         Docs: https://api.handlehaul.com/docs/tiktok-posts-api
 
@@ -5158,7 +6465,7 @@ class AsyncTikTokPostsMethod(AsyncListMethod[TikTokPost]):
 
 
 class AsyncTikTokRepostsMethod(AsyncListMethod[TikTokPost]):
-    """Videos a TikTok account reposted. Videos a TikTok account reposted. 1 credit a page. Page size up to 30.
+    """Videos a TikTok account reposted. 1 credit a page. Page size up to 30.
 
     Docs: https://api.handlehaul.com/docs/tiktok-posts-api
 
@@ -5178,7 +6485,7 @@ class AsyncTikTokRepostsMethod(AsyncListMethod[TikTokPost]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokPost]:
-        """Videos a TikTok account reposted. Videos a TikTok account reposted. 1 credit a page. Page size up to 30.
+        """Videos a TikTok account reposted. 1 credit a page. Page size up to 30.
 
         Docs: https://api.handlehaul.com/docs/tiktok-posts-api
 
@@ -5254,8 +6561,7 @@ class AsyncTikTokRepostsMethod(AsyncListMethod[TikTokPost]):
 
 
 class AsyncTikTokLikedMethod(AsyncListMethod[TikTokPost]):
-    """Videos a TikTok account liked (when its liked list is public). Videos a TikTok account liked (when its liked
-    list is public). 1 credit a page. Page size about 16.
+    """Videos a TikTok account liked (when its liked list is public). 1 credit a page. Page size about 16.
 
     Docs: https://api.handlehaul.com/docs/tiktok-posts-api
 
@@ -5275,8 +6581,7 @@ class AsyncTikTokLikedMethod(AsyncListMethod[TikTokPost]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokPost]:
-        """Videos a TikTok account liked (when its liked list is public). Videos a TikTok account liked (when its liked
-        list is public). 1 credit a page. Page size about 16.
+        """Videos a TikTok account liked (when its liked list is public). 1 credit a page. Page size about 16.
 
         Docs: https://api.handlehaul.com/docs/tiktok-posts-api
 
@@ -5352,7 +6657,7 @@ class AsyncTikTokLikedMethod(AsyncListMethod[TikTokPost]):
 
 
 class AsyncTikTokFollowersMethod(AsyncListMethod[TikTokUser]):
-    """Followers of a TikTok account. Followers of a TikTok account. 1 credit a page. Page size about 30.
+    """Followers of a TikTok account. 1 credit a page. Page size about 30.
 
     Docs: https://api.handlehaul.com/docs/tiktok-followers-api
 
@@ -5372,7 +6677,7 @@ class AsyncTikTokFollowersMethod(AsyncListMethod[TikTokUser]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokUser]:
-        """Followers of a TikTok account. Followers of a TikTok account. 1 credit a page. Page size about 30.
+        """Followers of a TikTok account. 1 credit a page. Page size about 30.
 
         Docs: https://api.handlehaul.com/docs/tiktok-followers-api
 
@@ -5448,7 +6753,7 @@ class AsyncTikTokFollowersMethod(AsyncListMethod[TikTokUser]):
 
 
 class AsyncTikTokFollowingMethod(AsyncListMethod[TikTokUser]):
-    """Accounts a TikTok account follows. Accounts a TikTok account follows. 1 credit a page. Page size about 30.
+    """Accounts a TikTok account follows. 1 credit a page. Page size about 30.
 
     Docs: https://api.handlehaul.com/docs/tiktok-followers-api
 
@@ -5468,7 +6773,7 @@ class AsyncTikTokFollowingMethod(AsyncListMethod[TikTokUser]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokUser]:
-        """Accounts a TikTok account follows. Accounts a TikTok account follows. 1 credit a page. Page size about 30.
+        """Accounts a TikTok account follows. 1 credit a page. Page size about 30.
 
         Docs: https://api.handlehaul.com/docs/tiktok-followers-api
 
@@ -5544,7 +6849,7 @@ class AsyncTikTokFollowingMethod(AsyncListMethod[TikTokUser]):
 
 
 class AsyncTikTokPlaylistsMethod(AsyncListMethod[TikTokPlaylist]):
-    """Playlists of a TikTok account. Playlists of a TikTok account. 1 credit a page.
+    """Playlists of a TikTok account. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/tiktok-posts-api
 
@@ -5564,7 +6869,7 @@ class AsyncTikTokPlaylistsMethod(AsyncListMethod[TikTokPlaylist]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokPlaylist]:
-        """Playlists of a TikTok account. Playlists of a TikTok account. 1 credit a page.
+        """Playlists of a TikTok account. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/tiktok-posts-api
 
@@ -5640,7 +6945,7 @@ class AsyncTikTokPlaylistsMethod(AsyncListMethod[TikTokPlaylist]):
 
 
 class AsyncTikTokStoriesMethod(AsyncListMethod[TikTokPost]):
-    """Live stories of a TikTok account. Live stories of a TikTok account. 1 credit a page.
+    """Live stories of a TikTok account. 1 credit a page.
 
     Docs: https://api.handlehaul.com/docs/tiktok-posts-api
 
@@ -5660,7 +6965,7 @@ class AsyncTikTokStoriesMethod(AsyncListMethod[TikTokPost]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokPost]:
-        """Live stories of a TikTok account. Live stories of a TikTok account. 1 credit a page.
+        """Live stories of a TikTok account. 1 credit a page.
 
         Docs: https://api.handlehaul.com/docs/tiktok-posts-api
 
@@ -5736,7 +7041,7 @@ class AsyncTikTokStoriesMethod(AsyncListMethod[TikTokPost]):
 
 
 class AsyncTikTokPostCommentsMethod(AsyncListMethod[TikTokComment]):
-    """Comments on a TikTok post. Comments on a TikTok post. 1 credit a page. Page size about 20.
+    """Comments on a TikTok post. 1 credit a page. Page size about 20.
 
     Docs: https://api.handlehaul.com/docs/tiktok-comments-api
 
@@ -5756,7 +7061,7 @@ class AsyncTikTokPostCommentsMethod(AsyncListMethod[TikTokComment]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokComment]:
-        """Comments on a TikTok post. Comments on a TikTok post. 1 credit a page. Page size about 20.
+        """Comments on a TikTok post. 1 credit a page. Page size about 20.
 
         Docs: https://api.handlehaul.com/docs/tiktok-comments-api
 
@@ -5826,7 +7131,7 @@ class AsyncTikTokPostCommentsMethod(AsyncListMethod[TikTokComment]):
 
 
 class AsyncTikTokCommentRepliesMethod(AsyncListMethod[TikTokComment]):
-    """Replies to a TikTok comment. Replies to a TikTok comment. 1 credit a page. Page size about 3.
+    """Replies to a TikTok comment. 1 credit a page. Page size about 3.
 
     Docs: https://api.handlehaul.com/docs/tiktok-comments-api
 
@@ -5847,7 +7152,7 @@ class AsyncTikTokCommentRepliesMethod(AsyncListMethod[TikTokComment]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokComment]:
-        """Replies to a TikTok comment. Replies to a TikTok comment. 1 credit a page. Page size about 3.
+        """Replies to a TikTok comment. 1 credit a page. Page size about 3.
 
         Docs: https://api.handlehaul.com/docs/tiktok-comments-api
 
@@ -5936,7 +7241,7 @@ class AsyncTikTokCommentRepliesMethod(AsyncListMethod[TikTokComment]):
 
 
 class AsyncTikTokMusicPostsMethod(AsyncListMethod[TikTokPost]):
-    """Posts that use a TikTok sound. Posts that use a TikTok sound. 1 credit a page. Page size up to 30.
+    """Posts that use a TikTok sound. 1 credit a page. Page size up to 30.
 
     Docs: https://api.handlehaul.com/docs/tiktok-music-api
 
@@ -5956,7 +7261,7 @@ class AsyncTikTokMusicPostsMethod(AsyncListMethod[TikTokPost]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokPost]:
-        """Posts that use a TikTok sound. Posts that use a TikTok sound. 1 credit a page. Page size up to 30.
+        """Posts that use a TikTok sound. 1 credit a page. Page size up to 30.
 
         Docs: https://api.handlehaul.com/docs/tiktok-music-api
 
@@ -6026,7 +7331,7 @@ class AsyncTikTokMusicPostsMethod(AsyncListMethod[TikTokPost]):
 
 
 class AsyncTikTokHashtagPostsMethod(AsyncListMethod[TikTokPost]):
-    """Posts under a TikTok hashtag. Posts under a TikTok hashtag. 1 credit a page. Page size up to 30.
+    """Posts under a TikTok hashtag. 1 credit a page. Page size up to 30.
 
     Docs: https://api.handlehaul.com/docs/tiktok-hashtag-api
 
@@ -6046,7 +7351,7 @@ class AsyncTikTokHashtagPostsMethod(AsyncListMethod[TikTokPost]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokPost]:
-        """Posts under a TikTok hashtag. Posts under a TikTok hashtag. 1 credit a page. Page size up to 30.
+        """Posts under a TikTok hashtag. 1 credit a page. Page size up to 30.
 
         Docs: https://api.handlehaul.com/docs/tiktok-hashtag-api
 
@@ -6119,8 +7424,8 @@ class AsyncTikTokHashtagPostsMethod(AsyncListMethod[TikTokPost]):
 
 
 class AsyncTikTokSearchMethod(AsyncListMethod[TikTokSearchResult]):
-    """Search TikTok: top videos, users, videos, photo posts, live streams or sounds. Search TikTok: top videos, users,
-    videos, photo posts, live streams or sounds. 1 credit a page. Page size about 10 to 12.
+    """Search TikTok: top videos, users, videos, photo posts, live streams or sounds. 1 credit a page. Page size about
+    10 to 12.
 
     Docs: https://api.handlehaul.com/docs/tiktok-search-api
 
@@ -6142,8 +7447,8 @@ class AsyncTikTokSearchMethod(AsyncListMethod[TikTokSearchResult]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[TikTokSearchResult]:
-        """Search TikTok: top videos, users, videos, photo posts, live streams or sounds. Search TikTok: top videos, users,
-        videos, photo posts, live streams or sounds. 1 credit a page. Page size about 10 to 12.
+        """Search TikTok: top videos, users, videos, photo posts, live streams or sounds. 1 credit a page. Page size about
+        10 to 12.
 
         Docs: https://api.handlehaul.com/docs/tiktok-search-api
 
@@ -6239,7 +7544,8 @@ class AsyncTikTokSearchMethod(AsyncListMethod[TikTokSearchResult]):
 
 class Instagram:
     """Instagram endpoints: profiles, newest-first followers and following, posts, reels, stories, highlights,
-    comments, likers, hashtags, places, audio, search and URL resolve.
+    long-form videos, comments, likers, post insights, Add Yours, hashtags, places, audio, search, oEmbed and
+    URL resolve.
 
     Reach it as ``hh.instagram``. List methods return one :class:`Page` when called and also have
     ``.iterate()`` (items) and ``.pages()`` (pages) that follow ``next_cursor`` for you.
@@ -6267,6 +7573,12 @@ class Instagram:
     place_posts: InstagramPlacePostsMethod
     audio_trending: InstagramAudioTrendingMethod
     audio_reels: InstagramAudioReelsMethod
+    search_following: InstagramSearchFollowingMethod
+    post_likers_all: InstagramPostLikersAllMethod
+    search_posts: InstagramSearchPostsMethod
+    longform: InstagramLongformMethod
+    add_yours_participants: InstagramAddYoursParticipantsMethod
+    add_yours_stories: InstagramAddYoursStoriesMethod
 
     def __init__(self, client: SyncAPIClient) -> None:
         self._client = client
@@ -6292,6 +7604,12 @@ class Instagram:
         self.place_posts = InstagramPlacePostsMethod(client)
         self.audio_trending = InstagramAudioTrendingMethod(client)
         self.audio_reels = InstagramAudioReelsMethod(client)
+        self.search_following = InstagramSearchFollowingMethod(client)
+        self.post_likers_all = InstagramPostLikersAllMethod(client)
+        self.search_posts = InstagramSearchPostsMethod(client)
+        self.longform = InstagramLongformMethod(client)
+        self.add_yours_participants = InstagramAddYoursParticipantsMethod(client)
+        self.add_yours_stories = InstagramAddYoursStoriesMethod(client)
 
     def profile_by_username(
         self, username: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None
@@ -6327,9 +7645,9 @@ class Instagram:
         """Profile by username or id. Same as the two routes above; accepts either. 1 credit.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
-                credit (meta.lookup_credits).
+            user: Numeric user id or Instagram username. All digits = an id; write "@12345" for an all-digit
+                username. No lookup credit here: naming the account by username never costs extra on the profile
+                endpoint.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6341,14 +7659,16 @@ class Instagram:
     def account_details(
         self, user: str, *, by: Optional[UserBy] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Response[AccountDetails]:
-        """When the account joined, its country and username changes. When the account joined, its country and username
-        changes. 1 credit.
+        """When the account joined, its country and username changes. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/instagram-account-details-api
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6362,8 +7682,7 @@ class Instagram:
     def post_stats(
         self, ids: Union[str, Sequence[str]], *, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Response[List[MediaStats]]:
-        """Like, comment and view counts for up to 20 posts in one call. Like, comment and view counts for up to 20 posts
-        in one call. 1 credit.
+        """Like, comment and view counts for up to 20 posts in one call. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/instagram-post-api
 
@@ -6375,7 +7694,7 @@ class Instagram:
         return Response._from(self._client.get("/instagram/posts/stats", {"ids": ids, "fresh": fresh}, timeout=timeout))
 
     def post(self, post: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None) -> Response[Media]:
-        """One post or reel by shortcode, id or URL. One post or reel by shortcode, id or URL. 1 credit.
+        """One post or reel by shortcode, id or URL. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/instagram-post-api
 
@@ -6387,7 +7706,7 @@ class Instagram:
         return Response._from(self._client.get(f"/instagram/posts/{seg(post)}", {"fresh": fresh}, timeout=timeout))
 
     def story(self, story_id: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None) -> Response[Story]:
-        """One story by id. One story by id. 1 credit.
+        """One story by id. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/instagram-stories-api
 
@@ -6401,7 +7720,7 @@ class Instagram:
         )
 
     def hashtag(self, tag: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None) -> Response[Hashtag]:
-        """A hashtag and its post count. A hashtag and its post count. 1 credit.
+        """A hashtag and its post count. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/instagram-hashtag-api
 
@@ -6413,7 +7732,7 @@ class Instagram:
         return Response._from(self._client.get(f"/instagram/hashtags/{seg(tag)}", {"fresh": fresh}, timeout=timeout))
 
     def place(self, place_id: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None) -> Response[Place]:
-        """A place: name, category, address, contact. A place: name, category, address, contact. 1 credit.
+        """A place: name, category, address, contact. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/instagram-location-api
 
@@ -6425,7 +7744,7 @@ class Instagram:
         return Response._from(self._client.get(f"/instagram/places/{seg(place_id)}", {"fresh": fresh}, timeout=timeout))
 
     def audio(self, audio_id: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None) -> Response[Audio]:
-        """A song or original audio. A song or original audio. 1 credit.
+        """A song or original audio. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/instagram-audio-api
 
@@ -6435,6 +7754,50 @@ class Instagram:
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(self._client.get(f"/instagram/audio/{seg(audio_id)}", {"fresh": fresh}, timeout=timeout))
+
+    def embed(self, url: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None) -> Response[Embed]:
+        """Embed data for a post or reel URL (oEmbed), or what an instagram.com/s/ share link points to. 1 credit.
+
+        Docs: https://api.handlehaul.com/docs/instagram-oembed-api
+
+        Args:
+            url: An instagram.com post, reel or tv URL, or an instagram.com/s/ share link (URL-encoded).
+            fresh: True skips the cache (charged as a live call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return Response._from(self._client.get("/instagram/oembed", {"url": url, "fresh": fresh}, timeout=timeout))
+
+    def post_insights(
+        self, post: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None
+    ) -> Response[PostInsights]:
+        """Public insights for a post: likes, comments, type, creation time and whether it ran as a boosted ad. 1 credit.
+
+        Docs: https://api.handlehaul.com/docs/instagram-post-api
+
+        Args:
+            post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
+            fresh: True skips the cache (charged as a live call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return Response._from(
+            self._client.get(f"/instagram/posts/{seg(post)}/insights", {"fresh": fresh}, timeout=timeout)
+        )
+
+    def add_yours_template(
+        self, template: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None
+    ) -> Response[AddYoursTemplate]:
+        """An Add Yours template: who started it, its text and when. 1 credit.
+
+        Docs: https://api.handlehaul.com/docs/instagram-add-yours-api
+
+        Args:
+            template: Numeric Add Yours template id (add_yours.template_id on a story).
+            fresh: True skips the cache (charged as a live call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return Response._from(
+            self._client.get(f"/instagram/add-yours/{seg(template)}", {"fresh": fresh}, timeout=timeout)
+        )
 
     def resolve(self, url: str, *, timeout: Optional[float] = None) -> Response[ResolveResult]:
         """Instagram URL to type and ids (free).
@@ -6485,8 +7848,7 @@ class TikTok:
     def profile(
         self, user: str, *, raw: Optional[bool] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Response[TikTokProfile]:
-        """TikTok profile: bio, verified and private flags, follower, following, like and video counts. TikTok profile:
-        bio, verified and private flags, follower, following, like and video counts. 1 credit.
+        """TikTok profile: bio, verified and private flags, follower, following, like and video counts. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/tiktok-profile-api
 
@@ -6505,8 +7867,7 @@ class TikTok:
     def suggested(
         self, user: str, *, raw: Optional[bool] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Page[TikTokUser]:
-        """Accounts TikTok suggests alongside this one (one page). Accounts TikTok suggests alongside this one (one page).
-        1 credit a page. Page size up to 30, one page.
+        """Accounts TikTok suggests alongside this one (one page). 1 credit a page. Page size up to 30, one page.
 
         Docs: https://api.handlehaul.com/docs/tiktok-followers-api
 
@@ -6525,7 +7886,7 @@ class TikTok:
     def post(
         self, post: str, *, raw: Optional[bool] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Response[TikTokPost]:
-        """One TikTok video or photo post by id or URL. One TikTok video or photo post by id or URL. 1 credit.
+        """One TikTok video or photo post by id or URL. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/tiktok-post-api
 
@@ -6542,8 +7903,7 @@ class TikTok:
     def transcript(
         self, post: str, *, lang: Optional[str] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Response[TikTokTranscript]:
-        """Transcript of a TikTok video from its auto-captions. Transcript of a TikTok video from its auto-captions. 1
-        credit.
+        """Transcript of a TikTok video from its auto-captions. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/tiktok-transcript-api
 
@@ -6560,8 +7920,7 @@ class TikTok:
     def music(
         self, music: str, *, raw: Optional[bool] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Response[TikTokMusic]:
-        """A TikTok sound: title, artist, duration and how many posts use it. A TikTok sound: title, artist, duration and
-        how many posts use it. 1 credit.
+        """A TikTok sound: title, artist, duration and how many posts use it. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/tiktok-music-api
 
@@ -6578,7 +7937,7 @@ class TikTok:
     def hashtag(
         self, tag: str, *, raw: Optional[bool] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Response[TikTokHashtag]:
-        """A TikTok hashtag with its post and view counts. A TikTok hashtag with its post and view counts. 1 credit.
+        """A TikTok hashtag with its post and view counts. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/tiktok-hashtag-api
 
@@ -6678,7 +8037,7 @@ class HandleHaul(SyncAPIClient):
         return Response._from(self.get("/status", None, timeout=timeout, auth=False))
 
     def account(self, *, timeout: Optional[float] = None) -> Response[Account]:
-        """Your balance and limits (free).
+        """Your plan, balance and limits (free).
 
         Args:
             timeout: Seconds for this call (default: the client's timeout).
@@ -6688,7 +8047,8 @@ class HandleHaul(SyncAPIClient):
 
 class AsyncInstagram:
     """Instagram endpoints: profiles, newest-first followers and following, posts, reels, stories, highlights,
-    comments, likers, hashtags, places, audio, search and URL resolve.
+    long-form videos, comments, likers, post insights, Add Yours, hashtags, places, audio, search, oEmbed and
+    URL resolve.
 
     Reach it as ``hh.instagram``. List methods return one :class:`Page` when called and also have
     ``.iterate()`` (items) and ``.pages()`` (pages) that follow ``next_cursor`` for you.
@@ -6716,6 +8076,12 @@ class AsyncInstagram:
     place_posts: AsyncInstagramPlacePostsMethod
     audio_trending: AsyncInstagramAudioTrendingMethod
     audio_reels: AsyncInstagramAudioReelsMethod
+    search_following: AsyncInstagramSearchFollowingMethod
+    post_likers_all: AsyncInstagramPostLikersAllMethod
+    search_posts: AsyncInstagramSearchPostsMethod
+    longform: AsyncInstagramLongformMethod
+    add_yours_participants: AsyncInstagramAddYoursParticipantsMethod
+    add_yours_stories: AsyncInstagramAddYoursStoriesMethod
 
     def __init__(self, client: AsyncAPIClient) -> None:
         self._client = client
@@ -6741,6 +8107,12 @@ class AsyncInstagram:
         self.place_posts = AsyncInstagramPlacePostsMethod(client)
         self.audio_trending = AsyncInstagramAudioTrendingMethod(client)
         self.audio_reels = AsyncInstagramAudioReelsMethod(client)
+        self.search_following = AsyncInstagramSearchFollowingMethod(client)
+        self.post_likers_all = AsyncInstagramPostLikersAllMethod(client)
+        self.search_posts = AsyncInstagramSearchPostsMethod(client)
+        self.longform = AsyncInstagramLongformMethod(client)
+        self.add_yours_participants = AsyncInstagramAddYoursParticipantsMethod(client)
+        self.add_yours_stories = AsyncInstagramAddYoursStoriesMethod(client)
 
     async def profile_by_username(
         self, username: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None
@@ -6776,9 +8148,9 @@ class AsyncInstagram:
         """Profile by username or id. Same as the two routes above; accepts either. 1 credit.
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. On list and user endpoints, a username we have to look up costs 1 extra
-                credit (meta.lookup_credits).
+            user: Numeric user id or Instagram username. All digits = an id; write "@12345" for an all-digit
+                username. No lookup credit here: naming the account by username never costs extra on the profile
+                endpoint.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6790,14 +8162,16 @@ class AsyncInstagram:
     async def account_details(
         self, user: str, *, by: Optional[UserBy] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Response[AccountDetails]:
-        """When the account joined, its country and username changes. When the account joined, its country and username
-        changes. 1 credit.
+        """When the account joined, its country and username changes. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/instagram-account-details-api
 
         Args:
-            user: Numeric user id (cheapest) or Instagram username. All digits = an id; write "@12345" for an
-                all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).
+            user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
+                "@12345" for an all-digit username. On list endpoints (followers, following, posts, reels,
+                tagged, reposts, stories, highlights, account-details, related, search, longform), a username we
+                have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
+                never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6811,8 +8185,7 @@ class AsyncInstagram:
     async def post_stats(
         self, ids: Union[str, Sequence[str]], *, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Response[List[MediaStats]]:
-        """Like, comment and view counts for up to 20 posts in one call. Like, comment and view counts for up to 20 posts
-        in one call. 1 credit.
+        """Like, comment and view counts for up to 20 posts in one call. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/instagram-post-api
 
@@ -6828,7 +8201,7 @@ class AsyncInstagram:
     async def post(
         self, post: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Response[Media]:
-        """One post or reel by shortcode, id or URL. One post or reel by shortcode, id or URL. 1 credit.
+        """One post or reel by shortcode, id or URL. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/instagram-post-api
 
@@ -6844,7 +8217,7 @@ class AsyncInstagram:
     async def story(
         self, story_id: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Response[Story]:
-        """One story by id. One story by id. 1 credit.
+        """One story by id. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/instagram-stories-api
 
@@ -6860,7 +8233,7 @@ class AsyncInstagram:
     async def hashtag(
         self, tag: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Response[Hashtag]:
-        """A hashtag and its post count. A hashtag and its post count. 1 credit.
+        """A hashtag and its post count. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/instagram-hashtag-api
 
@@ -6876,7 +8249,7 @@ class AsyncInstagram:
     async def place(
         self, place_id: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Response[Place]:
-        """A place: name, category, address, contact. A place: name, category, address, contact. 1 credit.
+        """A place: name, category, address, contact. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/instagram-location-api
 
@@ -6892,7 +8265,7 @@ class AsyncInstagram:
     async def audio(
         self, audio_id: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Response[Audio]:
-        """A song or original audio. A song or original audio. 1 credit.
+        """A song or original audio. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/instagram-audio-api
 
@@ -6903,6 +8276,54 @@ class AsyncInstagram:
         """
         return Response._from(
             await self._client.get(f"/instagram/audio/{seg(audio_id)}", {"fresh": fresh}, timeout=timeout)
+        )
+
+    async def embed(
+        self, url: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None
+    ) -> Response[Embed]:
+        """Embed data for a post or reel URL (oEmbed), or what an instagram.com/s/ share link points to. 1 credit.
+
+        Docs: https://api.handlehaul.com/docs/instagram-oembed-api
+
+        Args:
+            url: An instagram.com post, reel or tv URL, or an instagram.com/s/ share link (URL-encoded).
+            fresh: True skips the cache (charged as a live call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return Response._from(
+            await self._client.get("/instagram/oembed", {"url": url, "fresh": fresh}, timeout=timeout)
+        )
+
+    async def post_insights(
+        self, post: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None
+    ) -> Response[PostInsights]:
+        """Public insights for a post: likes, comments, type, creation time and whether it ran as a boosted ad. 1 credit.
+
+        Docs: https://api.handlehaul.com/docs/instagram-post-api
+
+        Args:
+            post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
+            fresh: True skips the cache (charged as a live call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return Response._from(
+            await self._client.get(f"/instagram/posts/{seg(post)}/insights", {"fresh": fresh}, timeout=timeout)
+        )
+
+    async def add_yours_template(
+        self, template: str, *, fresh: Optional[bool] = None, timeout: Optional[float] = None
+    ) -> Response[AddYoursTemplate]:
+        """An Add Yours template: who started it, its text and when. 1 credit.
+
+        Docs: https://api.handlehaul.com/docs/instagram-add-yours-api
+
+        Args:
+            template: Numeric Add Yours template id (add_yours.template_id on a story).
+            fresh: True skips the cache (charged as a live call).
+            timeout: Seconds for this call (default: the client's timeout).
+        """
+        return Response._from(
+            await self._client.get(f"/instagram/add-yours/{seg(template)}", {"fresh": fresh}, timeout=timeout)
         )
 
     async def resolve(self, url: str, *, timeout: Optional[float] = None) -> Response[ResolveResult]:
@@ -6954,8 +8375,7 @@ class AsyncTikTok:
     async def profile(
         self, user: str, *, raw: Optional[bool] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Response[TikTokProfile]:
-        """TikTok profile: bio, verified and private flags, follower, following, like and video counts. TikTok profile:
-        bio, verified and private flags, follower, following, like and video counts. 1 credit.
+        """TikTok profile: bio, verified and private flags, follower, following, like and video counts. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/tiktok-profile-api
 
@@ -6974,8 +8394,7 @@ class AsyncTikTok:
     async def suggested(
         self, user: str, *, raw: Optional[bool] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Page[TikTokUser]:
-        """Accounts TikTok suggests alongside this one (one page). Accounts TikTok suggests alongside this one (one page).
-        1 credit a page. Page size up to 30, one page.
+        """Accounts TikTok suggests alongside this one (one page). 1 credit a page. Page size up to 30, one page.
 
         Docs: https://api.handlehaul.com/docs/tiktok-followers-api
 
@@ -6996,7 +8415,7 @@ class AsyncTikTok:
     async def post(
         self, post: str, *, raw: Optional[bool] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Response[TikTokPost]:
-        """One TikTok video or photo post by id or URL. One TikTok video or photo post by id or URL. 1 credit.
+        """One TikTok video or photo post by id or URL. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/tiktok-post-api
 
@@ -7013,8 +8432,7 @@ class AsyncTikTok:
     async def transcript(
         self, post: str, *, lang: Optional[str] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Response[TikTokTranscript]:
-        """Transcript of a TikTok video from its auto-captions. Transcript of a TikTok video from its auto-captions. 1
-        credit.
+        """Transcript of a TikTok video from its auto-captions. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/tiktok-transcript-api
 
@@ -7033,8 +8451,7 @@ class AsyncTikTok:
     async def music(
         self, music: str, *, raw: Optional[bool] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Response[TikTokMusic]:
-        """A TikTok sound: title, artist, duration and how many posts use it. A TikTok sound: title, artist, duration and
-        how many posts use it. 1 credit.
+        """A TikTok sound: title, artist, duration and how many posts use it. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/tiktok-music-api
 
@@ -7051,7 +8468,7 @@ class AsyncTikTok:
     async def hashtag(
         self, tag: str, *, raw: Optional[bool] = None, fresh: Optional[bool] = None, timeout: Optional[float] = None
     ) -> Response[TikTokHashtag]:
-        """A TikTok hashtag with its post and view counts. A TikTok hashtag with its post and view counts. 1 credit.
+        """A TikTok hashtag with its post and view counts. 1 credit.
 
         Docs: https://api.handlehaul.com/docs/tiktok-hashtag-api
 
@@ -7151,7 +8568,7 @@ class AsyncHandleHaul(AsyncAPIClient):
         return Response._from(await self.get("/status", None, timeout=timeout, auth=False))
 
     async def account(self, *, timeout: Optional[float] = None) -> Response[Account]:
-        """Your balance and limits (free).
+        """Your plan, balance and limits (free).
 
         Args:
             timeout: Seconds for this call (default: the client's timeout).

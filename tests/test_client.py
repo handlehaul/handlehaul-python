@@ -148,6 +148,64 @@ def test_instagram_paths_and_params() -> None:
 
 
 @respx.mock
+def test_instagram_search_likers_embed_longform_insights_add_yours() -> None:
+    respx.get(url__startswith=BASE).mock(return_value=httpx.Response(200, json=empty_page()))
+    ig = HandleHaul(api_key="hh_test_x").instagram
+    ig.search_following("natgeo", q="nasa")
+    ig.post_likers_all("C0abc123")
+    ig.search_posts("coffee")
+    ig.embed("https://www.instagram.com/p/C0abc123/")
+    ig.longform("787132", by="id")
+    ig.post_insights("C0abc123", fresh=True)
+    ig.add_yours_template("18000000000000000")
+    ig.add_yours_participants("18000000000000000", cursor="c2")
+    ig.add_yours_stories("18000000000000000", user_ids="1,2")
+    ig.add_yours_stories("18000000000000000", user_ids=["3", "4"])
+    ig.related("natgeo", with_posts=True)
+    ig.post_comments("C0abc123", sort="verified")
+
+    paths = [str(c.request.url).replace(BASE, "") for c in respx.calls]
+    assert paths == [
+        "/instagram/users/natgeo/following/search?q=nasa",
+        "/instagram/posts/C0abc123/likers/all",
+        "/instagram/search/posts?q=coffee",
+        "/instagram/oembed?url=https%3A%2F%2Fwww.instagram.com%2Fp%2FC0abc123%2F",
+        "/instagram/users/787132/longform?by=id",
+        "/instagram/posts/C0abc123/insights?fresh=true",
+        "/instagram/add-yours/18000000000000000",
+        "/instagram/add-yours/18000000000000000/participants?cursor=c2",
+        "/instagram/add-yours/18000000000000000/stories?user_ids=1%2C2",
+        "/instagram/add-yours/18000000000000000/stories?user_ids=3%2C4",
+        "/instagram/users/natgeo/related?with_posts=true",
+        "/instagram/posts/C0abc123/comments?sort=verified",
+    ]
+
+
+@respx.mock
+def test_likers_all_meta_truncated_and_like_count() -> None:
+    body = {
+        "data": [row(1)],
+        "pagination": {"next_cursor": None, "has_more": False},
+        "meta": meta(truncated=True, like_count=5321),
+    }
+    respx.get(f"{BASE}/instagram/posts/C0abc123/likers/all").mock(return_value=httpx.Response(200, json=body))
+    p = HandleHaul(api_key="hh_test_x").instagram.post_likers_all("C0abc123")
+    assert p.meta["truncated"] is True
+    assert p.meta["like_count"] == 5321
+    assert [u["username"] for u in p] == ["user_1"]
+
+
+@respx.mock
+async def test_async_add_yours_stories() -> None:
+    route = respx.get(f"{BASE}/instagram/add-yours/18000000000000000/stories").mock(
+        return_value=httpx.Response(200, json=empty_page())
+    )
+    async with AsyncHandleHaul(api_key="hh_test_x") as hh:
+        await hh.instagram.add_yours_stories("18000000000000000", user_ids="1,2")
+    assert route.calls.last.request.url.params["user_ids"] == "1,2"
+
+
+@respx.mock
 def test_tiktok_paths_and_params() -> None:
     respx.get(url__startswith=BASE).mock(return_value=httpx.Response(200, json=empty_page()))
     tt = HandleHaul(api_key="kd_test_x").tiktok
