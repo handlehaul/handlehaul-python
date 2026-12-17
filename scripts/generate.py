@@ -61,6 +61,15 @@ ROUTES: Dict[str, Tuple[str, str]] = {
     "audio": ("instagram", "audio"),
     "audioReels": ("instagram", "audio_reels"),
     "audioTrending": ("instagram", "audio_trending"),
+    "userFollowingSearch": ("instagram", "search_following"),
+    "postLikersAll": ("instagram", "post_likers_all"),
+    "searchPosts": ("instagram", "search_posts"),
+    "oembed": ("instagram", "embed"),
+    "userLongform": ("instagram", "longform"),
+    "postInsights": ("instagram", "post_insights"),
+    "addyoursTemplate": ("instagram", "add_yours_template"),
+    "addyoursParticipants": ("instagram", "add_yours_participants"),
+    "addyoursStories": ("instagram", "add_yours_stories"),
     "resolveUrl": ("instagram", "resolve"),
     # TikTok
     "tiktokUserProfile": ("tiktok", "profile"),
@@ -102,7 +111,7 @@ PARAM_NAMES: Dict[Tuple[str, str], str] = {
 ENUM_ALIASES: Dict[Tuple[str, ...], str] = {
     ("username", "id"): "UserBy",
     ("recent", "views"): "ReelsSort",
-    ("top", "newest"): "CommentsSort",
+    ("top", "newest", "verified"): "CommentsSort",
     ("top", "recent"): "PlacePostsSort",
     ("top", "users", "videos", "photo", "live", "music"): "TikTokSearchType",
 }
@@ -114,8 +123,17 @@ PARAM_DOCS: Dict[Any, str] = {
     ("searchUsers", "q"): "What to search for (1 to 64 characters).",
     ("resolveUrl", "url"): "An instagram.com link (profile, post, reel, story, highlight, hashtag, place or audio).",
     ("postStats", "ids"): "1 to 20 posts: a list, or one comma-separated string (shortcodes or ids).",
+    ("addyoursStories", "user_ids"): "1 to 20 numeric user ids: a list, or one comma-separated string (from the "
+    "participants list).",
     ("searchPlaces", "q"): "Place name to search for.",
 }
+
+# Query parameters that take a list or one comma-separated string.
+LIST_PARAMS = {("postStats", "ids"), ("addyoursStories", "user_ids")}
+
+# List rows the spec types more loosely than the API sends them.
+# related(): rows are SuggestedUser (a User, plus recent_posts and social_context when with_posts is True).
+ITEM_OVERRIDE = {"userRelated": "SuggestedUser"}
 
 # Response schemas that are inline in the spec -> type name in _types.py.
 INLINE_TYPES = {"resolveUrl": "ResolveResult", "getStatus": "Status"}
@@ -130,7 +148,8 @@ EXAMPLES = {
 
 NAMESPACE_DOCS = {
     "instagram": "Instagram endpoints: profiles, newest-first followers and following, posts, reels, stories, "
-    "highlights, comments, likers, hashtags, places, audio, search and URL resolve.",
+    "highlights, long-form videos, comments, likers, post insights, Add Yours, hashtags, places, audio, search, "
+    "oEmbed and URL resolve.",
     "tiktok": "TikTok endpoints: profiles, posts, reposts, liked videos, followers and following, playlists, "
     "stories, comments, transcripts, music, hashtags and search.",
 }
@@ -247,6 +266,8 @@ def build_op(spec: Dict[str, Any], raw_path: str, o: Dict[str, Any], namespace: 
         description = description[: m.start()].strip()
     summary = clean(o.get("summary") or name)
     doc = summary.rstrip(".") + "."
+    if description.startswith(summary):
+        description = description[len(summary) :].lstrip(". ")
     if description:
         doc += " " + description
 
@@ -263,7 +284,7 @@ def build_op(spec: Dict[str, Any], raw_path: str, o: Dict[str, Any], namespace: 
         schema = p.get("schema", {})
         pdoc = PARAM_DOCS.get((op_id, pname)) or clean(p.get("description") or "") or PARAM_DOCS.get(pname, "")
         annotation = annotation_for(schema)
-        if op_id == "postStats" and pname == "ids":
+        if (op_id, pname) in LIST_PARAMS:
             annotation = "Union[str, Sequence[str]]"
         params.append(
             Param(
@@ -292,7 +313,7 @@ def build_op(spec: Dict[str, Any], raw_path: str, o: Dict[str, Any], namespace: 
     paginated = "pagination" in props
     data = props.get("data", {})
     if data.get("type") == "array":
-        item = ref_name(data.get("items", {})) or "Dict[str, Any]"
+        item = ITEM_OVERRIDE.get(op_id) or ref_name(data.get("items", {})) or "Dict[str, Any]"
         kind = ("list" if has_cursor else "page") if paginated else "array"
     else:
         item = ref_name(data) or INLINE_TYPES.get(op_id, "Dict[str, Any]")
@@ -539,7 +560,7 @@ class {name}({base}):
         {ind}videos = {aw}hh.tiktok.posts("tiktok")
 
     Args:
-        api_key: ``kd_live_...`` or ``kd_test_...`` (sample data, free). Defaults to the ``HANDLEHAUL_API_KEY``
+        api_key: ``hh_live_...`` or ``hh_test_...`` (sample data, free). Defaults to the ``HANDLEHAUL_API_KEY``
             environment variable.
         base_url: Defaults to https://api.handlehaul.com/v1 (or ``HANDLEHAUL_BASE_URL``).
         timeout: Seconds per attempt. Default 60.

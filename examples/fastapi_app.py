@@ -1,7 +1,7 @@
 """FastAPI endpoint: GET /recent-follows/{username}
 
     pip install handlehaul fastapi uvicorn
-    HANDLEHAUL_API_KEY=kd_test_... uvicorn examples.fastapi_app:app --reload
+    HANDLEHAUL_API_KEY=hh_test_... uvicorn examples.fastapi_app:app --reload
 
 The API key stays on the server. Browser code calls this endpoint, never the
 HandleHaul API directly. The endpoint is not an open proxy: one route, validated input.

@@ -3,14 +3,14 @@
   "info": {
     "title": "HandleHaul API",
     "version": "1.0.0",
-    "summary": "Public Instagram profiles, newest-first followers and following, and recent posts.",
-    "description": "Public accounts only. Lists are in Instagram's real reverse-chronological order (meta.order tells you). Instagram does not share follow dates, and a list page can occasionally be one row short: never treat a row missing from one call as an unfollow. 1 credit per successful call, a following page included; cache hits, failed calls and 429s are free; meta.credits_charged on every response. Acceptable use: https://api.handlehaul.com/docs/acceptable-use",
+    "summary": "Public Instagram and TikTok data: profiles, newest-first followers and following, posts, reels, stories, comments, hashtags, TikTok videos, transcripts and sounds.",
+    "description": "Public accounts only. Follow lists come newest first when that order is available; meta.order labels each page newest_first or unspecified, and the order is not guaranteed. Instagram does not share follow dates, and a list page can occasionally be one row short: never treat a row missing from one call as an unfollow. 1 credit per successful call, a following page included; cache hits, failed calls and 429s are free; meta.credits_charged on every response. Acceptable use: https://handlehaul.com/legal/acceptable-use",
     "contact": {
       "name": "HandleHaul API",
       "email": "support@handlehaul.com",
       "url": "https://api.handlehaul.com/docs"
     },
-    "termsOfService": "https://api.handlehaul.com/terms",
+    "termsOfService": "https://handlehaul.com/legal/terms",
     "x-logo": {
       "url": "https://api.handlehaul.com/static/hh/og.png"
     }
@@ -23,6 +23,9 @@
   "security": [
     {
       "ApiKey": []
+    },
+    {
+      "BearerAuth": []
     }
   ],
   "tags": [
@@ -222,7 +225,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -402,7 +405,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -437,7 +440,7 @@
             "name": "user",
             "in": "path",
             "required": true,
-            "description": "Numeric user id (cheapest) or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. On list and user endpoints, a username we have to look up costs 1 extra credit (meta.lookup_credits).",
+            "description": "Numeric user id or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. No lookup credit here: naming the account by username never costs extra on the profile endpoint.",
             "schema": {
               "type": "string",
               "examples": [
@@ -599,7 +602,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -634,7 +637,7 @@
             "name": "user",
             "in": "path",
             "required": true,
-            "description": "Numeric user id (cheapest) or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. On list and user endpoints, a username we have to look up costs 1 extra credit (meta.lookup_credits).",
+            "description": "Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. On list endpoints (followers, following, posts, reels, tagged, reposts, stories, highlights, account-details, related, search, longform), a username we have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id never does.",
             "schema": {
               "type": "string",
               "examples": [
@@ -663,14 +666,14 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
             "name": "strict_order",
             "in": "query",
             "required": false,
-            "description": "true: answer order_unavailable (free) instead of a list that is not newest first.",
+            "description": "Optional. true = always ask for newest-first order, even when it is slow to get (followers can take ~10 s). Never causes an error: check meta.order on each page.",
             "schema": {
               "type": "boolean"
             }
@@ -822,7 +825,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -851,13 +854,13 @@
         ],
         "operationId": "listFollowing",
         "summary": "Following, newest first",
-        "description": "Up to about 200 accounts a page, newest first. 1 credit a page (free from cache).",
+        "description": "Up to about 200 accounts a page, newest first when available (see meta.order). 1 credit a page (free from cache).",
         "parameters": [
           {
             "name": "user",
             "in": "path",
             "required": true,
-            "description": "Numeric user id (cheapest) or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. On list and user endpoints, a username we have to look up costs 1 extra credit (meta.lookup_credits).",
+            "description": "Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. On list endpoints (followers, following, posts, reels, tagged, reposts, stories, highlights, account-details, related, search, longform), a username we have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id never does.",
             "schema": {
               "type": "string",
               "examples": [
@@ -886,14 +889,14 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
             "name": "strict_order",
             "in": "query",
             "required": false,
-            "description": "true: answer order_unavailable (free) instead of a list that is not newest first.",
+            "description": "Optional. true = always ask for newest-first order, even when it is slow to get (followers can take ~10 s). Never causes an error: check meta.order on each page.",
             "schema": {
               "type": "boolean"
             }
@@ -1045,7 +1048,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -1080,7 +1083,7 @@
             "name": "user",
             "in": "path",
             "required": true,
-            "description": "Numeric user id (cheapest) or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. On list and user endpoints, a username we have to look up costs 1 extra credit (meta.lookup_credits).",
+            "description": "Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. On list endpoints (followers, following, posts, reels, tagged, reposts, stories, highlights, account-details, related, search, longform), a username we have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id never does.",
             "schema": {
               "type": "string",
               "examples": [
@@ -1109,7 +1112,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -1259,7 +1262,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -1307,7 +1310,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -1457,7 +1460,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -1492,7 +1495,7 @@
             "name": "user",
             "in": "path",
             "required": true,
-            "description": "Numeric user id (cheapest) or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).",
+            "description": "Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. On list endpoints (followers, following, posts, reels, tagged, reposts, stories, highlights, account-details, related, search, longform), a username we have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id never does.",
             "schema": {
               "type": "string"
             }
@@ -1530,7 +1533,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -1680,7 +1683,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -1715,7 +1718,7 @@
             "name": "user",
             "in": "path",
             "required": true,
-            "description": "Numeric user id (cheapest) or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).",
+            "description": "Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. On list endpoints (followers, following, posts, reels, tagged, reposts, stories, highlights, account-details, related, search, longform), a username we have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id never does.",
             "schema": {
               "type": "string"
             }
@@ -1740,7 +1743,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -1890,7 +1893,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -1925,7 +1928,7 @@
             "name": "user",
             "in": "path",
             "required": true,
-            "description": "Numeric user id (cheapest) or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).",
+            "description": "Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. On list endpoints (followers, following, posts, reels, tagged, reposts, stories, highlights, account-details, related, search, longform), a username we have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id never does.",
             "schema": {
               "type": "string"
             }
@@ -1950,7 +1953,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -2100,7 +2103,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -2135,7 +2138,7 @@
             "name": "user",
             "in": "path",
             "required": true,
-            "description": "Numeric user id (cheapest) or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).",
+            "description": "Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. On list endpoints (followers, following, posts, reels, tagged, reposts, stories, highlights, account-details, related, search, longform), a username we have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id never does.",
             "schema": {
               "type": "string"
             }
@@ -2160,7 +2163,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -2310,7 +2313,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -2345,7 +2348,7 @@
             "name": "user",
             "in": "path",
             "required": true,
-            "description": "Numeric user id (cheapest) or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).",
+            "description": "Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. On list endpoints (followers, following, posts, reels, tagged, reposts, stories, highlights, account-details, related, search, longform), a username we have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id never does.",
             "schema": {
               "type": "string"
             }
@@ -2370,7 +2373,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -2520,7 +2523,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -2555,7 +2558,7 @@
             "name": "user",
             "in": "path",
             "required": true,
-            "description": "Numeric user id (cheapest) or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).",
+            "description": "Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. On list endpoints (followers, following, posts, reels, tagged, reposts, stories, highlights, account-details, related, search, longform), a username we have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id never does.",
             "schema": {
               "type": "string"
             }
@@ -2713,7 +2716,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -2748,9 +2751,18 @@
             "name": "user",
             "in": "path",
             "required": true,
-            "description": "Numeric user id (cheapest) or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. A username we have to look up costs 1 extra credit (meta.lookup_credits).",
+            "description": "Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. On list endpoints (followers, following, posts, reels, tagged, reposts, stories, highlights, account-details, related, search, longform), a username we have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id never does.",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "with_posts",
+            "in": "query",
+            "required": false,
+            "description": "true returns up to 30 accounts, each with recent_posts (id, shortcode, thumbnail) and social_context. Same price.",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -2773,7 +2785,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -2923,7 +2935,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -3106,7 +3118,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -3286,7 +3298,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -3330,12 +3342,13 @@
             "name": "sort",
             "in": "query",
             "required": false,
-            "description": "Order: top or newest (default top).",
+            "description": "Order: top or newest or verified (default top).",
             "schema": {
               "type": "string",
               "enum": [
                 "top",
-                "newest"
+                "newest",
+                "verified"
               ]
             }
           },
@@ -3346,7 +3359,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -3496,7 +3509,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -3543,7 +3556,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -3693,7 +3706,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -3749,7 +3762,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -3899,7 +3912,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -3946,7 +3959,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -4096,7 +4109,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -4276,7 +4289,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -4323,7 +4336,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -4473,7 +4486,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -4521,7 +4534,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -4671,7 +4684,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -4741,7 +4754,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -4891,7 +4904,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -4939,7 +4952,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -5089,7 +5102,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -5269,7 +5282,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -5316,7 +5329,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -5466,7 +5479,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -5646,7 +5659,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -5706,7 +5719,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -5856,7 +5869,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -5894,7 +5907,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -6044,7 +6057,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -6224,7 +6237,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -6271,7 +6284,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -6421,7 +6434,1776 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Timed out (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/instagram/users/{user}/following/search": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "operationId": "userFollowingSearch",
+        "summary": "Search inside the accounts a user follows (does A follow B?)",
+        "description": "Search inside the accounts a user follows (does A follow B?). 1 credit a page. Page size the matches Instagram returns, usually one page. Docs: https://api.handlehaul.com/docs/instagram-following-api",
+        "parameters": [
+          {
+            "name": "user",
+            "in": "path",
+            "required": true,
+            "description": "Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. On list endpoints (followers, following, posts, reels, tagged, reposts, stories, highlights, account-details, related, search, longform), a username we have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id never does.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "What to search for (1 to 64 characters).",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
+            "name": "by",
+            "in": "query",
+            "required": false,
+            "description": "Optional: says whether user is a username or an id, instead of guessing from the digits.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "username",
+                "id"
+              ]
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "next_cursor from the previous page (opaque, sealed).",
+            "schema": {
+              "type": "string",
+              "maxLength": 8192
+            }
+          },
+          {
+            "name": "fresh",
+            "in": "query",
+            "required": false,
+            "description": "true skips the cache (full price).",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Search inside the accounts a user follows (does A follow B?)",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-HandleHaul-Cache": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "HIT",
+                    "MISS"
+                  ]
+                }
+              },
+              "X-Credits-Charged": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Credits-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta",
+                    "pagination"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/User"
+                      }
+                    },
+                    "pagination": {
+                      "$ref": "#/components/schemas/Pagination"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ListMeta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or cursor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Private account, or account suspended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such Instagram account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate, concurrency or key monthly cap reached (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Instagram data temporarily unavailable (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "At capacity (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Timed out (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/instagram/posts/{post}/likers/all": {
+      "get": {
+        "tags": [
+          "Posts"
+        ],
+        "operationId": "postLikersAll",
+        "summary": "Accounts that liked a post, in one call (Instagram returns up to about 100 to 200)",
+        "description": "Accounts that liked a post, in one call (Instagram returns up to about 100 to 200). 1 credit a page. Page size one page, up to about 100 to 200 (meta.truncated says when it is partial). Docs: https://api.handlehaul.com/docs/instagram-likers-api",
+        "parameters": [
+          {
+            "name": "post",
+            "in": "path",
+            "required": true,
+            "description": "Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "next_cursor from the previous page (opaque, sealed).",
+            "schema": {
+              "type": "string",
+              "maxLength": 8192
+            }
+          },
+          {
+            "name": "fresh",
+            "in": "query",
+            "required": false,
+            "description": "true skips the cache (full price).",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Accounts that liked a post, in one call (Instagram returns up to about 100 to 200)",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-HandleHaul-Cache": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "HIT",
+                    "MISS"
+                  ]
+                }
+              },
+              "X-Credits-Charged": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Credits-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta",
+                    "pagination"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/User"
+                      }
+                    },
+                    "pagination": {
+                      "$ref": "#/components/schemas/Pagination"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ListMeta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or cursor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Private account, or account suspended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such Instagram account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate, concurrency or key monthly cap reached (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Instagram data temporarily unavailable (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "At capacity (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Timed out (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/instagram/search/posts": {
+      "get": {
+        "tags": [
+          "Search"
+        ],
+        "operationId": "searchPosts",
+        "summary": "Posts and reels for a keyword (Instagram top search results)",
+        "description": "Posts and reels for a keyword (Instagram top search results). 1 credit a page. Page size about 10. Docs: https://api.handlehaul.com/docs/instagram-post-search-api",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "What to search for (1 to 64 characters).",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "next_cursor from the previous page (opaque, sealed).",
+            "schema": {
+              "type": "string",
+              "maxLength": 8192
+            }
+          },
+          {
+            "name": "fresh",
+            "in": "query",
+            "required": false,
+            "description": "true skips the cache (full price).",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Posts and reels for a keyword (Instagram top search results)",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-HandleHaul-Cache": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "HIT",
+                    "MISS"
+                  ]
+                }
+              },
+              "X-Credits-Charged": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Credits-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta",
+                    "pagination"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Media"
+                      }
+                    },
+                    "pagination": {
+                      "$ref": "#/components/schemas/Pagination"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ListMeta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or cursor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Private account, or account suspended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such Instagram account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate, concurrency or key monthly cap reached (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Instagram data temporarily unavailable (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "At capacity (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Timed out (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/instagram/oembed": {
+      "get": {
+        "tags": [
+          "Posts"
+        ],
+        "operationId": "oembed",
+        "summary": "Embed data for a post or reel URL (oEmbed), or what an instagram.com/s/ share link points to",
+        "description": "Embed data for a post or reel URL (oEmbed), or what an instagram.com/s/ share link points to. 1 credit. Docs: https://api.handlehaul.com/docs/instagram-oembed-api",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "description": "An instagram.com post, reel or tv URL, or an instagram.com/s/ share link (URL-encoded).",
+            "schema": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          {
+            "name": "fresh",
+            "in": "query",
+            "required": false,
+            "description": "true skips the cache (full price).",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Embed data for a post or reel URL (oEmbed), or what an instagram.com/s/ share link points to",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-HandleHaul-Cache": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "HIT",
+                    "MISS"
+                  ]
+                }
+              },
+              "X-Credits-Charged": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Credits-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Embed"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or cursor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Private account, or account suspended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such Instagram account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate, concurrency or key monthly cap reached (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Instagram data temporarily unavailable (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "At capacity (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Timed out (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/instagram/users/{user}/longform": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "operationId": "userLongform",
+        "summary": "Long-form videos of an account (the profile's Features episodes)",
+        "description": "Long-form videos of an account (the profile's Features episodes). 1 credit a page. Docs: https://api.handlehaul.com/docs/instagram-longform-api",
+        "parameters": [
+          {
+            "name": "user",
+            "in": "path",
+            "required": true,
+            "description": "Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write \"@12345\" for an all-digit username. On list endpoints (followers, following, posts, reels, tagged, reposts, stories, highlights, account-details, related, search, longform), a username we have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id never does.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "by",
+            "in": "query",
+            "required": false,
+            "description": "Optional: says whether user is a username or an id, instead of guessing from the digits.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "username",
+                "id"
+              ]
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "next_cursor from the previous page (opaque, sealed).",
+            "schema": {
+              "type": "string",
+              "maxLength": 8192
+            }
+          },
+          {
+            "name": "fresh",
+            "in": "query",
+            "required": false,
+            "description": "true skips the cache (full price).",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Long-form videos of an account (the profile's Features episodes)",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-HandleHaul-Cache": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "HIT",
+                    "MISS"
+                  ]
+                }
+              },
+              "X-Credits-Charged": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Credits-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta",
+                    "pagination"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Longform"
+                      }
+                    },
+                    "pagination": {
+                      "$ref": "#/components/schemas/Pagination"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ListMeta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or cursor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Private account, or account suspended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such Instagram account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate, concurrency or key monthly cap reached (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Instagram data temporarily unavailable (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "At capacity (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Timed out (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/instagram/posts/{post}/insights": {
+      "get": {
+        "tags": [
+          "Posts"
+        ],
+        "operationId": "postInsights",
+        "summary": "Public insights for a post: likes, comments, type, creation time and whether it ran as a boosted ad",
+        "description": "Public insights for a post: likes, comments, type, creation time and whether it ran as a boosted ad. 1 credit. Docs: https://api.handlehaul.com/docs/instagram-post-api",
+        "parameters": [
+          {
+            "name": "post",
+            "in": "path",
+            "required": true,
+            "description": "Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fresh",
+            "in": "query",
+            "required": false,
+            "description": "true skips the cache (full price).",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public insights for a post: likes, comments, type, creation time and whether it ran as a boosted ad",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-HandleHaul-Cache": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "HIT",
+                    "MISS"
+                  ]
+                }
+              },
+              "X-Credits-Charged": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Credits-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/PostInsights"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or cursor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Private account, or account suspended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such Instagram account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate, concurrency or key monthly cap reached (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Instagram data temporarily unavailable (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "At capacity (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Timed out (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/instagram/add-yours/{template}": {
+      "get": {
+        "tags": [
+          "Stories"
+        ],
+        "operationId": "addyoursTemplate",
+        "summary": "An Add Yours template: who started it, its text and when",
+        "description": "An Add Yours template: who started it, its text and when. 1 credit. Docs: https://api.handlehaul.com/docs/instagram-add-yours-api",
+        "parameters": [
+          {
+            "name": "template",
+            "in": "path",
+            "required": true,
+            "description": "Numeric Add Yours template id (add_yours.template_id on a story).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fresh",
+            "in": "query",
+            "required": false,
+            "description": "true skips the cache (full price).",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "An Add Yours template: who started it, its text and when",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-HandleHaul-Cache": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "HIT",
+                    "MISS"
+                  ]
+                }
+              },
+              "X-Credits-Charged": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Credits-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AddYoursTemplate"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or cursor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Private account, or account suspended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such Instagram account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate, concurrency or key monthly cap reached (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Instagram data temporarily unavailable (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "At capacity (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Timed out (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/instagram/add-yours/{template}/participants": {
+      "get": {
+        "tags": [
+          "Stories"
+        ],
+        "operationId": "addyoursParticipants",
+        "summary": "Accounts whose live story uses an Add Yours template",
+        "description": "Accounts whose live story uses an Add Yours template. 1 credit a page. Docs: https://api.handlehaul.com/docs/instagram-add-yours-api",
+        "parameters": [
+          {
+            "name": "template",
+            "in": "path",
+            "required": true,
+            "description": "Numeric Add Yours template id (add_yours.template_id on a story).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "next_cursor from the previous page (opaque, sealed).",
+            "schema": {
+              "type": "string",
+              "maxLength": 8192
+            }
+          },
+          {
+            "name": "fresh",
+            "in": "query",
+            "required": false,
+            "description": "true skips the cache (full price).",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Accounts whose live story uses an Add Yours template",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-HandleHaul-Cache": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "HIT",
+                    "MISS"
+                  ]
+                }
+              },
+              "X-Credits-Charged": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Credits-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta",
+                    "pagination"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/User"
+                      }
+                    },
+                    "pagination": {
+                      "$ref": "#/components/schemas/Pagination"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ListMeta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or cursor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Private account, or account suspended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such Instagram account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate, concurrency or key monthly cap reached (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Instagram data temporarily unavailable (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "At capacity (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Timed out (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/instagram/add-yours/{template}/stories": {
+      "get": {
+        "tags": [
+          "Stories"
+        ],
+        "operationId": "addyoursStories",
+        "summary": "The Add Yours stories of up to 20 participants, in one call",
+        "description": "The Add Yours stories of up to 20 participants, in one call. 1 credit a page. Page size one page, up to 20 stories. Docs: https://api.handlehaul.com/docs/instagram-add-yours-api",
+        "parameters": [
+          {
+            "name": "template",
+            "in": "path",
+            "required": true,
+            "description": "Numeric Add Yours template id (add_yours.template_id on a story).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user_ids",
+            "in": "query",
+            "required": true,
+            "description": "1 to 20 numeric user ids, comma-separated (from the participants list).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "next_cursor from the previous page (opaque, sealed).",
+            "schema": {
+              "type": "string",
+              "maxLength": 8192
+            }
+          },
+          {
+            "name": "fresh",
+            "in": "query",
+            "required": false,
+            "description": "true skips the cache (full price).",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The Add Yours stories of up to 20 participants, in one call",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-HandleHaul-Cache": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "HIT",
+                    "MISS"
+                  ]
+                }
+              },
+              "X-Credits-Charged": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Credits-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta",
+                    "pagination"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Story"
+                      }
+                    },
+                    "pagination": {
+                      "$ref": "#/components/schemas/Pagination"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ListMeta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or cursor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Private account, or account suspended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such Instagram account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate, concurrency or key monthly cap reached (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Instagram data temporarily unavailable (free)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -6610,7 +8392,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -6657,7 +8439,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -6816,7 +8598,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -6863,7 +8645,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -7022,7 +8804,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -7069,7 +8851,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -7228,7 +9010,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -7275,7 +9057,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -7434,7 +9216,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -7481,7 +9263,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -7640,7 +9422,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -7687,7 +9469,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -7846,7 +9628,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -7893,7 +9675,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -8052,7 +9834,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -8248,7 +10030,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -8437,7 +10219,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -8484,7 +10266,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -8643,7 +10425,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -8832,7 +10614,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -8888,7 +10670,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -9047,7 +10829,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -9236,7 +11018,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -9283,7 +11065,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -9442,7 +11224,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -9631,7 +11413,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -9678,7 +11460,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -9837,7 +11619,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -9912,7 +11694,7 @@
             "description": "next_cursor from the previous page (opaque, sealed).",
             "schema": {
               "type": "string",
-              "maxLength": 2048
+              "maxLength": 8192
             }
           },
           {
@@ -10071,7 +11853,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -10270,7 +12052,7 @@
             }
           },
           "503": {
-            "description": "At capacity, or strict order not available (free)",
+            "description": "At capacity (free)",
             "content": {
               "application/json": {
                 "schema": {
@@ -10392,7 +12174,7 @@
           "Account"
         ],
         "operationId": "getAccount",
-        "summary": "Your balance and limits (free)",
+        "summary": "Your plan, balance and limits (free)",
         "responses": {
           "200": {
             "description": "Account",
@@ -10432,7 +12214,12 @@
         "type": "apiKey",
         "in": "header",
         "name": "X-Api-Key",
-        "description": "kd_live_… (billed) or kd_test_… (free sample data)."
+        "description": "hh_live_… (billed) or hh_test_… (free sample data)."
+      },
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "The same key as Authorization: Bearer hh_live_…"
       }
     },
     "schemas": {
@@ -11387,6 +13174,24 @@
                 "type": "null"
               }
             ]
+          },
+          "add_yours": {
+            "type": "object",
+            "description": "Only on a story with an Add Yours sticker: template_id opens /add-yours/{template}.",
+            "properties": {
+              "template_id": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "participant_count": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
           }
         }
       },
@@ -11632,7 +13437,7 @@
           },
           "sandbox": {
             "type": "boolean",
-            "description": "Present on kd_test_ keys: sample data."
+            "description": "Present on hh_test_ keys: sample data."
           }
         }
       },
@@ -11657,6 +13462,25 @@
                 "description": "The profile hides this list; the page is empty, the list is not."
               }
             }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "truncated": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "likers/all only: true when Instagram returned part of the likers, false when the list is complete, null when the post hides its like count."
+              },
+              "like_count": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "likers/all only: the post's like count (null when hidden)."
+              }
+            }
           }
         ]
       },
@@ -11669,8 +13493,9 @@
               "payg",
               "starter",
               "growth",
-              "scale"
-            ]
+              "pro"
+            ],
+            "description": "\"payg\" without a plan, otherwise the monthly plan: starter (27,000 credits a month), growth (135,000 credits a month), pro (330,000 credits a month). credits.plan_allowance = plan credits left, rollover included; plan credits are spent before prepaid credits."
           },
           "credits": {
             "type": "object",
@@ -11805,6 +13630,226 @@
                 "type": "object"
               }
             }
+          }
+        }
+      },
+      "Longform": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Media"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "Episode title."
+              }
+            }
+          }
+        ],
+        "description": "A long-form \"Features\" episode (media_type is always \"video\")."
+      },
+      "PostInsights": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "shortcode": {
+            "type": "string"
+          },
+          "media_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "photo",
+              "video",
+              "carousel",
+              null
+            ]
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "counts": {
+            "type": "object",
+            "properties": {
+              "likes": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "comments": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "boosted": {
+            "type": "boolean",
+            "description": "True when the post has run as a boosted ad."
+          }
+        }
+      },
+      "SuggestedUser": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/User"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "social_context": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Why Instagram suggests it, e.g. \"Popular\"."
+              },
+              "recent_posts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "shortcode": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "thumbnail_url": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "AddYoursTemplate": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string",
+            "description": "The prompt text (can be empty)."
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "author": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/User"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Who started the template."
+          }
+        }
+      },
+      "Embed": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "post",
+              "share_link"
+            ],
+            "description": "\"post\" for a post or reel URL, \"share_link\" for an instagram.com/s/ link."
+          },
+          "media_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "shortcode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "author": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "username": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            }
+          },
+          "highlight_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Set when a share link points at a story highlight."
+          },
+          "thumbnail_url": {
+            "type": "string"
+          },
+          "thumbnail_width": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "thumbnail_height": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "width": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "html": {
+            "type": "string",
+            "description": "Instagram's own embed markup (a blockquote plus instagram.com/embed.js)."
           }
         }
       }

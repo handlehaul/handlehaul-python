@@ -1,6 +1,6 @@
 """Export who an Instagram account follows to CSV, newest first.
 
-    HANDLEHAUL_API_KEY=kd_test_... python examples/export_following_csv.py natgeo 1000
+    HANDLEHAUL_API_KEY=hh_test_... python examples/export_following_csv.py natgeo 1000
 
 About 200 accounts a page, 1 credit a page.
 """

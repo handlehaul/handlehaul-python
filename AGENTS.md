@@ -19,8 +19,8 @@ hh = HandleHaul()  # reads the HANDLEHAUL_API_KEY environment variable
 
 1. The API key is a server-side secret. Read it from `HANDLEHAUL_API_KEY`. Never put it in client-side code, the repository, notebooks you share, or logs.
 2. Do not build an open proxy: expose only the endpoints the app needs and validate Instagram usernames with `^[A-Za-z0-9._]{1,30}$`.
-3. Every successful call costs 1 credit (+1 when a handle has to be looked up). Fetch only the pages you need (`iterate(..., limit=N)`), and cache results in your own storage.
-4. `kd_test_` keys return sample data and are free; `kd_live_` keys return real data. The code must work the same with both. Never hard-code sample data.
+3. Every successful call costs 1 credit (+1 when a username has to be looked up on a user list). Fetch only the pages you need (`iterate(..., limit=N)`), and cache results in your own storage.
+4. `hh_test_` keys return sample data and are free; `hh_live_` keys return real data. The code must work the same with both. Never hard-code sample data.
 5. Store the numeric `id` from any profile or list row and pass it instead of the username next time: it skips the lookup credit. On TikTok, `sec_uid` works too.
 6. In async code (FastAPI, etc.) use `AsyncHandleHaul` and create it once (app lifespan), not per request.
 7. Public data only. Do not describe the API as able to read private accounts.
@@ -42,6 +42,19 @@ for user in hh.instagram.following.iterate("natgeo", limit=500):
 # Profile (includes numeric id and counts), posts, reels, stories
 hh.instagram.profile("natgeo").data
 hh.instagram.posts("natgeo"); hh.instagram.reels("natgeo", sort="views"); hh.instagram.stories("natgeo")
+hh.instagram.longform("natgeo")                 # long-form "Features" episodes
+
+# Does @natgeo follow @nasa? (search inside a following list)
+hh.instagram.search_following("natgeo", q="nasa")
+
+# A post: insights, likers in one call, embed data
+hh.instagram.post_insights("C0abc123")
+likers = hh.instagram.post_likers_all("C0abc123")  # check likers.meta["truncated"]
+hh.instagram.embed("https://www.instagram.com/p/C0abc123/")
+
+# Add Yours stickers: template_id comes from a story's add_yours field
+hh.instagram.add_yours_participants("18012345678901234")
+hh.instagram.add_yours_stories("18012345678901234", user_ids="1,2")  # 1 to 20 ids, or a list
 
 # TikTok
 hh.tiktok.profile("tiktok")
@@ -68,5 +81,6 @@ Catch `HandleHaulError` (or a subclass) and branch on `e.code`:
 
 - Instagram follow lists are newest first (`page.meta["order"] == "newest_first"`). Instagram shares no follow dates: to date follows, snapshot and compare.
 - An account missing from one call is not an unfollow; confirm over several calls.
-- Public accounts only.
+- `post_likers_all()` returns what Instagram gives in one call: at most about 100 likers (up to about 200 on some posts), not every liker. `meta["truncated"]` is True when the list is partial, False when complete, None when the post hides its like count; `meta["like_count"]` is the post's count.
+- Public accounts only. Private accounts answer `403 private_account` (`PrivateAccountError`), and that call is free.
 - Docs: https://api.handlehaul.com/docs · OpenAPI: https://api.handlehaul.com/openapi.json · All docs for LLMs: https://api.handlehaul.com/llms-full.txt

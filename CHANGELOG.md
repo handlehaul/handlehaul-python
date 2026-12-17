@@ -2,6 +2,24 @@
 
 All notable changes to this package are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## 0.2.0 (2026-12-17)
+
+Nine new Instagram methods; the client now covers all 63 HandleHaul API v1 routes (42 on `hh.instagram` including `resolve()`, 19 on `hh.tiktok`, plus `account()` and `status()`).
+
+- `instagram.search_following(user, q=)`: search inside the accounts a user follows (does A follow B?).
+- `instagram.post_likers_all(post)`: a post's likers in one call. Instagram returns at most about 100 (up to about 200 on some posts), so this is not every liker: `meta["truncated"]` is True when the list is partial, False when it is complete, None when the post hides its like count, and `meta["like_count"]` is the post's count.
+- `instagram.search_posts(q)`: posts and reels for a keyword.
+- `instagram.embed(url)`: oEmbed data for a post or reel URL, or what an instagram.com/s/ share link points to (`Embed`).
+- `instagram.longform(user)`: an account's long-form videos (the profile's Features episodes), typed `Longform`.
+- `instagram.post_insights(post)`: likes, comments, type, creation time and whether the post ran as a boosted ad (`PostInsights`).
+- `instagram.add_yours_template(template)`, `instagram.add_yours_participants(template)` and `instagram.add_yours_stories(template, user_ids=...)` (1 to 20 ids, a list or one comma-separated string) for Add Yours stickers. `Story` gains `add_yours` (`template_id`, `text`, `participant_count`).
+- `instagram.related(user, with_posts=True)`: up to 30 similar accounts, each with `recent_posts` and `social_context` (same price). Rows are typed `SuggestedUser`.
+- `CommentsSort` gains `"verified"`; `ListMeta` gains `truncated` and `like_count`; `Account["plan"]` is `payg`, `starter`, `growth` or `pro`.
+- `strict_order=True` on followers and following no longer answers `order_unavailable`: it asks for newest-first order even when that is slow. Check `meta["order"]`.
+- Docs use the `hh_live_` / `hh_test_` key prefixes; the browser-runtime live-key warning recognises them.
+- Generated docstrings no longer repeat the summary.
+- Every successful call costs 1 credit (+1 when a username must be looked up on a user list); `hh_test_` keys return sample data for free; private accounts answer `403 private_account` (free).
+
 ## 0.1.1 (2026-12-02)
 
 - `hh.instagram` methods now call the platform-prefixed paths `/v1/instagram/...` (for example `/v1/instagram/users/{user}/followers`), matching `/v1/tiktok/...`. Method names are unchanged, and the old unprefixed paths keep working on the API.

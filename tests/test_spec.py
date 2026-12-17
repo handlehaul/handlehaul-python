@@ -28,7 +28,7 @@ OPERATIONS: List[Tuple[str, str, Dict[str, Any]]] = [
 
 
 def test_spec_snapshot_has_routes() -> None:
-    assert len(OPERATIONS) >= 50
+    assert len(OPERATIONS) >= 63
     assert SPEC["servers"][0]["url"] == BASE
 
 

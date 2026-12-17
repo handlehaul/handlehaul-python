@@ -27,6 +27,15 @@ __all__ = [
     "Audio",
     "AccountDetails",
     "ResolveResult",
+    "SuggestedUser",
+    "SuggestedPost",
+    "Longform",
+    "PostInsights",
+    "PostInsightsCounts",
+    "AddYoursSticker",
+    "AddYoursTemplate",
+    "Embed",
+    "EmbedAuthor",
     # TikTok
     "TikTokCounts",
     "TikTokUser",
@@ -61,7 +70,7 @@ T = TypeVar("T")
 
 UserBy = Literal["username", "id"]
 ReelsSort = Literal["recent", "views"]
-CommentsSort = Literal["top", "newest"]
+CommentsSort = Literal["top", "newest", "verified"]
 PlacePostsSort = Literal["top", "recent"]
 TikTokSearchType = Literal["top", "users", "videos", "photo", "live", "music"]
 
@@ -78,6 +87,20 @@ class User(TypedDict):
     is_private: bool
     is_verified: bool
     profile_pic_url: str
+
+
+class SuggestedPost(TypedDict, total=False):
+    id: str
+    shortcode: str
+    url: str
+    thumbnail_url: str
+
+
+class SuggestedUser(User, total=False):
+    """A row of ``instagram.related()``. ``with_posts=True`` adds ``recent_posts`` and ``social_context``."""
+
+    social_context: Optional[str]  #: Why Instagram suggests it, e.g. "Popular".
+    recent_posts: List[SuggestedPost]
 
 
 class FollowItem(User):
@@ -141,10 +164,38 @@ class Media(TypedDict, total=False):
     carousel: Optional[List[Dict[str, Any]]]
 
 
+class Longform(Media, total=False):
+    """A long-form "Features" episode (``instagram.longform()``; media_type is always "video")."""
+
+    title: str  #: Episode title.
+
+
+class PostInsightsCounts(TypedDict, total=False):
+    likes: Optional[int]
+    comments: Optional[int]
+
+
+class PostInsights(TypedDict, total=False):
+    """Public insights for a post (``instagram.post_insights()``)."""
+
+    id: str
+    shortcode: str
+    media_type: Optional[Literal["photo", "video", "carousel"]]
+    created_at: Optional[str]  #: ISO 8601 date-time.
+    counts: PostInsightsCounts
+    boosted: bool  #: True when the post has run as a boosted ad.
+
+
 class MediaStats(TypedDict, total=False):
     id: str
     shortcode: str
     counts: Counts
+
+
+class AddYoursSticker(TypedDict, total=False):
+    template_id: str  #: Opens ``instagram.add_yours_template()`` and its participants and stories.
+    text: str
+    participant_count: Optional[int]
 
 
 class Story(TypedDict, total=False):
@@ -156,6 +207,16 @@ class Story(TypedDict, total=False):
     video_url: Optional[str]
     duration_seconds: Optional[float]
     owner: Optional[User]
+    add_yours: AddYoursSticker  #: Only on a story with an Add Yours sticker.
+
+
+class AddYoursTemplate(TypedDict, total=False):
+    """An Add Yours template (``instagram.add_yours_template()``)."""
+
+    id: str
+    text: str  #: The prompt text (can be empty).
+    created_at: Optional[str]  #: ISO 8601 date-time.
+    author: Optional[User]  #: Who started the template.
 
 
 class Highlight(TypedDict, total=False):
@@ -219,6 +280,29 @@ class ResolveResult(TypedDict, total=False):
     username: str
     name: str
     api: str  #: The API path to fetch it, e.g. "/v1/instagram/posts/C0abc123".
+
+
+class EmbedAuthor(TypedDict, total=False):
+    id: Optional[str]
+    username: str
+    url: str
+
+
+class Embed(TypedDict, total=False):
+    """oEmbed data for a post or reel URL, or what an instagram.com/s/ share link points to (``instagram.embed()``)."""
+
+    type: Literal["post", "share_link"]
+    media_id: Optional[str]
+    shortcode: Optional[str]
+    url: Optional[str]
+    title: str
+    author: EmbedAuthor
+    highlight_id: Optional[str]  #: Set when a share link points at a story highlight.
+    thumbnail_url: str
+    thumbnail_width: Optional[int]
+    thumbnail_height: Optional[int]
+    width: Optional[int]
+    html: str  #: Instagram's own embed markup (a blockquote plus instagram.com/embed.js).
 
 
 # ---------------------------------------------------------------- TikTok
@@ -366,7 +450,7 @@ class TikTokTranscript(TypedDict, total=False):
 class Account(TypedDict, total=False):
     """Your plan, balance and limits (``account()``, free)."""
 
-    plan: Literal["payg", "starter", "growth", "scale"]
+    plan: Literal["payg", "starter", "growth", "pro"]
     credits: Dict[str, float]  #: total, plan_allowance, prepaid.
     limits: Dict[str, int]  #: requests_per_second, concurrent_requests.
     key: Dict[str, Any]  #: prefix, name, mode ("live" | "test"), monthly_credit_limit, credits_used_this_month.
@@ -398,13 +482,17 @@ class Meta(_MetaRequired, total=False):
     """Sent with every successful answer."""
 
     lookup_credits: float  #: Part of credits_charged paid for looking up a handle. Send the numeric id to skip it.
-    sandbox: bool  #: Present on kd_test_ keys: sample data.
+    sandbox: bool  #: Present on hh_test_ keys: sample data.
     warning: str  #: The integration does something unsafe (e.g. a live key sent from a browser). Read it.
 
 
 class ListMeta(Meta, total=False):
     order: Literal["newest_first", "unspecified"]  #: Instagram follow lists only.
     list_hidden: bool  #: The profile hides this list: the page is empty, the list is not.
+    #: ``post_likers_all()`` only: True when Instagram returned part of the likers, False when the list is
+    #: complete, None when the post hides its like count.
+    truncated: Optional[bool]
+    like_count: Optional[int]  #: ``post_likers_all()`` only: the post's like count (None when hidden).
 
 
 @dataclass

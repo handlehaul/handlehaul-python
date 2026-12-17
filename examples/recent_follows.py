@@ -1,6 +1,6 @@
 """Who did @user recently follow on Instagram?
 
-    HANDLEHAUL_API_KEY=kd_test_... python examples/recent_follows.py natgeo
+    HANDLEHAUL_API_KEY=hh_test_... python examples/recent_follows.py natgeo
 
 The following list comes back in Instagram's real newest-first order:
 position 1 is the account they followed most recently.
