@@ -2,6 +2,10 @@
 
 All notable changes to this package are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- Docs only, no code changes: README, AGENTS.md, llms.txt and the pyproject description now cover 14 platforms and 95 endpoints. The 6 new beta platforms, Threads (5 endpoints), Twitch (2), Snapchat (2), Facebook (2), SoundCloud (1) and Linktree (1), have no typed methods: call them with `hh.get()` like the other beta platforms. README links each platform's docs page and updates the not-affiliated line.
+
 ## 0.2.0 (2026-12-17)
 
 Nine new Instagram methods; the client now covers all 63 Instagram, TikTok and account routes of the HandleHaul API v1 (42 on `hh.instagram` including `resolve()`, 19 on `hh.tiktok`, plus `account()` and `status()`).

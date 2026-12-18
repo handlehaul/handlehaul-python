@@ -2,7 +2,7 @@
 
 `handlehaul` is the official Python client for the HandleHaul API (https://api.handlehaul.com), one API for public social media data. Use it instead of hand-written `requests`/`httpx` calls when a project needs Instagram or TikTok data from Python.
 
-The package has typed methods for Instagram and TikTok only. YouTube, Reddit, X, Telegram, Bluesky and Pinterest are beta platforms of the same API (same key, envelope and credits): call them with `hh.get(path, params)`, for example `hh.get("/youtube/videos/dQw4w9WgXcQ/transcript")`. Do not invent methods like `hh.youtube.*`; they do not exist in this version. Routes: https://api.handlehaul.com/openapi.json
+The package has typed methods for Instagram and TikTok only. YouTube, Reddit, X, Telegram, Bluesky, Pinterest, Threads, Twitch, Snapchat, Facebook, SoundCloud and Linktree are beta platforms of the same API (same key, envelope and credits): call them with `hh.get(path, params)`, for example `hh.get("/youtube/videos/dQw4w9WgXcQ/transcript")`. Do not invent methods like `hh.youtube.*`; they do not exist in this version. Routes: https://api.handlehaul.com/openapi.json
 
 ## Setup
 
