@@ -2,7 +2,7 @@
 
 All notable changes to this package are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.2.1 (2026-12-18)
 
 - Docs only, no code changes: README, AGENTS.md, llms.txt and the pyproject description now cover 14 platforms and 95 endpoints. The 6 new beta platforms, Threads (5 endpoints), Twitch (2), Snapchat (2), Facebook (2), SoundCloud (1) and Linktree (1), have no typed methods: call them with `hh.get()` like the other beta platforms. README links each platform's docs page and updates the not-affiliated line.
 
