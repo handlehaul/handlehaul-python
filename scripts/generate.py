@@ -424,7 +424,7 @@ def args_doc(op: Op, iterate: bool = False) -> str:
             arg_line("cursor", "``next_cursor`` from the previous page" + (" (start point)." if iterate else "."))
         )
     if op.has_fresh:
-        lines.append(arg_line("fresh", "True skips the cache (charged as a live call)."))
+        lines.append(arg_line("fresh", "True skips the cache."))
     if iterate:
         lines.append(arg_line("limit", "Stop after this many items."))
         lines.append(arg_line("max_pages", "Stop after this many pages (each page is one charged call)."))

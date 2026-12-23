@@ -472,9 +472,9 @@ class Pagination(_PaginationRequired, total=False):
 
 class _MetaRequired(TypedDict):
     request_id: str
-    cached: bool  #: True when the answer came from the cache (cache hits are free).
+    cached: bool  #: True when the answer came from the cache.
     cache_age_seconds: int
-    credits_charged: float  #: 1 credit per successful call; 0 for a cache hit, sandbox keys and errors.
+    credits_charged: float  #: 1 credit per successful call; 0 for sandbox keys and errors.
     credits_remaining: float
 
 

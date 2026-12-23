@@ -23,7 +23,7 @@ New in 0.2.0: `hh.instagram.search_following(user, q=)`, `post_likers_all(post)`
 - [OpenAPI 3.1](https://api.handlehaul.com/openapi.json)
 - [All API docs as one file](https://api.handlehaul.com/llms-full.txt)
 - [Errors](https://api.handlehaul.com/docs/errors.md)
-- [Pricing](https://handlehaul.com/pricing): 1 credit per successful call (+1 when a username must be looked up on a user list); failed calls and cache hits are free. Plans, or pay as you go from $20
+- [Pricing](https://handlehaul.com/pricing): 1 credit per successful call (+1 when a username must be looked up on a user list); failed calls are free. Plans, or pay as you go from $20
 - [MCP server](https://api.handlehaul.com/docs/mcp)
 
 ## Examples

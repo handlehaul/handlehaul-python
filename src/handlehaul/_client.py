@@ -93,7 +93,7 @@ class InstagramFollowersMethod(SyncListMethod[FollowItem]):
                 not promised and never causes an error: check meta.order on each page. Newest-first access is on
                 request.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
@@ -127,7 +127,7 @@ class InstagramFollowersMethod(SyncListMethod[FollowItem]):
                 not promised and never causes an error: check meta.order on each page. Newest-first access is on
                 request.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -171,7 +171,7 @@ class InstagramFollowersMethod(SyncListMethod[FollowItem]):
                 not promised and never causes an error: check meta.order on each page. Newest-first access is on
                 request.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -185,7 +185,7 @@ class InstagramFollowersMethod(SyncListMethod[FollowItem]):
 
 
 class InstagramFollowingMethod(SyncListMethod[FollowItem]):
-    """Accounts an account follows. Up to about 200 accounts a page. 1 credit a page (free from cache).
+    """Accounts an account follows. Up to about 200 accounts a page. 1 credit a page.
 
     Call it for one page, or walk every page::
 
@@ -204,7 +204,7 @@ class InstagramFollowingMethod(SyncListMethod[FollowItem]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[FollowItem]:
-        """Accounts an account follows. Up to about 200 accounts a page. 1 credit a page (free from cache).
+        """Accounts an account follows. Up to about 200 accounts a page. 1 credit a page.
 
         Args:
             user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
@@ -217,7 +217,7 @@ class InstagramFollowingMethod(SyncListMethod[FollowItem]):
                 not promised and never causes an error: check meta.order on each page. Newest-first access is on
                 request.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
@@ -251,7 +251,7 @@ class InstagramFollowingMethod(SyncListMethod[FollowItem]):
                 not promised and never causes an error: check meta.order on each page. Newest-first access is on
                 request.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -295,7 +295,7 @@ class InstagramFollowingMethod(SyncListMethod[FollowItem]):
                 not promised and never causes an error: check meta.order on each page. Newest-first access is on
                 request.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -337,7 +337,7 @@ class InstagramPostsMethod(SyncListMethod[Post]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(f"/instagram/users/{seg(user)}/posts", {"by": by, "cursor": cursor, "fresh": fresh}, timeout)
@@ -363,7 +363,7 @@ class InstagramPostsMethod(SyncListMethod[Post]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -394,7 +394,7 @@ class InstagramPostsMethod(SyncListMethod[Post]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -420,7 +420,7 @@ class InstagramSearchUsersMethod(SyncListMethod[User]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page("/instagram/search/users", {"q": q, "cursor": cursor, "fresh": fresh}, timeout)
@@ -440,7 +440,7 @@ class InstagramSearchUsersMethod(SyncListMethod[User]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -464,7 +464,7 @@ class InstagramSearchUsersMethod(SyncListMethod[User]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -507,7 +507,7 @@ class InstagramReelsMethod(SyncListMethod[Media]):
             sort: Order: recent or views (default recent).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
@@ -537,7 +537,7 @@ class InstagramReelsMethod(SyncListMethod[Media]):
             sort: Order: recent or views (default recent).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -572,7 +572,7 @@ class InstagramReelsMethod(SyncListMethod[Media]):
             sort: Order: recent or views (default recent).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -615,7 +615,7 @@ class InstagramTaggedMethod(SyncListMethod[Media]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(f"/instagram/users/{seg(user)}/tagged", {"by": by, "cursor": cursor, "fresh": fresh}, timeout)
@@ -641,7 +641,7 @@ class InstagramTaggedMethod(SyncListMethod[Media]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -672,7 +672,7 @@ class InstagramTaggedMethod(SyncListMethod[Media]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -713,7 +713,7 @@ class InstagramRepostsMethod(SyncListMethod[Media]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
@@ -741,7 +741,7 @@ class InstagramRepostsMethod(SyncListMethod[Media]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -772,7 +772,7 @@ class InstagramRepostsMethod(SyncListMethod[Media]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -813,7 +813,7 @@ class InstagramStoriesMethod(SyncListMethod[Story]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
@@ -841,7 +841,7 @@ class InstagramStoriesMethod(SyncListMethod[Story]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -872,7 +872,7 @@ class InstagramStoriesMethod(SyncListMethod[Story]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -913,7 +913,7 @@ class InstagramHighlightsMethod(SyncListMethod[Highlight]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
@@ -941,7 +941,7 @@ class InstagramHighlightsMethod(SyncListMethod[Highlight]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -972,7 +972,7 @@ class InstagramHighlightsMethod(SyncListMethod[Highlight]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1016,7 +1016,7 @@ class InstagramRelatedMethod(SyncListMethod[SuggestedUser]):
                 social_context. Same price.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
@@ -1049,7 +1049,7 @@ class InstagramRelatedMethod(SyncListMethod[SuggestedUser]):
                 social_context. Same price.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1092,7 +1092,7 @@ class InstagramRelatedMethod(SyncListMethod[SuggestedUser]):
                 social_context. Same price.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1134,7 +1134,7 @@ class InstagramPostCommentsMethod(SyncListMethod[Comment]):
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
             sort: Order: top or newest or verified (default top).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
@@ -1158,7 +1158,7 @@ class InstagramPostCommentsMethod(SyncListMethod[Comment]):
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
             sort: Order: top or newest or verified (default top).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1185,7 +1185,7 @@ class InstagramPostCommentsMethod(SyncListMethod[Comment]):
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
             sort: Order: top or newest or verified (default top).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1217,7 +1217,7 @@ class InstagramPostLikersMethod(SyncListMethod[User]):
         Args:
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(f"/instagram/posts/{seg(post)}/likers", {"cursor": cursor, "fresh": fresh}, timeout)
@@ -1237,7 +1237,7 @@ class InstagramPostLikersMethod(SyncListMethod[User]):
         Args:
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1261,7 +1261,7 @@ class InstagramPostLikersMethod(SyncListMethod[User]):
         Args:
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1298,7 +1298,7 @@ class InstagramCommentRepliesMethod(SyncListMethod[Comment]):
             comment_id: Numeric comment id.
             post: The post the comment belongs to (shortcode or id).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
@@ -1322,7 +1322,7 @@ class InstagramCommentRepliesMethod(SyncListMethod[Comment]):
             comment_id: Numeric comment id.
             post: The post the comment belongs to (shortcode or id).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1351,7 +1351,7 @@ class InstagramCommentRepliesMethod(SyncListMethod[Comment]):
             comment_id: Numeric comment id.
             post: The post the comment belongs to (shortcode or id).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1388,7 +1388,7 @@ class InstagramCommentLikersMethod(SyncListMethod[User]):
         Args:
             comment_id: Numeric comment id.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(f"/instagram/comments/{seg(comment_id)}/likers", {"cursor": cursor, "fresh": fresh}, timeout)
@@ -1408,7 +1408,7 @@ class InstagramCommentLikersMethod(SyncListMethod[User]):
         Args:
             comment_id: Numeric comment id.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1432,7 +1432,7 @@ class InstagramCommentLikersMethod(SyncListMethod[User]):
         Args:
             comment_id: Numeric comment id.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1467,7 +1467,7 @@ class InstagramHighlightMethod(SyncListMethod[Story]):
         Args:
             highlight_id: Numeric highlight id.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(f"/instagram/highlights/{seg(highlight_id)}", {"cursor": cursor, "fresh": fresh}, timeout)
@@ -1487,7 +1487,7 @@ class InstagramHighlightMethod(SyncListMethod[Story]):
         Args:
             highlight_id: Numeric highlight id.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1512,7 +1512,7 @@ class InstagramHighlightMethod(SyncListMethod[Story]):
         Args:
             highlight_id: Numeric highlight id.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1544,7 +1544,7 @@ class InstagramSearchHashtagsMethod(SyncListMethod[Hashtag]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page("/instagram/search/hashtags", {"q": q, "cursor": cursor, "fresh": fresh}, timeout)
@@ -1564,7 +1564,7 @@ class InstagramSearchHashtagsMethod(SyncListMethod[Hashtag]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1588,7 +1588,7 @@ class InstagramSearchHashtagsMethod(SyncListMethod[Hashtag]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1627,7 +1627,7 @@ class InstagramSearchPlacesMethod(SyncListMethod[Place]):
             lat: Latitude (with lng: places near a point).
             lng: Longitude.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
@@ -1653,7 +1653,7 @@ class InstagramSearchPlacesMethod(SyncListMethod[Place]):
             lat: Latitude (with lng: places near a point).
             lng: Longitude.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1684,7 +1684,7 @@ class InstagramSearchPlacesMethod(SyncListMethod[Place]):
             lat: Latitude (with lng: places near a point).
             lng: Longitude.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1716,7 +1716,7 @@ class InstagramSearchAudioMethod(SyncListMethod[Audio]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page("/instagram/search/audio", {"q": q, "cursor": cursor, "fresh": fresh}, timeout)
@@ -1736,7 +1736,7 @@ class InstagramSearchAudioMethod(SyncListMethod[Audio]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1760,7 +1760,7 @@ class InstagramSearchAudioMethod(SyncListMethod[Audio]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1790,7 +1790,7 @@ class InstagramHashtagPostsMethod(SyncListMethod[Media]):
         Args:
             tag: Hashtag, with or without #.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(f"/instagram/hashtags/{seg(tag)}/posts", {"cursor": cursor, "fresh": fresh}, timeout)
@@ -1810,7 +1810,7 @@ class InstagramHashtagPostsMethod(SyncListMethod[Media]):
         Args:
             tag: Hashtag, with or without #.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1834,7 +1834,7 @@ class InstagramHashtagPostsMethod(SyncListMethod[Media]):
         Args:
             tag: Hashtag, with or without #.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1871,7 +1871,7 @@ class InstagramPlacePostsMethod(SyncListMethod[Media]):
             place_id: Numeric place (location) id.
             sort: Order: top or recent (default top).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
@@ -1895,7 +1895,7 @@ class InstagramPlacePostsMethod(SyncListMethod[Media]):
             place_id: Numeric place (location) id.
             sort: Order: top or recent (default top).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1924,7 +1924,7 @@ class InstagramPlacePostsMethod(SyncListMethod[Media]):
             place_id: Numeric place (location) id.
             sort: Order: top or recent (default top).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1955,7 +1955,7 @@ class InstagramAudioTrendingMethod(SyncListMethod[Audio]):
 
         Args:
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page("/instagram/audio/trending", {"cursor": cursor, "fresh": fresh}, timeout)
@@ -1973,7 +1973,7 @@ class InstagramAudioTrendingMethod(SyncListMethod[Audio]):
 
         Args:
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1995,7 +1995,7 @@ class InstagramAudioTrendingMethod(SyncListMethod[Audio]):
 
         Args:
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -2030,7 +2030,7 @@ class InstagramAudioReelsMethod(SyncListMethod[Media]):
         Args:
             audio_id: Numeric audio id.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(f"/instagram/audio/{seg(audio_id)}/reels", {"cursor": cursor, "fresh": fresh}, timeout)
@@ -2050,7 +2050,7 @@ class InstagramAudioReelsMethod(SyncListMethod[Media]):
         Args:
             audio_id: Numeric audio id.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -2074,7 +2074,7 @@ class InstagramAudioReelsMethod(SyncListMethod[Media]):
         Args:
             audio_id: Numeric audio id.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -2119,7 +2119,7 @@ class InstagramSearchFollowingMethod(SyncListMethod[User]):
             q: What to search for (1 to 64 characters).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
@@ -2151,7 +2151,7 @@ class InstagramSearchFollowingMethod(SyncListMethod[User]):
             q: What to search for (1 to 64 characters).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -2184,7 +2184,7 @@ class InstagramSearchFollowingMethod(SyncListMethod[User]):
             q: What to search for (1 to 64 characters).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -2218,7 +2218,7 @@ class InstagramPostLikersAllMethod(SyncListMethod[User]):
         Args:
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(f"/instagram/posts/{seg(post)}/likers/all", {"cursor": cursor, "fresh": fresh}, timeout)
@@ -2238,7 +2238,7 @@ class InstagramPostLikersAllMethod(SyncListMethod[User]):
         Args:
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -2262,7 +2262,7 @@ class InstagramPostLikersAllMethod(SyncListMethod[User]):
         Args:
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -2292,7 +2292,7 @@ class InstagramSearchPostsMethod(SyncListMethod[Media]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page("/instagram/search/posts", {"q": q, "cursor": cursor, "fresh": fresh}, timeout)
@@ -2312,7 +2312,7 @@ class InstagramSearchPostsMethod(SyncListMethod[Media]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -2336,7 +2336,7 @@ class InstagramSearchPostsMethod(SyncListMethod[Media]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -2377,7 +2377,7 @@ class InstagramLongformMethod(SyncListMethod[Longform]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
@@ -2405,7 +2405,7 @@ class InstagramLongformMethod(SyncListMethod[Longform]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -2436,7 +2436,7 @@ class InstagramLongformMethod(SyncListMethod[Longform]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -2471,7 +2471,7 @@ class InstagramAddYoursParticipantsMethod(SyncListMethod[User]):
         Args:
             template: Numeric Add Yours template id (add_yours.template_id on a story).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
@@ -2493,7 +2493,7 @@ class InstagramAddYoursParticipantsMethod(SyncListMethod[User]):
         Args:
             template: Numeric Add Yours template id (add_yours.template_id on a story).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -2517,7 +2517,7 @@ class InstagramAddYoursParticipantsMethod(SyncListMethod[User]):
         Args:
             template: Numeric Add Yours template id (add_yours.template_id on a story).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -2557,7 +2557,7 @@ class InstagramAddYoursStoriesMethod(SyncListMethod[Story]):
             user_ids: 1 to 20 numeric user ids: a list, or one comma-separated string (from the participants
                 list).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
@@ -2584,7 +2584,7 @@ class InstagramAddYoursStoriesMethod(SyncListMethod[Story]):
             user_ids: 1 to 20 numeric user ids: a list, or one comma-separated string (from the participants
                 list).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -2620,7 +2620,7 @@ class InstagramAddYoursStoriesMethod(SyncListMethod[Story]):
             user_ids: 1 to 20 numeric user ids: a list, or one comma-separated string (from the participants
                 list).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -2664,7 +2664,7 @@ class TikTokPostsMethod(SyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(f"/tiktok/users/{seg(user)}/posts", {"raw": raw, "cursor": cursor, "fresh": fresh}, timeout)
@@ -2688,7 +2688,7 @@ class TikTokPostsMethod(SyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -2717,7 +2717,7 @@ class TikTokPostsMethod(SyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -2758,7 +2758,7 @@ class TikTokRepostsMethod(SyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(f"/tiktok/users/{seg(user)}/reposts", {"raw": raw, "cursor": cursor, "fresh": fresh}, timeout)
@@ -2782,7 +2782,7 @@ class TikTokRepostsMethod(SyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -2811,7 +2811,7 @@ class TikTokRepostsMethod(SyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -2852,7 +2852,7 @@ class TikTokLikedMethod(SyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(f"/tiktok/users/{seg(user)}/liked", {"raw": raw, "cursor": cursor, "fresh": fresh}, timeout)
@@ -2876,7 +2876,7 @@ class TikTokLikedMethod(SyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -2905,7 +2905,7 @@ class TikTokLikedMethod(SyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -2946,7 +2946,7 @@ class TikTokFollowersMethod(SyncListMethod[TikTokUser]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
@@ -2972,7 +2972,7 @@ class TikTokFollowersMethod(SyncListMethod[TikTokUser]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3001,7 +3001,7 @@ class TikTokFollowersMethod(SyncListMethod[TikTokUser]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3042,7 +3042,7 @@ class TikTokFollowingMethod(SyncListMethod[TikTokUser]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
@@ -3068,7 +3068,7 @@ class TikTokFollowingMethod(SyncListMethod[TikTokUser]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3097,7 +3097,7 @@ class TikTokFollowingMethod(SyncListMethod[TikTokUser]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3138,7 +3138,7 @@ class TikTokPlaylistsMethod(SyncListMethod[TikTokPlaylist]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
@@ -3164,7 +3164,7 @@ class TikTokPlaylistsMethod(SyncListMethod[TikTokPlaylist]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3193,7 +3193,7 @@ class TikTokPlaylistsMethod(SyncListMethod[TikTokPlaylist]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3234,7 +3234,7 @@ class TikTokStoriesMethod(SyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(f"/tiktok/users/{seg(user)}/stories", {"raw": raw, "cursor": cursor, "fresh": fresh}, timeout)
@@ -3258,7 +3258,7 @@ class TikTokStoriesMethod(SyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3287,7 +3287,7 @@ class TikTokStoriesMethod(SyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3326,7 +3326,7 @@ class TikTokPostCommentsMethod(SyncListMethod[TikTokComment]):
             post: TikTok post id, or a tiktok.com/@user/video/<id> URL (URL-encoded).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
@@ -3350,7 +3350,7 @@ class TikTokPostCommentsMethod(SyncListMethod[TikTokComment]):
             post: TikTok post id, or a tiktok.com/@user/video/<id> URL (URL-encoded).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3377,7 +3377,7 @@ class TikTokPostCommentsMethod(SyncListMethod[TikTokComment]):
             post: TikTok post id, or a tiktok.com/@user/video/<id> URL (URL-encoded).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3418,7 +3418,7 @@ class TikTokCommentRepliesMethod(SyncListMethod[TikTokComment]):
             post: The post the comment belongs to (post id or URL).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
@@ -3446,7 +3446,7 @@ class TikTokCommentRepliesMethod(SyncListMethod[TikTokComment]):
             post: The post the comment belongs to (post id or URL).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3484,7 +3484,7 @@ class TikTokCommentRepliesMethod(SyncListMethod[TikTokComment]):
             post: The post the comment belongs to (post id or URL).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3526,7 +3526,7 @@ class TikTokMusicPostsMethod(SyncListMethod[TikTokPost]):
             music: Numeric sound id, or a tiktok.com/music URL (URL-encoded).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(f"/tiktok/music/{seg(music)}/posts", {"raw": raw, "cursor": cursor, "fresh": fresh}, timeout)
@@ -3548,7 +3548,7 @@ class TikTokMusicPostsMethod(SyncListMethod[TikTokPost]):
             music: Numeric sound id, or a tiktok.com/music URL (URL-encoded).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3575,7 +3575,7 @@ class TikTokMusicPostsMethod(SyncListMethod[TikTokPost]):
             music: Numeric sound id, or a tiktok.com/music URL (URL-encoded).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3615,7 +3615,7 @@ class TikTokHashtagPostsMethod(SyncListMethod[TikTokPost]):
                 /v1/tiktok/hashtags/{tag}.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(f"/tiktok/hashtags/{seg(tag)}/posts", {"raw": raw, "cursor": cursor, "fresh": fresh}, timeout)
@@ -3638,7 +3638,7 @@ class TikTokHashtagPostsMethod(SyncListMethod[TikTokPost]):
                 /v1/tiktok/hashtags/{tag}.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3666,7 +3666,7 @@ class TikTokHashtagPostsMethod(SyncListMethod[TikTokPost]):
                 /v1/tiktok/hashtags/{tag}.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3711,7 +3711,7 @@ class TikTokSearchMethod(SyncListMethod[TikTokSearchResult]):
             region: 2-letter country code (default US).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return self._page(
@@ -3741,7 +3741,7 @@ class TikTokSearchMethod(SyncListMethod[TikTokSearchResult]):
             region: 2-letter country code (default US).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3782,7 +3782,7 @@ class TikTokSearchMethod(SyncListMethod[TikTokSearchResult]):
             region: 2-letter country code (default US).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3828,7 +3828,7 @@ class AsyncInstagramFollowersMethod(AsyncListMethod[FollowItem]):
                 not promised and never causes an error: check meta.order on each page. Newest-first access is on
                 request.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -3862,7 +3862,7 @@ class AsyncInstagramFollowersMethod(AsyncListMethod[FollowItem]):
                 not promised and never causes an error: check meta.order on each page. Newest-first access is on
                 request.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3906,7 +3906,7 @@ class AsyncInstagramFollowersMethod(AsyncListMethod[FollowItem]):
                 not promised and never causes an error: check meta.order on each page. Newest-first access is on
                 request.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3920,7 +3920,7 @@ class AsyncInstagramFollowersMethod(AsyncListMethod[FollowItem]):
 
 
 class AsyncInstagramFollowingMethod(AsyncListMethod[FollowItem]):
-    """Accounts an account follows. Up to about 200 accounts a page. 1 credit a page (free from cache).
+    """Accounts an account follows. Up to about 200 accounts a page. 1 credit a page.
 
     Call it for one page, or walk every page::
 
@@ -3939,7 +3939,7 @@ class AsyncInstagramFollowingMethod(AsyncListMethod[FollowItem]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[FollowItem]:
-        """Accounts an account follows. Up to about 200 accounts a page. 1 credit a page (free from cache).
+        """Accounts an account follows. Up to about 200 accounts a page. 1 credit a page.
 
         Args:
             user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
@@ -3952,7 +3952,7 @@ class AsyncInstagramFollowingMethod(AsyncListMethod[FollowItem]):
                 not promised and never causes an error: check meta.order on each page. Newest-first access is on
                 request.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -3986,7 +3986,7 @@ class AsyncInstagramFollowingMethod(AsyncListMethod[FollowItem]):
                 not promised and never causes an error: check meta.order on each page. Newest-first access is on
                 request.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -4030,7 +4030,7 @@ class AsyncInstagramFollowingMethod(AsyncListMethod[FollowItem]):
                 not promised and never causes an error: check meta.order on each page. Newest-first access is on
                 request.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -4072,7 +4072,7 @@ class AsyncInstagramPostsMethod(AsyncListMethod[Post]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -4100,7 +4100,7 @@ class AsyncInstagramPostsMethod(AsyncListMethod[Post]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -4131,7 +4131,7 @@ class AsyncInstagramPostsMethod(AsyncListMethod[Post]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -4157,7 +4157,7 @@ class AsyncInstagramSearchUsersMethod(AsyncListMethod[User]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page("/instagram/search/users", {"q": q, "cursor": cursor, "fresh": fresh}, timeout)
@@ -4177,7 +4177,7 @@ class AsyncInstagramSearchUsersMethod(AsyncListMethod[User]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -4201,7 +4201,7 @@ class AsyncInstagramSearchUsersMethod(AsyncListMethod[User]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -4244,7 +4244,7 @@ class AsyncInstagramReelsMethod(AsyncListMethod[Media]):
             sort: Order: recent or views (default recent).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -4274,7 +4274,7 @@ class AsyncInstagramReelsMethod(AsyncListMethod[Media]):
             sort: Order: recent or views (default recent).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -4309,7 +4309,7 @@ class AsyncInstagramReelsMethod(AsyncListMethod[Media]):
             sort: Order: recent or views (default recent).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -4352,7 +4352,7 @@ class AsyncInstagramTaggedMethod(AsyncListMethod[Media]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -4380,7 +4380,7 @@ class AsyncInstagramTaggedMethod(AsyncListMethod[Media]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -4411,7 +4411,7 @@ class AsyncInstagramTaggedMethod(AsyncListMethod[Media]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -4452,7 +4452,7 @@ class AsyncInstagramRepostsMethod(AsyncListMethod[Media]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -4480,7 +4480,7 @@ class AsyncInstagramRepostsMethod(AsyncListMethod[Media]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -4511,7 +4511,7 @@ class AsyncInstagramRepostsMethod(AsyncListMethod[Media]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -4552,7 +4552,7 @@ class AsyncInstagramStoriesMethod(AsyncListMethod[Story]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -4580,7 +4580,7 @@ class AsyncInstagramStoriesMethod(AsyncListMethod[Story]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -4611,7 +4611,7 @@ class AsyncInstagramStoriesMethod(AsyncListMethod[Story]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -4652,7 +4652,7 @@ class AsyncInstagramHighlightsMethod(AsyncListMethod[Highlight]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -4680,7 +4680,7 @@ class AsyncInstagramHighlightsMethod(AsyncListMethod[Highlight]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -4711,7 +4711,7 @@ class AsyncInstagramHighlightsMethod(AsyncListMethod[Highlight]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -4755,7 +4755,7 @@ class AsyncInstagramRelatedMethod(AsyncListMethod[SuggestedUser]):
                 social_context. Same price.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -4788,7 +4788,7 @@ class AsyncInstagramRelatedMethod(AsyncListMethod[SuggestedUser]):
                 social_context. Same price.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -4831,7 +4831,7 @@ class AsyncInstagramRelatedMethod(AsyncListMethod[SuggestedUser]):
                 social_context. Same price.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -4873,7 +4873,7 @@ class AsyncInstagramPostCommentsMethod(AsyncListMethod[Comment]):
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
             sort: Order: top or newest or verified (default top).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -4897,7 +4897,7 @@ class AsyncInstagramPostCommentsMethod(AsyncListMethod[Comment]):
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
             sort: Order: top or newest or verified (default top).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -4924,7 +4924,7 @@ class AsyncInstagramPostCommentsMethod(AsyncListMethod[Comment]):
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
             sort: Order: top or newest or verified (default top).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -4956,7 +4956,7 @@ class AsyncInstagramPostLikersMethod(AsyncListMethod[User]):
         Args:
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(f"/instagram/posts/{seg(post)}/likers", {"cursor": cursor, "fresh": fresh}, timeout)
@@ -4976,7 +4976,7 @@ class AsyncInstagramPostLikersMethod(AsyncListMethod[User]):
         Args:
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5000,7 +5000,7 @@ class AsyncInstagramPostLikersMethod(AsyncListMethod[User]):
         Args:
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5037,7 +5037,7 @@ class AsyncInstagramCommentRepliesMethod(AsyncListMethod[Comment]):
             comment_id: Numeric comment id.
             post: The post the comment belongs to (shortcode or id).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -5061,7 +5061,7 @@ class AsyncInstagramCommentRepliesMethod(AsyncListMethod[Comment]):
             comment_id: Numeric comment id.
             post: The post the comment belongs to (shortcode or id).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5090,7 +5090,7 @@ class AsyncInstagramCommentRepliesMethod(AsyncListMethod[Comment]):
             comment_id: Numeric comment id.
             post: The post the comment belongs to (shortcode or id).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5127,7 +5127,7 @@ class AsyncInstagramCommentLikersMethod(AsyncListMethod[User]):
         Args:
             comment_id: Numeric comment id.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -5149,7 +5149,7 @@ class AsyncInstagramCommentLikersMethod(AsyncListMethod[User]):
         Args:
             comment_id: Numeric comment id.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5173,7 +5173,7 @@ class AsyncInstagramCommentLikersMethod(AsyncListMethod[User]):
         Args:
             comment_id: Numeric comment id.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5208,7 +5208,7 @@ class AsyncInstagramHighlightMethod(AsyncListMethod[Story]):
         Args:
             highlight_id: Numeric highlight id.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -5230,7 +5230,7 @@ class AsyncInstagramHighlightMethod(AsyncListMethod[Story]):
         Args:
             highlight_id: Numeric highlight id.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5255,7 +5255,7 @@ class AsyncInstagramHighlightMethod(AsyncListMethod[Story]):
         Args:
             highlight_id: Numeric highlight id.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5287,7 +5287,7 @@ class AsyncInstagramSearchHashtagsMethod(AsyncListMethod[Hashtag]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page("/instagram/search/hashtags", {"q": q, "cursor": cursor, "fresh": fresh}, timeout)
@@ -5307,7 +5307,7 @@ class AsyncInstagramSearchHashtagsMethod(AsyncListMethod[Hashtag]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5331,7 +5331,7 @@ class AsyncInstagramSearchHashtagsMethod(AsyncListMethod[Hashtag]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5370,7 +5370,7 @@ class AsyncInstagramSearchPlacesMethod(AsyncListMethod[Place]):
             lat: Latitude (with lng: places near a point).
             lng: Longitude.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -5396,7 +5396,7 @@ class AsyncInstagramSearchPlacesMethod(AsyncListMethod[Place]):
             lat: Latitude (with lng: places near a point).
             lng: Longitude.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5427,7 +5427,7 @@ class AsyncInstagramSearchPlacesMethod(AsyncListMethod[Place]):
             lat: Latitude (with lng: places near a point).
             lng: Longitude.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5459,7 +5459,7 @@ class AsyncInstagramSearchAudioMethod(AsyncListMethod[Audio]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page("/instagram/search/audio", {"q": q, "cursor": cursor, "fresh": fresh}, timeout)
@@ -5479,7 +5479,7 @@ class AsyncInstagramSearchAudioMethod(AsyncListMethod[Audio]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5503,7 +5503,7 @@ class AsyncInstagramSearchAudioMethod(AsyncListMethod[Audio]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5533,7 +5533,7 @@ class AsyncInstagramHashtagPostsMethod(AsyncListMethod[Media]):
         Args:
             tag: Hashtag, with or without #.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(f"/instagram/hashtags/{seg(tag)}/posts", {"cursor": cursor, "fresh": fresh}, timeout)
@@ -5553,7 +5553,7 @@ class AsyncInstagramHashtagPostsMethod(AsyncListMethod[Media]):
         Args:
             tag: Hashtag, with or without #.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5577,7 +5577,7 @@ class AsyncInstagramHashtagPostsMethod(AsyncListMethod[Media]):
         Args:
             tag: Hashtag, with or without #.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5614,7 +5614,7 @@ class AsyncInstagramPlacePostsMethod(AsyncListMethod[Media]):
             place_id: Numeric place (location) id.
             sort: Order: top or recent (default top).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -5638,7 +5638,7 @@ class AsyncInstagramPlacePostsMethod(AsyncListMethod[Media]):
             place_id: Numeric place (location) id.
             sort: Order: top or recent (default top).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5667,7 +5667,7 @@ class AsyncInstagramPlacePostsMethod(AsyncListMethod[Media]):
             place_id: Numeric place (location) id.
             sort: Order: top or recent (default top).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5698,7 +5698,7 @@ class AsyncInstagramAudioTrendingMethod(AsyncListMethod[Audio]):
 
         Args:
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page("/instagram/audio/trending", {"cursor": cursor, "fresh": fresh}, timeout)
@@ -5716,7 +5716,7 @@ class AsyncInstagramAudioTrendingMethod(AsyncListMethod[Audio]):
 
         Args:
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5738,7 +5738,7 @@ class AsyncInstagramAudioTrendingMethod(AsyncListMethod[Audio]):
 
         Args:
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5773,7 +5773,7 @@ class AsyncInstagramAudioReelsMethod(AsyncListMethod[Media]):
         Args:
             audio_id: Numeric audio id.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(f"/instagram/audio/{seg(audio_id)}/reels", {"cursor": cursor, "fresh": fresh}, timeout)
@@ -5793,7 +5793,7 @@ class AsyncInstagramAudioReelsMethod(AsyncListMethod[Media]):
         Args:
             audio_id: Numeric audio id.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5817,7 +5817,7 @@ class AsyncInstagramAudioReelsMethod(AsyncListMethod[Media]):
         Args:
             audio_id: Numeric audio id.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5862,7 +5862,7 @@ class AsyncInstagramSearchFollowingMethod(AsyncListMethod[User]):
             q: What to search for (1 to 64 characters).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -5894,7 +5894,7 @@ class AsyncInstagramSearchFollowingMethod(AsyncListMethod[User]):
             q: What to search for (1 to 64 characters).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5927,7 +5927,7 @@ class AsyncInstagramSearchFollowingMethod(AsyncListMethod[User]):
             q: What to search for (1 to 64 characters).
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -5961,7 +5961,7 @@ class AsyncInstagramPostLikersAllMethod(AsyncListMethod[User]):
         Args:
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(f"/instagram/posts/{seg(post)}/likers/all", {"cursor": cursor, "fresh": fresh}, timeout)
@@ -5981,7 +5981,7 @@ class AsyncInstagramPostLikersAllMethod(AsyncListMethod[User]):
         Args:
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6005,7 +6005,7 @@ class AsyncInstagramPostLikersAllMethod(AsyncListMethod[User]):
         Args:
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6035,7 +6035,7 @@ class AsyncInstagramSearchPostsMethod(AsyncListMethod[Media]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page("/instagram/search/posts", {"q": q, "cursor": cursor, "fresh": fresh}, timeout)
@@ -6055,7 +6055,7 @@ class AsyncInstagramSearchPostsMethod(AsyncListMethod[Media]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6079,7 +6079,7 @@ class AsyncInstagramSearchPostsMethod(AsyncListMethod[Media]):
         Args:
             q: What to search for (1 to 64 characters).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6120,7 +6120,7 @@ class AsyncInstagramLongformMethod(AsyncListMethod[Longform]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -6148,7 +6148,7 @@ class AsyncInstagramLongformMethod(AsyncListMethod[Longform]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6179,7 +6179,7 @@ class AsyncInstagramLongformMethod(AsyncListMethod[Longform]):
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6214,7 +6214,7 @@ class AsyncInstagramAddYoursParticipantsMethod(AsyncListMethod[User]):
         Args:
             template: Numeric Add Yours template id (add_yours.template_id on a story).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -6236,7 +6236,7 @@ class AsyncInstagramAddYoursParticipantsMethod(AsyncListMethod[User]):
         Args:
             template: Numeric Add Yours template id (add_yours.template_id on a story).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6260,7 +6260,7 @@ class AsyncInstagramAddYoursParticipantsMethod(AsyncListMethod[User]):
         Args:
             template: Numeric Add Yours template id (add_yours.template_id on a story).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6300,7 +6300,7 @@ class AsyncInstagramAddYoursStoriesMethod(AsyncListMethod[Story]):
             user_ids: 1 to 20 numeric user ids: a list, or one comma-separated string (from the participants
                 list).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -6327,7 +6327,7 @@ class AsyncInstagramAddYoursStoriesMethod(AsyncListMethod[Story]):
             user_ids: 1 to 20 numeric user ids: a list, or one comma-separated string (from the participants
                 list).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6363,7 +6363,7 @@ class AsyncInstagramAddYoursStoriesMethod(AsyncListMethod[Story]):
             user_ids: 1 to 20 numeric user ids: a list, or one comma-separated string (from the participants
                 list).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6407,7 +6407,7 @@ class AsyncTikTokPostsMethod(AsyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -6433,7 +6433,7 @@ class AsyncTikTokPostsMethod(AsyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6462,7 +6462,7 @@ class AsyncTikTokPostsMethod(AsyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6503,7 +6503,7 @@ class AsyncTikTokRepostsMethod(AsyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -6529,7 +6529,7 @@ class AsyncTikTokRepostsMethod(AsyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6558,7 +6558,7 @@ class AsyncTikTokRepostsMethod(AsyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6599,7 +6599,7 @@ class AsyncTikTokLikedMethod(AsyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -6625,7 +6625,7 @@ class AsyncTikTokLikedMethod(AsyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6654,7 +6654,7 @@ class AsyncTikTokLikedMethod(AsyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6695,7 +6695,7 @@ class AsyncTikTokFollowersMethod(AsyncListMethod[TikTokUser]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -6721,7 +6721,7 @@ class AsyncTikTokFollowersMethod(AsyncListMethod[TikTokUser]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6750,7 +6750,7 @@ class AsyncTikTokFollowersMethod(AsyncListMethod[TikTokUser]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6791,7 +6791,7 @@ class AsyncTikTokFollowingMethod(AsyncListMethod[TikTokUser]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -6817,7 +6817,7 @@ class AsyncTikTokFollowingMethod(AsyncListMethod[TikTokUser]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6846,7 +6846,7 @@ class AsyncTikTokFollowingMethod(AsyncListMethod[TikTokUser]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6887,7 +6887,7 @@ class AsyncTikTokPlaylistsMethod(AsyncListMethod[TikTokPlaylist]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -6913,7 +6913,7 @@ class AsyncTikTokPlaylistsMethod(AsyncListMethod[TikTokPlaylist]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6942,7 +6942,7 @@ class AsyncTikTokPlaylistsMethod(AsyncListMethod[TikTokPlaylist]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -6983,7 +6983,7 @@ class AsyncTikTokStoriesMethod(AsyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -7009,7 +7009,7 @@ class AsyncTikTokStoriesMethod(AsyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -7038,7 +7038,7 @@ class AsyncTikTokStoriesMethod(AsyncListMethod[TikTokPost]):
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -7077,7 +7077,7 @@ class AsyncTikTokPostCommentsMethod(AsyncListMethod[TikTokComment]):
             post: TikTok post id, or a tiktok.com/@user/video/<id> URL (URL-encoded).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -7101,7 +7101,7 @@ class AsyncTikTokPostCommentsMethod(AsyncListMethod[TikTokComment]):
             post: TikTok post id, or a tiktok.com/@user/video/<id> URL (URL-encoded).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -7128,7 +7128,7 @@ class AsyncTikTokPostCommentsMethod(AsyncListMethod[TikTokComment]):
             post: TikTok post id, or a tiktok.com/@user/video/<id> URL (URL-encoded).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -7169,7 +7169,7 @@ class AsyncTikTokCommentRepliesMethod(AsyncListMethod[TikTokComment]):
             post: The post the comment belongs to (post id or URL).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -7197,7 +7197,7 @@ class AsyncTikTokCommentRepliesMethod(AsyncListMethod[TikTokComment]):
             post: The post the comment belongs to (post id or URL).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -7235,7 +7235,7 @@ class AsyncTikTokCommentRepliesMethod(AsyncListMethod[TikTokComment]):
             post: The post the comment belongs to (post id or URL).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -7277,7 +7277,7 @@ class AsyncTikTokMusicPostsMethod(AsyncListMethod[TikTokPost]):
             music: Numeric sound id, or a tiktok.com/music URL (URL-encoded).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -7301,7 +7301,7 @@ class AsyncTikTokMusicPostsMethod(AsyncListMethod[TikTokPost]):
             music: Numeric sound id, or a tiktok.com/music URL (URL-encoded).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -7328,7 +7328,7 @@ class AsyncTikTokMusicPostsMethod(AsyncListMethod[TikTokPost]):
             music: Numeric sound id, or a tiktok.com/music URL (URL-encoded).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -7368,7 +7368,7 @@ class AsyncTikTokHashtagPostsMethod(AsyncListMethod[TikTokPost]):
                 /v1/tiktok/hashtags/{tag}.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -7393,7 +7393,7 @@ class AsyncTikTokHashtagPostsMethod(AsyncListMethod[TikTokPost]):
                 /v1/tiktok/hashtags/{tag}.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -7421,7 +7421,7 @@ class AsyncTikTokHashtagPostsMethod(AsyncListMethod[TikTokPost]):
                 /v1/tiktok/hashtags/{tag}.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -7466,7 +7466,7 @@ class AsyncTikTokSearchMethod(AsyncListMethod[TikTokSearchResult]):
             region: 2-letter country code (default US).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return await self._page(
@@ -7496,7 +7496,7 @@ class AsyncTikTokSearchMethod(AsyncListMethod[TikTokSearchResult]):
             region: 2-letter country code (default US).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -7537,7 +7537,7 @@ class AsyncTikTokSearchMethod(AsyncListMethod[TikTokSearchResult]):
             region: 2-letter country code (default US).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
             cursor: ``next_cursor`` from the previous page (start point).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             limit: Stop after this many items.
             max_pages: Stop after this many pages (each page is one charged call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -7625,7 +7625,7 @@ class Instagram:
 
         Args:
             username: Instagram username, with or without @.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -7639,7 +7639,7 @@ class Instagram:
 
         Args:
             user_id: Numeric Instagram user id.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -7656,7 +7656,7 @@ class Instagram:
                 username. No lookup credit here: naming the account by username never costs extra on the profile
                 endpoint.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -7677,7 +7677,7 @@ class Instagram:
                 have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -7695,7 +7695,7 @@ class Instagram:
 
         Args:
             ids: 1 to 20 posts: a list, or one comma-separated string (shortcodes or ids).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(self._client.get("/instagram/posts/stats", {"ids": ids, "fresh": fresh}, timeout=timeout))
@@ -7707,7 +7707,7 @@ class Instagram:
 
         Args:
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(self._client.get(f"/instagram/posts/{seg(post)}", {"fresh": fresh}, timeout=timeout))
@@ -7719,7 +7719,7 @@ class Instagram:
 
         Args:
             story_id: Numeric story id.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -7733,7 +7733,7 @@ class Instagram:
 
         Args:
             tag: Hashtag, with or without #.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(self._client.get(f"/instagram/hashtags/{seg(tag)}", {"fresh": fresh}, timeout=timeout))
@@ -7745,7 +7745,7 @@ class Instagram:
 
         Args:
             place_id: Numeric place (location) id.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(self._client.get(f"/instagram/places/{seg(place_id)}", {"fresh": fresh}, timeout=timeout))
@@ -7757,7 +7757,7 @@ class Instagram:
 
         Args:
             audio_id: Numeric audio id.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(self._client.get(f"/instagram/audio/{seg(audio_id)}", {"fresh": fresh}, timeout=timeout))
@@ -7769,7 +7769,7 @@ class Instagram:
 
         Args:
             url: An instagram.com post, reel or tv URL, or an instagram.com/s/ share link (URL-encoded).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(self._client.get("/instagram/oembed", {"url": url, "fresh": fresh}, timeout=timeout))
@@ -7783,7 +7783,7 @@ class Instagram:
 
         Args:
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -7799,7 +7799,7 @@ class Instagram:
 
         Args:
             template: Numeric Add Yours template id (add_yours.template_id on a story).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -7864,7 +7864,7 @@ class TikTok:
                 "@12345" for an all-digit handle. On list routes a handle we have to look up costs 1 extra
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -7883,7 +7883,7 @@ class TikTok:
                 "@12345" for an all-digit handle. On list routes a handle we have to look up costs 1 extra
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Page._from(
@@ -7900,7 +7900,7 @@ class TikTok:
         Args:
             post: TikTok post id, or a tiktok.com/@user/video/<id> URL (URL-encoded).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -7917,7 +7917,7 @@ class TikTok:
         Args:
             post: TikTok post id, or a tiktok.com/@user/video/<id> URL (URL-encoded).
             lang: Caption language code, e.g. en (default: the video's original language).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -7934,7 +7934,7 @@ class TikTok:
         Args:
             music: Numeric sound id, or a tiktok.com/music URL (URL-encoded).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -7952,7 +7952,7 @@ class TikTok:
             tag: Hashtag name (without #). For /posts also the numeric hashtag id from
                 /v1/tiktok/hashtags/{tag}.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -7974,7 +7974,7 @@ class TikTok:
             url: A tiktok.com video URL.
             id: Or the post id.
             lang: Caption language code, e.g. en (default: the video's original language).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -8127,7 +8127,7 @@ class AsyncInstagram:
 
         Args:
             username: Instagram username, with or without @.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -8141,7 +8141,7 @@ class AsyncInstagram:
 
         Args:
             user_id: Numeric Instagram user id.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -8158,7 +8158,7 @@ class AsyncInstagram:
                 username. No lookup credit here: naming the account by username never costs extra on the profile
                 endpoint.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -8179,7 +8179,7 @@ class AsyncInstagram:
                 have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -8197,7 +8197,7 @@ class AsyncInstagram:
 
         Args:
             ids: 1 to 20 posts: a list, or one comma-separated string (shortcodes or ids).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -8213,7 +8213,7 @@ class AsyncInstagram:
 
         Args:
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -8229,7 +8229,7 @@ class AsyncInstagram:
 
         Args:
             story_id: Numeric story id.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -8245,7 +8245,7 @@ class AsyncInstagram:
 
         Args:
             tag: Hashtag, with or without #.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -8261,7 +8261,7 @@ class AsyncInstagram:
 
         Args:
             place_id: Numeric place (location) id.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -8277,7 +8277,7 @@ class AsyncInstagram:
 
         Args:
             audio_id: Numeric audio id.
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -8293,7 +8293,7 @@ class AsyncInstagram:
 
         Args:
             url: An instagram.com post, reel or tv URL, or an instagram.com/s/ share link (URL-encoded).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -8309,7 +8309,7 @@ class AsyncInstagram:
 
         Args:
             post: Post shortcode, numeric post id, or an instagram.com/p|reel URL (URL-encoded).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -8325,7 +8325,7 @@ class AsyncInstagram:
 
         Args:
             template: Numeric Add Yours template id (add_yours.template_id on a story).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -8390,7 +8390,7 @@ class AsyncTikTok:
                 "@12345" for an all-digit handle. On list routes a handle we have to look up costs 1 extra
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -8409,7 +8409,7 @@ class AsyncTikTok:
                 "@12345" for an all-digit handle. On list routes a handle we have to look up costs 1 extra
                 credit (meta.lookup_credits); an id or secUid never does.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Page._from(
@@ -8428,7 +8428,7 @@ class AsyncTikTok:
         Args:
             post: TikTok post id, or a tiktok.com/@user/video/<id> URL (URL-encoded).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -8445,7 +8445,7 @@ class AsyncTikTok:
         Args:
             post: TikTok post id, or a tiktok.com/@user/video/<id> URL (URL-encoded).
             lang: Caption language code, e.g. en (default: the video's original language).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -8464,7 +8464,7 @@ class AsyncTikTok:
         Args:
             music: Numeric sound id, or a tiktok.com/music URL (URL-encoded).
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -8482,7 +8482,7 @@ class AsyncTikTok:
             tag: Hashtag name (without #). For /posts also the numeric hashtag id from
                 /v1/tiktok/hashtags/{tag}.
             raw: true returns TikTok's raw JSON in data instead of our fields (same price).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(
@@ -8504,7 +8504,7 @@ class AsyncTikTok:
             url: A tiktok.com video URL.
             id: Or the post id.
             lang: Caption language code, e.g. en (default: the video's original language).
-            fresh: True skips the cache (charged as a live call).
+            fresh: True skips the cache.
             timeout: Seconds for this call (default: the client's timeout).
         """
         return Response._from(

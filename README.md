@@ -270,15 +270,15 @@ hh.instagram.profile("natgeo", timeout=10.0)   # per call
 
 Bring your own `httpx.Client` / `httpx.AsyncClient` (proxies, custom transports, test mocks) with `http_client=`. For a route this package has no method for (the beta platforms, or a newer route), `hh.get("/some/route", {"param": "value"})` returns the raw JSON body with the same auth, retries and errors.
 
-## Credits, cache and meta
+## Credits and meta
 
 Every answer carries `meta`:
 
 ```python
 page = hh.instagram.following("natgeo")
-page.meta["credits_charged"]     # 1 (0 when cached)
+page.meta["credits_charged"]     # what this call cost
 page.meta["credits_remaining"]   # your balance
-page.meta["cached"]              # True = served from cache, free
+page.meta["cached"]              # True = served from cache
 page.meta.get("lookup_credits")  # present when 1 credit paid for looking up a handle
 page.meta.get("order")           # "newest_first" | "unspecified" (Instagram follow lists)
 # post_likers_all() only: meta["truncated"] (True = partial, False = complete, None = like count hidden)
@@ -286,7 +286,7 @@ page.meta.get("order")           # "newest_first" | "unspecified" (Instagram fol
 page.meta["request_id"]          # quote it to support
 ```
 
-Tip: profiles and list rows include the numeric `id`. Store it and pass the id instead of the username to skip the lookup credit. For an all-digit username write `"@12345"` or pass `by="username"`. Every data method accepts `fresh=True` to skip the cache (charged as a live call).
+Tip: profiles and list rows include the numeric `id`. Store it and pass the id instead of the username to skip the lookup credit. For an all-digit username write `"@12345"` or pass `by="username"`. Every data method accepts `fresh=True` to skip the cache.
 
 Check your balance and limits without being charged with `hh.account()`. `hh.status()` needs no key.
 
@@ -383,7 +383,7 @@ Every method that returns a `Page` and takes a cursor also has `.iterate()` and 
 
 ## Pricing
 
-1 credit per successful call on every platform, a following page included; +1 credit when a handle has to be looked up first (send numeric ids to skip it). Cache hits, failed calls and our own 429s are free, and every answer shows its cost in `meta["credits_charged"]`. Buy credits with a plan, or pay as you go from $20 at $2.50 per 1,000 calls with no plan needed ($2.00 per 1,000 for extra credits on a plan). Credits are kept until used. See [handlehaul.com/pricing](https://handlehaul.com/pricing).
+1 credit per successful call on every platform, a following page included; +1 credit when a handle has to be looked up first (send numeric ids to skip it). Failed calls and our own 429s are free, and every answer shows its cost in `meta["credits_charged"]`. Buy credits with a plan, or pay as you go from $20 at $2.50 per 1,000 calls with no plan needed ($2.00 per 1,000 for extra credits on a plan). Prepaid credits last 6 months from purchase, and unused plan credits roll over one month. See [handlehaul.com/pricing](https://handlehaul.com/pricing).
 
 ## MCP server for AI assistants
 
