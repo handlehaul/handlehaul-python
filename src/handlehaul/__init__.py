@@ -1,6 +1,6 @@
 """Official Python client for the HandleHaul API: public Instagram and TikTok data as JSON.
 
-Profiles, followers and following (Instagram lists newest first), posts, reels, stories,
+Profiles, followers and following, posts, reels, stories,
 comments, hashtags, places, audio, TikTok videos, transcripts, music and search.
 
     from handlehaul import HandleHaul

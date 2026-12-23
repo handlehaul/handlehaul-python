@@ -106,7 +106,7 @@ class SuggestedUser(User, total=False):
 class FollowItem(User):
     """A row of a followers or following list."""
 
-    position: int  #: 1 = the most recent follow. Keeps counting across pages.
+    position: int  #: Row number, counting across pages. Follow order only when meta.order is newest_first.
 
 
 class ProfileCounts(TypedDict):

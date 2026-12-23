@@ -1,9 +1,9 @@
-"""Who did @user recently follow on Instagram?
+"""Which accounts does @user follow on Instagram?
 
     HANDLEHAUL_API_KEY=hh_test_... python examples/recent_follows.py natgeo
 
-The following list comes back in Instagram's real newest-first order:
-position 1 is the account they followed most recently.
+The list does not promise an order. Only when meta.order is "newest_first"
+is position 1 the account they followed most recently.
 """
 
 import sys
@@ -20,7 +20,7 @@ except PrivateAccountError:
 except UserNotFoundError:
     sys.exit(f"@{username} does not exist.")
 
-print(f"@{username} most recently followed (order: {page.meta.get('order')}):")
+print(f"@{username} follows (order: {page.meta.get('order')}):")
 for user in page.data[:20]:
     name = f" ({user['full_name']})" if user["full_name"] else ""
     print(f"{user['position']:>3}. @{user['username']}{name}")

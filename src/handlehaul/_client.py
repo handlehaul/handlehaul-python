@@ -61,7 +61,7 @@ __all__ = ["HandleHaul", "AsyncHandleHaul", "Instagram", "AsyncInstagram", "TikT
 
 
 class InstagramFollowersMethod(SyncListMethod[FollowItem]):
-    """Followers, newest first. Up to 25 accounts a page. 1 credit a page.
+    """Followers of an account. Up to 25 accounts a page. 1 credit a page.
 
     Call it for one page, or walk every page::
 
@@ -80,7 +80,7 @@ class InstagramFollowersMethod(SyncListMethod[FollowItem]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[FollowItem]:
-        """Followers, newest first. Up to 25 accounts a page. 1 credit a page.
+        """Followers of an account. Up to 25 accounts a page. 1 credit a page.
 
         Args:
             user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
@@ -89,8 +89,9 @@ class InstagramFollowersMethod(SyncListMethod[FollowItem]):
                 have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
-                (followers can take ~10 s). Never causes an error: check meta.order on each page.
+            strict_order: Optional. true = ask for newest-first order (followers can take ~10 s). That order is
+                not promised and never causes an error: check meta.order on each page. Newest-first access is on
+                request.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -122,8 +123,9 @@ class InstagramFollowersMethod(SyncListMethod[FollowItem]):
                 have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
-                (followers can take ~10 s). Never causes an error: check meta.order on each page.
+            strict_order: Optional. true = ask for newest-first order (followers can take ~10 s). That order is
+                not promised and never causes an error: check meta.order on each page. Newest-first access is on
+                request.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -165,8 +167,9 @@ class InstagramFollowersMethod(SyncListMethod[FollowItem]):
                 have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
-                (followers can take ~10 s). Never causes an error: check meta.order on each page.
+            strict_order: Optional. true = ask for newest-first order (followers can take ~10 s). That order is
+                not promised and never causes an error: check meta.order on each page. Newest-first access is on
+                request.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -182,8 +185,7 @@ class InstagramFollowersMethod(SyncListMethod[FollowItem]):
 
 
 class InstagramFollowingMethod(SyncListMethod[FollowItem]):
-    """Following, newest first. Up to about 200 accounts a page, newest first when available (see meta.order). 1 credit
-    a page (free from cache).
+    """Accounts an account follows. Up to about 200 accounts a page. 1 credit a page (free from cache).
 
     Call it for one page, or walk every page::
 
@@ -202,8 +204,7 @@ class InstagramFollowingMethod(SyncListMethod[FollowItem]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[FollowItem]:
-        """Following, newest first. Up to about 200 accounts a page, newest first when available (see meta.order). 1 credit
-        a page (free from cache).
+        """Accounts an account follows. Up to about 200 accounts a page. 1 credit a page (free from cache).
 
         Args:
             user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
@@ -212,8 +213,9 @@ class InstagramFollowingMethod(SyncListMethod[FollowItem]):
                 have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
-                (followers can take ~10 s). Never causes an error: check meta.order on each page.
+            strict_order: Optional. true = ask for newest-first order (followers can take ~10 s). That order is
+                not promised and never causes an error: check meta.order on each page. Newest-first access is on
+                request.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -245,8 +247,9 @@ class InstagramFollowingMethod(SyncListMethod[FollowItem]):
                 have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
-                (followers can take ~10 s). Never causes an error: check meta.order on each page.
+            strict_order: Optional. true = ask for newest-first order (followers can take ~10 s). That order is
+                not promised and never causes an error: check meta.order on each page. Newest-first access is on
+                request.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -288,8 +291,9 @@ class InstagramFollowingMethod(SyncListMethod[FollowItem]):
                 have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
-                (followers can take ~10 s). Never causes an error: check meta.order on each page.
+            strict_order: Optional. true = ask for newest-first order (followers can take ~10 s). That order is
+                not promised and never causes an error: check meta.order on each page. Newest-first access is on
+                request.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -3792,7 +3796,7 @@ class TikTokSearchMethod(SyncListMethod[TikTokSearchResult]):
 
 
 class AsyncInstagramFollowersMethod(AsyncListMethod[FollowItem]):
-    """Followers, newest first. Up to 25 accounts a page. 1 credit a page.
+    """Followers of an account. Up to 25 accounts a page. 1 credit a page.
 
     Call it for one page, or walk every page::
 
@@ -3811,7 +3815,7 @@ class AsyncInstagramFollowersMethod(AsyncListMethod[FollowItem]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[FollowItem]:
-        """Followers, newest first. Up to 25 accounts a page. 1 credit a page.
+        """Followers of an account. Up to 25 accounts a page. 1 credit a page.
 
         Args:
             user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
@@ -3820,8 +3824,9 @@ class AsyncInstagramFollowersMethod(AsyncListMethod[FollowItem]):
                 have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
-                (followers can take ~10 s). Never causes an error: check meta.order on each page.
+            strict_order: Optional. true = ask for newest-first order (followers can take ~10 s). That order is
+                not promised and never causes an error: check meta.order on each page. Newest-first access is on
+                request.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3853,8 +3858,9 @@ class AsyncInstagramFollowersMethod(AsyncListMethod[FollowItem]):
                 have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
-                (followers can take ~10 s). Never causes an error: check meta.order on each page.
+            strict_order: Optional. true = ask for newest-first order (followers can take ~10 s). That order is
+                not promised and never causes an error: check meta.order on each page. Newest-first access is on
+                request.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -3896,8 +3902,9 @@ class AsyncInstagramFollowersMethod(AsyncListMethod[FollowItem]):
                 have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
-                (followers can take ~10 s). Never causes an error: check meta.order on each page.
+            strict_order: Optional. true = ask for newest-first order (followers can take ~10 s). That order is
+                not promised and never causes an error: check meta.order on each page. Newest-first access is on
+                request.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -3913,8 +3920,7 @@ class AsyncInstagramFollowersMethod(AsyncListMethod[FollowItem]):
 
 
 class AsyncInstagramFollowingMethod(AsyncListMethod[FollowItem]):
-    """Following, newest first. Up to about 200 accounts a page, newest first when available (see meta.order). 1 credit
-    a page (free from cache).
+    """Accounts an account follows. Up to about 200 accounts a page. 1 credit a page (free from cache).
 
     Call it for one page, or walk every page::
 
@@ -3933,8 +3939,7 @@ class AsyncInstagramFollowingMethod(AsyncListMethod[FollowItem]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[FollowItem]:
-        """Following, newest first. Up to about 200 accounts a page, newest first when available (see meta.order). 1 credit
-        a page (free from cache).
+        """Accounts an account follows. Up to about 200 accounts a page. 1 credit a page (free from cache).
 
         Args:
             user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
@@ -3943,8 +3948,9 @@ class AsyncInstagramFollowingMethod(AsyncListMethod[FollowItem]):
                 have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
-                (followers can take ~10 s). Never causes an error: check meta.order on each page.
+            strict_order: Optional. true = ask for newest-first order (followers can take ~10 s). That order is
+                not promised and never causes an error: check meta.order on each page. Newest-first access is on
+                request.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (charged as a live call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -3976,8 +3982,9 @@ class AsyncInstagramFollowingMethod(AsyncListMethod[FollowItem]):
                 have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
-                (followers can take ~10 s). Never causes an error: check meta.order on each page.
+            strict_order: Optional. true = ask for newest-first order (followers can take ~10 s). That order is
+                not promised and never causes an error: check meta.order on each page. Newest-first access is on
+                request.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -4019,8 +4026,9 @@ class AsyncInstagramFollowingMethod(AsyncListMethod[FollowItem]):
                 have not looked up in the last 7 days costs 1 extra credit (meta.lookup_credits); a numeric id
                 never does.
             by: Optional: says whether user is a username or an id, instead of guessing from the digits.
-            strict_order: Optional. true = always ask for newest-first order, even when it is slow to get
-                (followers can take ~10 s). Never causes an error: check meta.order on each page.
+            strict_order: Optional. true = ask for newest-first order (followers can take ~10 s). That order is
+                not promised and never causes an error: check meta.order on each page. Newest-first access is on
+                request.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (charged as a live call).
             limit: Stop after this many items.
@@ -7543,9 +7551,8 @@ class AsyncTikTokSearchMethod(AsyncListMethod[TikTokSearchResult]):
 
 
 class Instagram:
-    """Instagram endpoints: profiles, newest-first followers and following, posts, reels, stories, highlights,
-    long-form videos, comments, likers, post insights, Add Yours, hashtags, places, audio, search, oEmbed and
-    URL resolve.
+    """Instagram endpoints: profiles, followers and following, posts, reels, stories, highlights, long-form videos,
+    comments, likers, post insights, Add Yours, hashtags, places, audio, search, oEmbed and URL resolve.
 
     Reach it as ``hh.instagram``. List methods return one :class:`Page` when called and also have
     ``.iterate()`` (items) and ``.pages()`` (pages) that follow ``next_cursor`` for you.
@@ -8046,9 +8053,8 @@ class HandleHaul(SyncAPIClient):
 
 
 class AsyncInstagram:
-    """Instagram endpoints: profiles, newest-first followers and following, posts, reels, stories, highlights,
-    long-form videos, comments, likers, post insights, Add Yours, hashtags, places, audio, search, oEmbed and
-    URL resolve.
+    """Instagram endpoints: profiles, followers and following, posts, reels, stories, highlights, long-form videos,
+    comments, likers, post insights, Add Yours, hashtags, places, audio, search, oEmbed and URL resolve.
 
     Reach it as ``hh.instagram``. List methods return one :class:`Page` when called and also have
     ``.iterate()`` (items) and ``.pages()`` (pages) that follow ``next_cursor`` for you.

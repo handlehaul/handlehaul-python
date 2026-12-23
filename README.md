@@ -11,7 +11,7 @@ Official Python client for the [HandleHaul API](https://handlehaul.com), one API
 
 The API covers 14 platforms with 95 endpoints. Instagram (41) and TikTok (19) are generally available; YouTube, Reddit, X, Telegram, Bluesky, Pinterest, Threads, Twitch, Snapchat, Facebook, SoundCloud and Linktree are in beta. This package has typed methods for Instagram and TikTok; call the beta platforms with `hh.get()`, as shown in [Other platforms (beta)](#other-platforms-beta).
 
-- **Instagram:** profiles, followers and following in real **newest-first** order, following search, posts, reels, long-form videos, tagged posts, stories, highlights, Add Yours, comments, likers, post insights, hashtags, places, audio, search, oEmbed and URL resolve.
+- **Instagram:** profiles, followers and following, following search, posts, reels, long-form videos, tagged posts, stories, highlights, Add Yours, comments, likers, post insights, hashtags, places, audio, search, oEmbed and URL resolve.
 - **TikTok:** profiles, videos and photo posts, reposts, liked videos, followers and following, playlists, stories, comments and replies, **transcripts**, music, hashtags and search.
 - **Sync and async:** `HandleHaul` and `AsyncHandleHaul`, built on `httpx` (the only dependency). Python 3.9+.
 - **Typed:** `py.typed`, `TypedDict` items, a fully annotated method for each of 63 routes (Instagram, TikTok, account and status), generated from the [OpenAPI spec](https://api.handlehaul.com/openapi.json).
@@ -35,7 +35,7 @@ from handlehaul import HandleHaul
 
 hh = HandleHaul()  # reads the HANDLEHAUL_API_KEY environment variable
 page = hh.instagram.following("natgeo")
-print(page.data[0]["username"])  # the account @natgeo followed most recently
+print(page.data[0]["username"])  # an account @natgeo follows
 ```
 
 TikTok works the same way:
@@ -59,7 +59,7 @@ ig.profile_by_username("natgeo")
 ig.profile_by_id("787132")
 ig.account_details("natgeo")                  # joined, country, former username count
 
-# Followers and following, newest first: position 1 = most recent
+# Followers and following
 ig.followers("natgeo")                        # up to 25 a page
 ig.following("natgeo")                        # up to about 200 a page
 ig.search_following("natgeo", q="nasa")       # does @natgeo follow @nasa?
@@ -100,9 +100,9 @@ ig.add_yours_stories("18012345678901234", user_ids=[u["id"] for u in joined[:20]
 ig.resolve("https://www.instagram.com/reel/C0abc123/")
 ```
 
-Instagram does not share follow dates with anyone. To know *when* a follow happened, save the first page on a schedule and compare: see [`examples/new_followers_diff.py`](examples/new_followers_diff.py). An account missing from a single call is not an unfollow (a page can come back one row short); confirm over several calls before acting on it.
+Instagram does not share follow dates with anyone. To know *when* a follow happened, save the list on a schedule and compare ids: see [`examples/new_followers_diff.py`](examples/new_followers_diff.py). An account missing from a single call is not an unfollow (a page can come back one row short); confirm over several calls before acting on it.
 
-Want newest-first order on every call? Pass `strict_order=True` to `followers()` / `following()`: the API keeps asking for that order even when it is slow to get (followers can take about 10 seconds). It never causes an error, so still check `meta["order"]`, which every follow list carries.
+Follow lists do not promise an order: compare rows by `id`, not by position. `meta["order"]` says what order each page came in, `newest_first` or `unspecified`. If your product needs the latest follows first, [contact us](https://handlehaul.com/contact).
 
 ## TikTok
 
@@ -189,7 +189,7 @@ In a web app (FastAPI and friends), create one `AsyncHandleHaul` for the app's l
 Every list method returns one `Page` (`data`, `pagination`, `meta`, plus `next_cursor` and `has_more`). To walk the cursor, use `.iterate()` for items or `.pages()` for whole pages. Both fetch lazily, so breaking out of the loop stops further (charged) calls.
 
 ```python
-# The 500 most recent follows (3 pages of about 200)
+# 500 accounts they follow (3 pages of about 200)
 for user in hh.instagram.following.iterate("natgeo", limit=500):
     print(user["position"], user["username"])
 
@@ -307,8 +307,8 @@ Instagram (`hh.instagram`):
 | `profile(user, by=)` | `GET /v1/instagram/users/{user}` | `Response[Profile]` |
 | `profile_by_username(username)` | `GET /v1/instagram/users/by-username/{username}` | `Response[Profile]` |
 | `profile_by_id(user_id)` | `GET /v1/instagram/users/by-id/{id}` | `Response[Profile]` |
-| `followers(user, by=, strict_order=)` | `GET /v1/instagram/users/{user}/followers` | `Page[FollowItem]`, newest first |
-| `following(user, by=, strict_order=)` | `GET /v1/instagram/users/{user}/following` | `Page[FollowItem]`, newest first |
+| `followers(user, by=)` | `GET /v1/instagram/users/{user}/followers` | `Page[FollowItem]` |
+| `following(user, by=)` | `GET /v1/instagram/users/{user}/following` | `Page[FollowItem]` |
 | `posts(user, by=)` | `GET /v1/instagram/users/{user}/posts` | `Page[Post]` |
 | `reels(user, sort=, by=)` | `GET /v1/instagram/users/{user}/reels` | `Page[Media]` |
 | `tagged(user, by=)` | `GET /v1/instagram/users/{user}/tagged` | `Page[Media]` |

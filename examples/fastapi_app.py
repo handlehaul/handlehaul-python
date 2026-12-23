@@ -5,6 +5,7 @@
 
 The API key stays on the server. Browser code calls this endpoint, never the
 HandleHaul API directly. The endpoint is not an open proxy: one route, validated input.
+Rows are the latest follows only when "order" is "newest_first"; the list does not promise it.
 """
 
 from contextlib import asynccontextmanager

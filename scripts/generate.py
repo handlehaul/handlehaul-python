@@ -147,7 +147,7 @@ EXAMPLES = {
 }
 
 NAMESPACE_DOCS = {
-    "instagram": "Instagram endpoints: profiles, newest-first followers and following, posts, reels, stories, "
+    "instagram": "Instagram endpoints: profiles, followers and following, posts, reels, stories, "
     "highlights, long-form videos, comments, likers, post insights, Add Yours, hashtags, places, audio, search, "
     "oEmbed and URL resolve.",
     "tiktok": "TikTok endpoints: profiles, posts, reposts, liked videos, followers and following, playlists, "

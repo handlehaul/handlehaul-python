@@ -1,13 +1,13 @@
 # handlehaul (PyPI)
 
-> Official Python client for the HandleHaul API, one API for public social media data. Typed methods for Instagram profiles, followers and following in real newest-first order, following search, posts, reels, long-form videos, stories, Add Yours, comments, likers, post insights, hashtags, places, audio, search and oEmbed; TikTok profiles, posts, followers, comments, transcripts, music, hashtags and search. YouTube, Reddit, X, Telegram, Bluesky, Pinterest, Threads, Twitch, Snapchat, Facebook, SoundCloud and Linktree are in beta and reachable with `hh.get()`. Sync (`HandleHaul`) and async (`AsyncHandleHaul`), httpx, Python 3.9+, fully typed.
+> Official Python client for the HandleHaul API, one API for public social media data. Typed methods for Instagram profiles, followers and following, following search, posts, reels, long-form videos, stories, Add Yours, comments, likers, post insights, hashtags, places, audio, search and oEmbed; TikTok profiles, posts, followers, comments, transcripts, music, hashtags and search. YouTube, Reddit, X, Telegram, Bluesky, Pinterest, Threads, Twitch, Snapchat, Facebook, SoundCloud and Linktree are in beta and reachable with `hh.get()`. Sync (`HandleHaul`) and async (`AsyncHandleHaul`), httpx, Python 3.9+, fully typed.
 
 Install: `pip install handlehaul`. Auth: API key in the `HANDLEHAUL_API_KEY` environment variable (server-side only). `hh_test_` keys return sample data and are free.
 
 ```python
 from handlehaul import HandleHaul
 hh = HandleHaul()
-page = hh.instagram.following("natgeo")  # page.data[0] = most recent follow
+page = hh.instagram.following("natgeo")  # about 200 a page; no order promised
 for user in hh.instagram.followers.iterate("natgeo", limit=100):
     print(user["username"])
 videos = hh.tiktok.posts("tiktok").data
@@ -28,7 +28,7 @@ New in 0.2.0: `hh.instagram.search_following(user, q=)`, `post_likers_all(post)`
 
 ## Examples
 
-- [Recent follows of an Instagram user](https://github.com/handlehaul/handlehaul-python/blob/main/examples/recent_follows.py)
+- [Accounts an Instagram user follows](https://github.com/handlehaul/handlehaul-python/blob/main/examples/recent_follows.py)
 - [New followers since the last run](https://github.com/handlehaul/handlehaul-python/blob/main/examples/new_followers_diff.py)
 - [Export following to CSV](https://github.com/handlehaul/handlehaul-python/blob/main/examples/export_following_csv.py)
 - [TikTok video transcripts](https://github.com/handlehaul/handlehaul-python/blob/main/examples/tiktok_transcripts.py)

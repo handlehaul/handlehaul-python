@@ -30,11 +30,11 @@ hh = HandleHaul()  # reads the HANDLEHAUL_API_KEY environment variable
 ## Common tasks
 
 ```python
-# Instagram: who did @user follow most recently? position 1 = newest
+# Instagram: who does @user follow? (about 200 a page, no order promised)
 page = hh.instagram.following("natgeo")
-newest = page.data[:20]
+following = page.data
 
-# Newest followers (25 a page)
+# Followers (25 a page, no order promised)
 followers = hh.instagram.followers("natgeo").data
 
 # Walk pages lazily (stops fetching when you stop iterating)
@@ -81,7 +81,7 @@ Catch `HandleHaulError` (or a subclass) and branch on `e.code`:
 
 ## Facts to get right
 
-- Instagram follow lists are newest first (`page.meta["order"] == "newest_first"`). Instagram shares no follow dates: to date follows, snapshot and compare.
+- Instagram follow lists do not promise an order: compare rows by `id`, and describe positions as recency only when `page.meta["order"] == "newest_first"`. Newest-first access is on request (support@handlehaul.com). Instagram shares no follow dates: to date follows, snapshot and compare.
 - An account missing from one call is not an unfollow; confirm over several calls.
 - `post_likers_all()` returns what Instagram gives in one call: at most about 100 likers (up to about 200 on some posts), not every liker. `meta["truncated"]` is True when the list is partial, False when complete, None when the post hides its like count; `meta["like_count"]` is the post's count.
 - Public accounts only. Private accounts answer `403 private_account` (`PrivateAccountError`), and that call is free.

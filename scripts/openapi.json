@@ -3,8 +3,8 @@
   "info": {
     "title": "HandleHaul API",
     "version": "1.0.0",
-    "summary": "Public Instagram and TikTok data: profiles, newest-first followers and following, posts, reels, stories, comments, hashtags, TikTok videos, transcripts and sounds, plus YouTube, Reddit, X, Telegram, Bluesky and Pinterest in beta.",
-    "description": "Public accounts only. Follow lists come newest first when that order is available; meta.order labels each page newest_first or unspecified, and the order is not guaranteed. Instagram does not share follow dates, and a list page can occasionally be one row short: never treat a row missing from one call as an unfollow. 1 credit per successful call, a following page included; cache hits, failed calls and 429s are free; meta.credits_charged on every response. Acceptable use: https://handlehaul.com/legal/acceptable-use",
+    "summary": "Public Instagram and TikTok data: profiles, followers and following, posts, reels, stories, comments, hashtags, TikTok videos, transcripts and sounds, plus YouTube, Reddit, X, Telegram, Bluesky and Pinterest in beta.",
+    "description": "Public accounts only. Follow lists do not promise an order; meta.order labels each page newest_first or unspecified, and newest-first access is on request. Instagram does not share follow dates, and a list page can occasionally be one row short: never treat a row missing from one call as an unfollow. 1 credit per successful call, a following page included; cache hits, failed calls and 429s are free; meta.credits_charged on every response. Acceptable use: https://handlehaul.com/legal/acceptable-use",
     "contact": {
       "name": "HandleHaul API",
       "email": "support@handlehaul.com",
@@ -660,7 +660,7 @@
           "Users"
         ],
         "operationId": "listFollowers",
-        "summary": "Followers, newest first",
+        "summary": "Followers of an account",
         "description": "Up to 25 accounts a page. 1 credit a page.",
         "parameters": [
           {
@@ -703,7 +703,7 @@
             "name": "strict_order",
             "in": "query",
             "required": false,
-            "description": "Optional. true = always ask for newest-first order, even when it is slow to get (followers can take ~10 s). Never causes an error: check meta.order on each page.",
+            "description": "Optional. true = ask for newest-first order (followers can take ~10 s). That order is not promised and never causes an error: check meta.order on each page. Newest-first access is on request.",
             "schema": {
               "type": "boolean"
             }
@@ -883,8 +883,8 @@
           "Users"
         ],
         "operationId": "listFollowing",
-        "summary": "Following, newest first",
-        "description": "Up to about 200 accounts a page, newest first when available (see meta.order). 1 credit a page (free from cache).",
+        "summary": "Accounts an account follows",
+        "description": "Up to about 200 accounts a page. 1 credit a page (free from cache).",
         "parameters": [
           {
             "name": "user",
@@ -926,7 +926,7 @@
             "name": "strict_order",
             "in": "query",
             "required": false,
-            "description": "Optional. true = always ask for newest-first order, even when it is slow to get (followers can take ~10 s). Never causes an error: check meta.order on each page.",
+            "description": "Optional. true = ask for newest-first order (followers can take ~10 s). That order is not promised and never causes an error: check meta.order on each page. Newest-first access is on request.",
             "schema": {
               "type": "boolean"
             }

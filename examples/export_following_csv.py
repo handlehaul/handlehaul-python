@@ -1,4 +1,4 @@
-"""Export who an Instagram account follows to CSV, newest first.
+"""Export who an Instagram account follows to CSV.
 
     HANDLEHAUL_API_KEY=hh_test_... python examples/export_following_csv.py natgeo 1000
 

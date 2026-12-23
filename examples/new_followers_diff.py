@@ -2,9 +2,10 @@
 
     HANDLEHAUL_API_KEY=hh_test_... python examples/new_followers_diff.py natgeo
 
-Instagram does not share follow dates, so we save the newest followers to a file
-and compare on the next run (run it on a schedule, e.g. hourly with cron).
-Followers come newest first, so the first pages hold every new follower.
+Instagram does not share follow dates, so we save the follower ids to a file and
+compare on the next run (run it on a schedule, e.g. daily with cron).
+The list does not promise an order, so this reads the whole list each time:
+1 credit per 25 followers.
 """
 
 import json
@@ -14,18 +15,24 @@ import sys
 from handlehaul import HandleHaul
 
 username = sys.argv[1] if len(sys.argv) > 1 else "natgeo"
-snapshot = pathlib.Path(f"{username}-followers.json")
+snapshot = pathlib.Path(f"{username}-follower-ids.json")
+MAX = 5000  # stop here (200 credits). Raise it for larger accounts.
 hh = HandleHaul()
 
 # Look the account up once and use its numeric id: ids skip the handle lookup credit.
 user_id = hh.instagram.profile(username).data["id"]
 
-# The newest 100 followers (4 pages of 25). Raise the limit for busy accounts.
-latest = [u["username"] for u in hh.instagram.followers.iterate(user_id, limit=100)]
+# id -> username (ids never change)
+now = {u["id"]: u["username"] for u in hh.instagram.followers.iterate(user_id, limit=MAX)}
+if len(now) >= MAX:
+    # A partial list cannot tell a new follower from an older one we did not read.
+    sys.exit(f"@{username} has more than {MAX} followers: raise MAX to compare the whole list.")
+
+known = set()
 
 if snapshot.exists():
     known = set(json.loads(snapshot.read_text()))
-    added = [u for u in latest if u not in known]
+    added = [name for uid, name in now.items() if uid not in known]
     if added:
         print(f"New followers of @{username}:")
         for u in added:
@@ -33,7 +40,8 @@ if snapshot.exists():
     else:
         print("No new followers.")
 else:
-    print(f"Saved the newest {len(latest)} followers of @{username}. Run again later to see who is new.")
+    print(f"Saved {len(now)} followers of @{username}. Run again later to see who is new.")
 
 # Note: an account missing from one call is NOT an unfollow (a page can be one row short).
-snapshot.write_text(json.dumps(latest))
+# So keep the ids we already knew: if one comes back, it is not a new follower.
+snapshot.write_text(json.dumps(sorted(known | set(now))))
