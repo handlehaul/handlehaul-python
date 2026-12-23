@@ -2,7 +2,7 @@
 
 All notable changes to this package are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.2.2 (2026-12-23)
 
 - Docs only, no code changes: Instagram followers and following no longer promise an order. Compare rows by `id`; `meta.order` says what order each page came in, and newest-first access is on request ([contact us](https://handlehaul.com/contact)). `strict_order` keeps working.
 - The new-followers example now compares the whole list by `id`.
