@@ -1,19 +1,20 @@
-"""Official Python client for the HandleHaul API: public Instagram and TikTok data as JSON.
+"""Official Python client for the HandleHaul API: public social media data as JSON.
 
-Profiles, followers and following, posts, reels, stories,
-comments, hashtags, places, audio, TikTok videos, transcripts, music and search.
+Instagram, TikTok, YouTube, Reddit, X, Telegram, Bluesky, Pinterest, Threads, Twitch, Snapchat, Facebook,
+SoundCloud and Linktree.
 
     from handlehaul import HandleHaul
 
     hh = HandleHaul()  # reads HANDLEHAUL_API_KEY
-    page = hh.instagram.following("natgeo")
-    print(page.data[0]["username"])  # the account @natgeo followed most recently
+    profile = hh.instagram.profile("natgeo")
+    print(profile.data["counts"])
 
 Docs: https://api.handlehaul.com/docs
 """
 
+from . import _client, _platform_types
 from ._base import DEFAULT_BASE_URL
-from ._client import AsyncHandleHaul, AsyncInstagram, AsyncTikTok, HandleHaul, Instagram, TikTok
+from ._client import *  # noqa: F403
 from ._errors import (
     AuthenticationError,
     ErrorCode,
@@ -32,6 +33,7 @@ from ._errors import (
     ServerError,
     UserNotFoundError,
 )
+from ._platform_types import *  # noqa: F403
 from ._types import (
     Account,
     AccountDetails,
@@ -87,12 +89,6 @@ from ._types import (
 from ._version import __version__
 
 __all__ = [
-    "HandleHaul",
-    "AsyncHandleHaul",
-    "Instagram",
-    "AsyncInstagram",
-    "TikTok",
-    "AsyncTikTok",
     "DEFAULT_BASE_URL",
     # errors
     "ErrorCode",
@@ -167,3 +163,5 @@ __all__ = [
     "TikTokSearchType",
     "__version__",
 ]
+__all__ += _client.__all__  # HandleHaul, AsyncHandleHaul and a class per platform
+__all__ += _platform_types.__all__

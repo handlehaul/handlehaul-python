@@ -103,10 +103,15 @@ class SuggestedUser(User, total=False):
     recent_posts: List[SuggestedPost]
 
 
-class FollowItem(User):
+class _FollowItemRequired(User):
+    position: int  #: Row number, counting across pages. Follow order only when meta.order is newest_first.
+
+
+class FollowItem(_FollowItemRequired, total=False):
     """A row of a followers or following list."""
 
-    position: int  #: Row number, counting across pages. Follow order only when meta.order is newest_first.
+    #: Time of the account's latest story as a Unix timestamp. 0 when it has no current story, None when not known.
+    latest_reel_media: Optional[int]
 
 
 class ProfileCounts(TypedDict):
@@ -260,6 +265,7 @@ class Audio(TypedDict, total=False):
     is_original: bool
     duration_seconds: Optional[float]
     reel_count: Optional[int]
+    reel_count_exact: bool  #: False when reel_count is a rounded figure.
     cover_url: str
 
 
@@ -279,7 +285,7 @@ class ResolveResult(TypedDict, total=False):
     shortcode_from_id: str
     username: str
     name: str
-    api: str  #: The API path to fetch it, e.g. "/v1/instagram/posts/C0abc123".
+    api: str  #: The API path to fetch it, e.g. "/v1/instagram/users/natgeo".
 
 
 class EmbedAuthor(TypedDict, total=False):
@@ -382,6 +388,9 @@ class TikTokPost(TypedDict, total=False):
     location: Optional[str]
     has_captions: bool
     is_ad: bool
+    is_pinned: (
+        bool  #: Pinned to the top of the profile. Pinned posts come first on the first page, whatever their date.
+    )
 
 
 class TikTokComment(TypedDict, total=False):
@@ -458,7 +467,7 @@ class Account(TypedDict, total=False):
 
 class Status(TypedDict, total=False):
     status: str
-    sources: List[Dict[str, str]]
+    sources: List[Dict[str, str]]  #: Deprecated. Use ``status``.
 
 
 class _PaginationRequired(TypedDict):
@@ -472,7 +481,7 @@ class Pagination(_PaginationRequired, total=False):
 
 class _MetaRequired(TypedDict):
     request_id: str
-    cached: bool  #: True when the answer came from the cache.
+    cached: bool
     cache_age_seconds: int
     credits_charged: float  #: 1 credit per successful call; 0 for sandbox keys and errors.
     credits_remaining: float
@@ -489,15 +498,15 @@ class Meta(_MetaRequired, total=False):
 class ListMeta(Meta, total=False):
     order: Literal["newest_first", "unspecified"]  #: Instagram follow lists only.
     list_hidden: bool  #: The profile hides this list: the page is empty, the list is not.
-    #: ``post_likers_all()`` only: True when Instagram returned part of the likers, False when the list is
-    #: complete, None when the post hides its like count.
+    #: True when the list ended early and rows are missing. None or left out when that is not known: a missing
+    #: field does not mean the list is complete.
     truncated: Optional[bool]
     like_count: Optional[int]  #: ``post_likers_all()`` only: the post's like count (None when hidden).
 
 
 @dataclass
 class Response(Generic[T]):
-    """A single-object answer: ``data`` plus ``meta`` (credits, cache, request id)."""
+    """A single-object answer: ``data`` plus ``meta`` (credits, request id)."""
 
     data: T
     meta: Meta
@@ -524,6 +533,11 @@ class Page(Generic[T]):
     @property
     def has_more(self) -> bool:
         return bool(self.next_cursor) and bool(self.pagination.get("has_more", True))
+
+    @property
+    def truncated(self) -> bool:
+        """True when the API says the list ended early and rows are missing (``meta.truncated``)."""
+        return bool(self.meta) and self.meta.get("truncated") is True
 
     def __iter__(self) -> Iterator[T]:
         return iter(self.data)

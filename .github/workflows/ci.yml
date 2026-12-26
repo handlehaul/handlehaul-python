@@ -36,11 +36,11 @@ jobs:
       - run: ruff check src tests examples scripts
       - run: ruff format --check src tests examples scripts
       - run: mypy
-      - name: Generated client is up to date with scripts/openapi.json
+      - name: Generated files are up to date with scripts/openapi.json
         run: |
           python scripts/generate.py
           ruff format src
-          git diff --exit-code src/handlehaul/_client.py
+          git diff --exit-code src/handlehaul api.md
 
   build:
     runs-on: ubuntu-24.04

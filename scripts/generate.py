@@ -1,23 +1,26 @@
-"""Generate src/handlehaul/_client.py (HandleHaul + AsyncHandleHaul) from the OpenAPI spec.
+"""Generate the client from the OpenAPI spec.
+
+    src/handlehaul/_client.py          HandleHaul and AsyncHandleHaul, one method per route
+    src/handlehaul/_platform_types.py  response types of the beta platforms
+    api.md                             the method table for people
 
 The method surface comes from scripts/openapi.json, a snapshot of
 https://api.handlehaul.com/openapi.json. Paths, parameters, enums, required flags,
 pagination and docstrings are read from the spec; the tables below only pick the
 Python names. To pick up new routes:
 
-    curl -s https://api.handlehaul.com/openapi.json -o scripts/openapi.json
+    python scripts/pull_spec.py
     python scripts/generate.py && ruff format src
 
 An operation without a row in ROUTES stops the generator, so nothing is skipped silently.
-``python scripts/generate.py --table`` prints the README method table.
 """
 
 from __future__ import annotations
 
 import json
+import keyword
 import pathlib
 import re
-import sys
 import textwrap
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
@@ -25,6 +28,36 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SPEC = ROOT / "scripts" / "openapi.json"
 OUT = ROOT / "src" / "handlehaul" / "_client.py"
+TYPES_OUT = ROOT / "src" / "handlehaul" / "_platform_types.py"
+API_MD = ROOT / "api.md"
+
+# namespace -> (class name, title, what it covers), in the order they are listed.
+PLATFORMS: Dict[str, Tuple[str, str, str]] = {
+    "instagram": (
+        "Instagram",
+        "Instagram",
+        "profiles, followers and following, posts, reels, stories, highlights, long-form videos, comments, likers, "
+        "post insights, Add Yours, hashtags, places, audio, search, oEmbed and URL resolve",
+    ),
+    "tiktok": (
+        "TikTok",
+        "TikTok",
+        "profiles, posts, reposts, liked videos, followers and following, playlists, stories, comments, transcripts, "
+        "music, hashtags and search",
+    ),
+    "youtube": ("YouTube", "YouTube", "channels, videos, Shorts, comments, transcripts, playlists and search"),
+    "reddit": ("Reddit", "Reddit", "subreddits, posts, comments, accounts and search"),
+    "x": ("X", "X", "profiles and posts"),
+    "telegram": ("Telegram", "Telegram", "posts of public channels"),
+    "bluesky": ("Bluesky", "Bluesky", "profiles, posts and followers"),
+    "pinterest": ("Pinterest", "Pinterest", "profiles and pin search"),
+    "threads": ("Threads", "Threads", "profiles, posts and search"),
+    "twitch": ("Twitch", "Twitch", "channels and videos"),
+    "snapchat": ("Snapchat", "Snapchat", "profiles and Spotlight videos"),
+    "facebook": ("Facebook", "Facebook", "Pages, profiles and Page search"),
+    "soundcloud": ("SoundCloud", "SoundCloud", "profiles"),
+    "linktree": ("Linktree", "Linktree", "pages and their links"),
+}
 
 # operationId -> (namespace, python method name). Namespace "" = a method on the client itself.
 ROUTES: Dict[str, Tuple[str, str]] = {
@@ -91,6 +124,53 @@ ROUTES: Dict[str, Tuple[str, str]] = {
     "tiktokHashtag": ("tiktok", "hashtag"),
     "tiktokHashtagPosts": ("tiktok", "hashtag_posts"),
     "tiktokSearch": ("tiktok", "search"),
+    # YouTube
+    "youtubeChannel": ("youtube", "channel"),
+    "youtubeChannelVideos": ("youtube", "channel_videos"),
+    "youtubePlaylist": ("youtube", "playlist"),
+    "youtubeVideo": ("youtube", "video"),
+    "youtubeComments": ("youtube", "video_comments"),
+    "youtubeReplies": ("youtube", "comment_replies"),
+    "youtubeTranscript": ("youtube", "transcript"),
+    "youtubeSearch": ("youtube", "search"),
+    # Reddit
+    "redditSubreddit": ("reddit", "subreddit"),
+    "redditSubredditPosts": ("reddit", "subreddit_posts"),
+    "redditComments": ("reddit", "post_comments"),
+    "redditUser": ("reddit", "profile"),
+    "redditSearch": ("reddit", "search"),
+    # X
+    "xUser": ("x", "profile"),
+    "xUserPosts": ("x", "posts"),
+    "xPost": ("x", "post"),
+    # Telegram
+    "telegramChannelPosts": ("telegram", "channel_posts"),
+    # Bluesky
+    "blueskyUser": ("bluesky", "profile"),
+    "blueskyUserPosts": ("bluesky", "posts"),
+    "blueskyUserFollowers": ("bluesky", "followers"),
+    # Pinterest
+    "pinterestUser": ("pinterest", "profile"),
+    "pinterestSearch": ("pinterest", "search"),
+    # Threads
+    "threadsUser": ("threads", "profile"),
+    "threadsUserPosts": ("threads", "posts"),
+    "threadsPost": ("threads", "post"),
+    "threadsSearch": ("threads", "search"),
+    "threadsSearchUsers": ("threads", "search_users"),
+    # Twitch
+    "twitchChannel": ("twitch", "channel"),
+    "twitchChannelVideos": ("twitch", "channel_videos"),
+    # Snapchat
+    "snapchatUser": ("snapchat", "profile"),
+    "snapchatSpotlight": ("snapchat", "spotlight"),
+    # Facebook
+    "facebookProfile": ("facebook", "profile"),
+    "facebookSearchPages": ("facebook", "search_pages"),
+    # SoundCloud
+    "soundcloudUser": ("soundcloud", "profile"),
+    # Linktree
+    "linktreeUser": ("linktree", "profile"),
     # Account and service
     "getAccount": ("", "account"),
     "getStatus": ("", "status"),  # needs no key
@@ -105,6 +185,36 @@ PARAM_NAMES: Dict[Tuple[str, str], str] = {
     ("instagram", "place"): "place_id",
     ("instagram", "audio"): "audio_id",
     ("tiktok", "comment"): "comment_id",
+    ("youtube", "comment"): "comment_id",
+}
+
+# Routes with two path parameters: which one is passed first. The other becomes a required keyword.
+KEY_PARAM = {"youtubeReplies": "comment", "redditComments": "post"}
+
+# Parameters the spec no longer lists. They stay so that existing code keeps working: operationId -> (after, parameter).
+STRICT_ORDER: Tuple[str, Dict[str, Any]] = (
+    "by",
+    {
+        "name": "strict_order",
+        "in": "query",
+        "description": "Asks for newest-first order. No order is promised and this never causes an error: check "
+        "meta.order on each page.",
+        "schema": {"type": "boolean"},
+    },
+)
+KEPT_PARAMS = {"listFollowers": STRICT_ORDER, "listFollowing": STRICT_ORDER}
+
+# Wording: the spec describes raw HTTP, these describe the method.
+SUMMARY = {
+    "userHighlights": "Story highlights of an account",
+    "postLikersAll": "Accounts that liked a post, in one call (usually about 100 to 200 at most)",
+    "tiktokUserPosts": "Videos and photo posts of a TikTok account, newest first after any pinned posts (is_pinned)",
+    "resolveUrl": "What an instagram.com link points to: its type and ids (free)",
+}
+NOTES = {
+    "youtubeReplies": "For the first page, pass the ``replies_cursor`` of the comment as ``cursor``.",
+    "listFollowers": "The list can end long before the profile's follower count: check ``page.truncated``, and read "
+    'the total from ``counts["followers"]`` on the profile.',
 }
 
 # Enum values -> named Literal alias in _types.py.
@@ -126,6 +236,13 @@ PARAM_DOCS: Dict[Any, str] = {
     ("addyoursStories", "user_ids"): "1 to 20 numeric user ids: a list, or one comma-separated string (from the "
     "participants list).",
     ("searchPlaces", "q"): "Place name to search for.",
+    ("youtubeReplies", "comment"): "The comment id (``id`` on a row of ``youtube.video_comments()``).",
+    ("redditComments", "post"): "A post id (``id`` on a row of ``reddit.subreddit_posts()``) or a reddit.com post "
+    "link. A link under another subreddit is refused.",
+    (
+        "redditComments",
+        "limit",
+    ): "How many rows, 1 to 100 (default 25). Same price at any limit. There is no next page.",
 }
 
 # Query parameters that take a list or one comma-separated string.
@@ -144,14 +261,13 @@ EXAMPLES = {
     ("tiktok", "user"): '"tiktok"',
     ("instagram", "q"): '"coffee"',
     ("tiktok", "q"): '"coffee"',
-}
-
-NAMESPACE_DOCS = {
-    "instagram": "Instagram endpoints: profiles, followers and following, posts, reels, stories, "
-    "highlights, long-form videos, comments, likers, post insights, Add Yours, hashtags, places, audio, search, "
-    "oEmbed and URL resolve.",
-    "tiktok": "TikTok endpoints: profiles, posts, reposts, liked videos, followers and following, playlists, "
-    "stories, comments, transcripts, music, hashtags and search.",
+    ("youtube", "video"): '"dQw4w9WgXcQ"',
+    ("youtube", "q"): '"coffee"',
+    ("x", "username"): '"nasa"',
+    ("telegram", "channel"): '"telegram"',
+    ("bluesky", "user"): '"bsky.app"',
+    ("pinterest", "q"): '"coffee"',
+    ("twitch", "channel"): '"twitch"',
 }
 
 SCALARS = {"string": "str", "boolean": "bool", "integer": "int", "number": "float"}
@@ -185,6 +301,7 @@ class Op:
     item: str = "Any"
     kind: str = "object"  # object | array | page | list
     auth: bool = True
+    beta: bool = False
 
     @property
     def is_list(self) -> bool:
@@ -206,7 +323,7 @@ def camel(name: str) -> str:
 
 
 def ns_class(namespace: str) -> str:
-    return {"instagram": "Instagram", "tiktok": "TikTok"}[namespace]
+    return PLATFORMS[namespace][0]
 
 
 def ref_name(schema: Dict[str, Any]) -> Optional[str]:
@@ -220,6 +337,9 @@ def resolve_ref(spec: Dict[str, Any], schema: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def clean(text: str) -> str:
+    # The SDK encodes path segments: "(URL-encoded)" in the spec would make people encode twice.
+    text = re.sub(r"\s*\(URL-encoded\)", "", text)
+    text = re.sub(r"[;,]\s*URL-encoded\)", ")", text)
     return text.replace("→", "to").replace("\\", "\\\\").strip()
 
 
@@ -234,18 +354,10 @@ def annotation_for(schema: Dict[str, Any]) -> str:
     return SCALARS.get(t, "str")
 
 
-def in_sdk(path: str) -> bool:
-    # The SDK covers Instagram, TikTok and the root utilities; other platforms (beta) are skipped, reachable via get().
-    return path.startswith(("/instagram/", "/tiktok/")) or path in ("/account", "/status")
-
-
-def load_ops() -> List[Op]:
-    spec = json.loads(SPEC.read_text())
+def load_ops(spec: Dict[str, Any]) -> List[Op]:
     ops: List[Op] = []
     missing = []
     for raw_path, item in spec["paths"].items():
-        if not in_sdk(raw_path):
-            continue
         for method, o in item.items():
             if method != "get":
                 raise SystemExit(f"{method.upper()} {raw_path}: only GET routes are supported")
@@ -254,6 +366,8 @@ def load_ops() -> List[Op]:
                 missing.append(f"{op_id} ({raw_path})")
                 continue
             namespace, name = ROUTES[op_id]
+            if namespace and not raw_path.startswith(f"/{namespace}/"):
+                raise SystemExit(f"{op_id} ({raw_path}) is listed under {namespace} in ROUTES")
             ops.append(build_op(spec, raw_path, o, namespace, name))
     if missing:
         raise SystemExit("Add these operations to ROUTES in scripts/generate.py:\n  " + "\n  ".join(missing))
@@ -271,16 +385,26 @@ def build_op(spec: Dict[str, Any], raw_path: str, o: Dict[str, Any], namespace: 
     if m:
         docs_url = m.group(1)
         description = description[: m.start()].strip()
-    summary = clean(o.get("summary") or name)
-    doc = summary.rstrip(".") + "."
-    if description.startswith(summary):
-        description = description[len(summary) :].lstrip(". ")
-    if description:
-        doc += " " + description
+    spec_summary = clean(o.get("summary") or name)
+    summary = SUMMARY.get(op_id, spec_summary)
+    beta = o.get("x-beta") is True
+    if beta:
+        description = re.sub(r"^Beta\.\s*", "", description)
+    # Most descriptions open with the summary (or its first words): say it once.
+    opening = description.split(". ")[0]
+    if description.startswith(spec_summary):
+        description = description[len(spec_summary) :].lstrip(". ")
+    elif opening and spec_summary.startswith(opening):
+        description = description[len(opening) :].lstrip(". ")
+    doc = " ".join(x for x in [summary.rstrip(".") + ".", "Beta." if beta else "", description, NOTES.get(op_id)] if x)
 
     params: List[Param] = []
     has_cursor = has_fresh = False
-    for p in o.get("parameters", []):
+    spec_params = list(o.get("parameters", []))
+    if op_id in KEPT_PARAMS and not any(p["name"] == KEPT_PARAMS[op_id][1]["name"] for p in spec_params):
+        after, kept = KEPT_PARAMS[op_id]
+        spec_params.insert([p["name"] for p in spec_params].index(after) + 1, kept)
+    for p in spec_params:
         pname, loc = p["name"], p["in"]
         if pname == "cursor":
             has_cursor = True
@@ -304,7 +428,7 @@ def build_op(spec: Dict[str, Any], raw_path: str, o: Dict[str, Any], namespace: 
             )
         )
 
-    key = next((p for p in params if p.location == "path"), None)
+    key = next((p for p in params if p.location == "path" and p.query == KEY_PARAM.get(op_id, p.query)), None)
     if key is None:
         key = next((p for p in params if p.required), None)
     extras = [p for p in params if p is not key]
@@ -343,6 +467,7 @@ def build_op(spec: Dict[str, Any], raw_path: str, o: Dict[str, Any], namespace: 
         item=item,
         kind=kind,
         auth=o.get("security") != [],
+        beta=beta,
     )
 
 
@@ -424,7 +549,7 @@ def args_doc(op: Op, iterate: bool = False) -> str:
             arg_line("cursor", "``next_cursor`` from the previous page" + (" (start point)." if iterate else "."))
         )
     if op.has_fresh:
-        lines.append(arg_line("fresh", "True skips the cache."))
+        lines.append(arg_line("fresh", "True asks for fresh data."))
     if iterate:
         lines.append(arg_line("limit", "Stop after this many items."))
         lines.append(arg_line("max_pages", "Stop after this many pages (each page is one charged call)."))
@@ -528,13 +653,17 @@ def namespace_class(namespace: str, ops: List[Op], is_async: bool) -> str:
     attrs = "\n".join(f"    {op.name}: {list_class_name(op, is_async)}" for op in lists)
     inits = "\n".join(f"        self.{op.name} = {list_class_name(op, is_async)}(client)" for op in lists)
     methods = "".join(single_method(op, is_async, "self._client") for op in singles)
+    _, title, about = PLATFORMS[namespace]
+    doc = f"{title} endpoints{' (beta)' if mine[0].beta else ''}: {about}."
+    reach = f"Reach it as ``hh.{namespace}``."
+    if lists:
+        reach += " Lists with more than one page also have ``.iterate()`` (items) and ``.pages()`` (pages)."
     return f'''
 
 class {cls}:
-    """{wrap(NAMESPACE_DOCS[namespace], "    ").lstrip()}
+    """{wrap(doc, "    ").lstrip()}
 
-    Reach it as ``hh.{namespace}``. List methods return one :class:`Page` when called and also have
-    ``.iterate()`` (items) and ``.pages()`` (pages) that follow ``next_cursor`` for you.
+    {reach}
     """
 
 {attrs}
@@ -554,24 +683,26 @@ def client_class(ops: List[Op], is_async: bool) -> str:
     ind = "    " if is_async else ""
     ctx = "async with AsyncHandleHaul() as hh:" if is_async else "hh = HandleHaul()"
     methods = "".join(single_method(op, is_async, "self") for op in ops if op.namespace == "")
+    attrs = "\n".join(f"    {n}: {pre}{ns_class(n)}" for n in PLATFORMS)
+    inits = "\n".join(f"        self.{n} = {pre}{ns_class(n)}(self)" for n in PLATFORMS)
     return f'''
 
 class {name}({base}):
-    """{"Async client" if is_async else "Client"} for the HandleHaul API: public Instagram and TikTok data as JSON.
+    """{"Async client" if is_async else "Client"} for the HandleHaul API: public social media data as JSON.
 
     ::
 
         {ctx}
-        {ind}page = {aw}hh.instagram.following("natgeo")
-        {ind}print(page.data[0]["username"])  # the account @natgeo followed most recently
-        {ind}videos = {aw}hh.tiktok.posts("tiktok")
+        {ind}profile = {aw}hh.instagram.profile("natgeo")
+        {ind}print(profile.data["counts"])
+        {ind}videos = {aw}hh.tiktok.posts("nasa")
 
     Args:
         api_key: ``hh_live_...`` or ``hh_test_...`` (sample data, free). Defaults to the ``HANDLEHAUL_API_KEY``
             environment variable.
         base_url: Defaults to https://api.handlehaul.com/v1 (or ``HANDLEHAUL_BASE_URL``).
         timeout: Seconds per attempt. Default 60.
-        max_retries: Retries on 429, 5xx, timeouts and network errors, with backoff and Retry-After. Default 2.
+        max_retries: Retries on 429, 500, 502, 503, 504, timeouts and network errors, with backoff and Retry-After. Default 2.
         max_retry_after: Longest Retry-After (seconds) the client waits on its own. Default 30.
         default_headers: Extra headers on every request.
         on_warning: Called with safety warnings (``meta.warning``). Default: ``warnings.warn`` with
@@ -579,8 +710,7 @@ class {name}({base}):
         http_client: Your own ``{http}`` (proxies, transports, tests).
     """
 
-    instagram: {pre}Instagram
-    tiktok: {pre}TikTok
+{attrs}
 
     def __init__(
         self,
@@ -604,8 +734,7 @@ class {name}({base}):
             on_warning=on_warning,
             http_client=http_client,
         )
-        self.instagram = {pre}Instagram(self)
-        self.tiktok = {pre}TikTok(self)
+{inits}
 {methods}'''
 
 
@@ -613,15 +742,17 @@ TYPING_NAMES = ["Any", "AsyncIterator", "Callable", "Dict", "Iterator", "List", 
 TYPING_NAMES += ["Sequence", "Union"]
 
 
-def header(body: str) -> str:
+def header(body: str, platform_types: List[str]) -> str:
     """Imports for exactly the names the generated body uses."""
 
     def used(name: str) -> bool:
         return re.search(r"\b" + name + r"\b", body) is not None
 
     typing = ", ".join(n for n in TYPING_NAMES if used(n))
-    exported = re.findall(r'^    "(\w+)",', (ROOT / "src" / "handlehaul" / "_types.py").read_text(), re.M)
-    types = "\n".join(f"    {t}," for t in sorted(n for n in exported if used(n)))
+    types = "\n".join(f"    {t}," for t in sorted(n for n in hand_written_types() if used(n)))
+    more_types = "\n".join(f"    {t}," for t in sorted(n for n in platform_types if used(n)))
+    names = ["HandleHaul", "AsyncHandleHaul"] + [p + ns_class(n) for n in PLATFORMS for p in ("", "Async")]
+    all_ = "\n".join(f'    "{n}",' for n in names)
     return f'''# This file is generated by scripts/generate.py from scripts/openapi.json. Do not edit it by hand.
 """HandleHaul and AsyncHandleHaul: one method per HandleHaul API v1 endpoint."""
 
@@ -641,43 +772,153 @@ from ._base import (
     SyncListMethod,
     seg,
 )
+from ._platform_types import (
+{more_types}
+)
 from ._types import (
 {types}
 )
 
-__all__ = ["HandleHaul", "AsyncHandleHaul", "Instagram", "AsyncInstagram", "TikTok", "AsyncTikTok"]
+__all__ = [
+{all_}
+]
 '''
 
 
-def readme_table(ops: List[Op]) -> str:
+def api_table(ops: List[Op]) -> str:
     rows = ["| Method | Endpoint | Returns |", "|---|---|---|"]
-    order = {"instagram": 0, "tiktok": 1, "": 2}
-    for op in sorted(ops, key=lambda o: order[o.namespace]):
+    for op in ops:
         prefix = f"{op.namespace}." if op.namespace else ""
-        args = []
-        if op.key:
-            args.append(op.key.name)
-        args += [f"{p.name}=" for p in op.extras if p.query not in ("raw",)]
+        args = [op.key.name] if op.key else []
+        args += [f"{p.name}={'' if p.required else 'None'}" for p in op.extras if p.query != "raw"]
         call = f"`{prefix}{op.name}({', '.join(args)})`"
-        rows.append(f"| {call} | `GET /v1{op.raw_path}` | `{op.returns}`{', iterable' if op.is_list else ''} |")
-    return "\n".join(rows)
+        rows.append(f"| {call} | `GET /v1{op.raw_path}` | `{op.returns}`{' (iterable)' if op.is_list else ''} |")
+    return "\n".join(rows) + "\n"
+
+
+def api_md(ops: List[Op]) -> str:
+    out = """# Methods
+
+Generated from the [OpenAPI document](https://api.handlehaul.com/openapi.json) by `scripts/generate.py`. Do not edit.
+
+- `AsyncHandleHaul` has the same methods: `await` them.
+- `name=` is required, `name=None` is optional. Every method also takes `timeout=`. Data methods take `fresh=True`, and TikTok methods (except transcripts) `raw=True`.
+- Methods marked "iterable" take `cursor=` and have `.iterate()` and `.pages()`. The other lists answer in one page.
+- Beta platforms may get new fields.
+
+## Account
+
+"""
+    out += api_table([op for op in ops if not op.namespace])
+    for namespace, (_, title, _about) in PLATFORMS.items():
+        mine = [op for op in ops if op.namespace == namespace]
+        out += f"\n## {title}{' (beta)' if mine[0].beta else ''}\n\n" + api_table(mine)
+    return out
+
+
+# ---------------------------------------------------------------- response types
+
+
+def type_expr(name: str, prop: str, schema: Dict[str, Any], nested: List[str]) -> str:
+    """Python type of a property. Inline objects become their own TypedDict, added to ``nested``."""
+    ref = ref_name(schema)
+    if ref:
+        return ref
+    t = schema.get("type")
+    nullable = isinstance(t, list) and "null" in t
+    if isinstance(t, list):
+        t = next((x for x in t if x != "null"), None)
+    enum = [v for v in schema.get("enum") or [] if v is not None]
+    if enum:
+        expr = "Literal[" + ", ".join(json.dumps(v) for v in enum) + "]"
+        nullable = nullable or None in schema["enum"]
+    elif t == "array":
+        expr = f"List[{type_expr(name, prop + '_item', schema.get('items', {}), nested)}]"
+    elif t == "object":
+        if schema.get("properties"):
+            expr = name + camel(prop)
+            typed_dict(expr, schema, nested)
+        else:
+            expr = "Dict[str, Any]"
+    else:
+        expr = SCALARS.get(t or "", "Any")
+    return f"Optional[{expr}]" if nullable else expr
+
+
+def typed_dict(name: str, schema: Dict[str, Any], out: List[str], doc: str = "") -> None:
+    """Append the class source for one object schema. Properties the spec does not require are optional keys."""
+    required = set(schema.get("required", []))
+    lines: Dict[bool, List[str]] = {True: [], False: []}
+    for prop, s in schema.get("properties", {}).items():
+        if not prop.isidentifier() or keyword.iskeyword(prop):
+            raise SystemExit(f"{name}.{prop} cannot be a TypedDict field")
+        note = " ".join(clean(s.get("description") or "").split())
+        if note:
+            lines[prop in required].append(
+                "\n".join(textwrap.wrap(note, width=114, initial_indent="    #: ", subsequent_indent="    #: "))
+            )
+        lines[prop in required].append(f"    {prop}: {type_expr(name, prop, s, out)}")
+    docstring = [f'    """{doc}"""', ""] if doc else []
+    if lines[True] and lines[False]:
+        out.append("\n".join([f"class _{name}Required(TypedDict):", *lines[True]]))
+        out.append("\n".join([f"class {name}(_{name}Required, total=False):", *docstring, *lines[False]]))
+    else:
+        head = f"class {name}(TypedDict{'' if lines[True] else ', total=False'}):"
+        out.append("\n".join([head, *docstring, *(lines[True] or lines[False])]))
+
+
+def platform_types(spec: Dict[str, Any], ops: List[Op]) -> str:
+    """The types of the beta platforms. Instagram, TikTok and the envelopes are written by hand in _types.py."""
+    known = set(hand_written_types())
+    names: List[str] = []
+    for op in ops:
+        if op.item not in known and op.item in spec["components"]["schemas"] and op.item not in names:
+            names.append(op.item)
+    classes: List[str] = []
+    for name in names:
+        users = [f"``{op.namespace}.{op.name}()``" for op in ops if op.item == name]
+        typed_dict(name, spec["components"]["schemas"][name], classes, doc=f"Returned by {', '.join(users)}.")
+    body = "\n\n\n".join(classes)
+    exported = re.findall(r"^class ([A-Za-z]\w*)\(", body, re.M)
+    typing = [n for n in ["Any", "Dict", "List", "Literal", "Optional", "TypedDict"] if re.search(rf"\b{n}\b", body)]
+    all_ = "\n".join(f'    "{n}",' for n in exported)
+    return f'''# This file is generated by scripts/generate.py from scripts/openapi.json. Do not edit it by hand.
+"""Response types of the beta platforms. Field names match the JSON the API sends."""
+
+from __future__ import annotations
+
+from typing import {", ".join(typing)}
+
+__all__ = [
+{all_}
+]
+
+
+{body}
+'''
+
+
+def hand_written_types() -> List[str]:
+    source = (ROOT / "src" / "handlehaul" / "_types.py").read_text(encoding="utf-8")
+    return re.findall(r'^    "(\w+)",', source, re.M)
 
 
 def main() -> None:
-    ops = load_ops()
-    if "--table" in sys.argv:
-        print(readme_table(ops))
-        return
+    spec = json.loads(SPEC.read_text(encoding="utf-8"))
+    ops = load_ops(spec)
+    types = platform_types(spec, ops)
+    TYPES_OUT.write_text(types, encoding="utf-8")
     lists = [op for op in ops if op.is_list]
     body = ""
     for is_async in (False, True):
         body += "".join(list_class(op, is_async) for op in lists)
     for is_async in (False, True):
-        body += namespace_class("instagram", ops, is_async)
-        body += namespace_class("tiktok", ops, is_async)
+        for namespace in PLATFORMS:
+            body += namespace_class(namespace, ops, is_async)
         body += client_class(ops, is_async)
-    OUT.write_text(header(body) + body.rstrip() + "\n")
-    print(f"wrote {OUT} ({len(ops)} operations, {len(lists)} paginated)")
+    OUT.write_text(header(body, re.findall(r'^    "(\w+)",', types, re.M)) + body.rstrip() + "\n", encoding="utf-8")
+    API_MD.write_text(api_md(ops), encoding="utf-8")
+    print(f"wrote {OUT.name}, {TYPES_OUT.name} and {API_MD.name} ({len(ops)} operations, {len(lists)} paginated)")
 
 
 if __name__ == "__main__":
