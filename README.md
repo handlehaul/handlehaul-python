@@ -105,7 +105,7 @@ hh.tiktok.transcript(videos.data[0]["id"])
 
 [All methods](https://github.com/handlehaul/handlehaul-python/blob/main/api.md). For a route that is newer than your version, use `hh.get("/path", params)`.
 
-Accounts can be named by handle or id. On Instagram lists, a username we have to look up costs 1 extra credit, so store the `id` and send it next time. `meta["credits_charged"]` has the cost of every call. [Prices](https://handlehaul.com/pricing).
+Accounts can be named by handle or id. On Instagram and TikTok lists, a username we have to look up costs 1 extra credit, so store the `id` and send it next time. `meta["credits_charged"]` has the cost of every call. [Prices](https://handlehaul.com/pricing).
 
 ## Async
 
