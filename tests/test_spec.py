@@ -7,34 +7,73 @@ import json
 import pathlib
 import re
 import sys
-from typing import Any, Callable, Dict, List, Tuple
+from typing import Any, Callable, Dict, List, Set, Tuple
 
 import httpx
 import pytest
 import respx
 from conftest import BASE, empty_page
 
-from handlehaul import AsyncHandleHaul, HandleHaul
+import handlehaul
+from handlehaul import AsyncHandleHaul, HandleHaul, _platform_types, _types
 from handlehaul._errors import ErrorCode
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SPEC = json.loads((ROOT / "scripts" / "openapi.json").read_text())
 sys.path.insert(0, str(ROOT / "scripts"))
-from generate import ROUTES, in_sdk  # noqa: E402
+from generate import PLATFORMS, ROUTES  # noqa: E402
 
-# The SDK covers Instagram, TikTok and the root utilities (beta platforms are skipped by the generator).
 OPERATIONS: List[Tuple[str, str, Dict[str, Any]]] = [
-    (path, op["operationId"], op) for path, item in SPEC["paths"].items() if in_sdk(path) for op in item.values()
+    (path, op["operationId"], op) for path, item in SPEC["paths"].items() for op in item.values()
 ]
 
 
 def test_spec_snapshot_has_routes() -> None:
-    assert len(OPERATIONS) >= 63
+    assert len(OPERATIONS) >= 98
     assert SPEC["servers"][0]["url"] == BASE
 
 
 def test_every_operation_is_mapped() -> None:
     assert sorted(ROUTES) == sorted(op_id for _, op_id, _ in OPERATIONS)
+
+
+def test_every_platform_has_a_namespace() -> None:
+    in_spec = {path.split("/")[1] for path, _, _ in OPERATIONS} - {"account", "status"}
+    assert set(PLATFORMS) == in_spec
+    hh = HandleHaul(api_key="kd_test_x")
+    for name, (cls, _, _) in PLATFORMS.items():
+        assert type(getattr(hh, name)).__name__ == cls
+        assert cls in handlehaul.__all__ and "Async" + cls in handlehaul.__all__
+
+
+def _fields(schema: Dict[str, Any]) -> Set[str]:
+    if "$ref" in schema:
+        schema = SPEC["components"]["schemas"][schema["$ref"].rsplit("/", 1)[-1]]
+    names = set(schema.get("properties", {}))
+    for part in schema.get("allOf", []):
+        names |= _fields(part)
+    return names
+
+
+def test_types_have_every_field_in_the_spec() -> None:
+    missing = {}
+    checked = 0
+    for name, schema in SPEC["components"]["schemas"].items():
+        cls = getattr(_platform_types, name, None) or getattr(_types, name, None)
+        if not hasattr(cls, "__total__"):
+            continue
+        checked += 1
+        have = set(cls.__annotations__)
+        if _fields(schema) - have:
+            missing[name] = sorted(_fields(schema) - have)
+    assert missing == {}
+    assert checked > 50
+
+
+def test_api_md_lists_every_method() -> None:
+    doc = (ROOT / "api.md").read_text(encoding="utf-8")
+    for namespace, name in ROUTES.values():
+        assert f"`{namespace + '.' if namespace else ''}{name}(" in doc
 
 
 def test_error_codes_match_spec() -> None:

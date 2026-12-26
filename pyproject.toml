@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "handlehaul"
-version = "0.2.2"
-description = "Official Python client for the HandleHaul API, one API for public social media data. Typed Instagram and TikTok methods (profiles, followers and following, posts, reels, stories, comments, TikTok transcripts, search); YouTube, Reddit, X, Telegram, Bluesky, Pinterest, Threads, Twitch, Snapchat, Facebook, SoundCloud and Linktree (beta) via hh.get()."
+version = "0.3.0"
+description = "Official Python client for the HandleHaul API: public social media data as JSON. Typed sync and async methods for Instagram, TikTok, YouTube, Reddit, X, Telegram, Bluesky, Pinterest, Threads, Twitch, Snapchat, Facebook, SoundCloud and Linktree."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
@@ -87,6 +87,7 @@ include = [
   "examples",
   "scripts",
   "README.md",
+  "api.md",
   "CHANGELOG.md",
   "LICENSE",
   "AGENTS.md",

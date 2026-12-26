@@ -1,29 +1,28 @@
 # handlehaul (PyPI)
 
-> Official Python client for the HandleHaul API, one API for public social media data. Typed methods for Instagram profiles, followers and following, following search, posts, reels, long-form videos, stories, Add Yours, comments, likers, post insights, hashtags, places, audio, search and oEmbed; TikTok profiles, posts, followers, comments, transcripts, music, hashtags and search. YouTube, Reddit, X, Telegram, Bluesky, Pinterest, Threads, Twitch, Snapchat, Facebook, SoundCloud and Linktree are in beta and reachable with `hh.get()`. Sync (`HandleHaul`) and async (`AsyncHandleHaul`), httpx, Python 3.9+, fully typed.
+> Official Python client for the HandleHaul API: public social media data as JSON. Typed methods for Instagram, TikTok, YouTube, Reddit, X, Telegram, Bluesky, Pinterest, Threads, Twitch, Snapchat, Facebook, SoundCloud and Linktree. Sync (`HandleHaul`) and async (`AsyncHandleHaul`), httpx, Python 3.9+.
 
-Install: `pip install handlehaul`. Auth: API key in the `HANDLEHAUL_API_KEY` environment variable (server-side only). `hh_test_` keys return sample data and are free.
+Install: `pip install handlehaul`. Auth: API key in the `HANDLEHAUL_API_KEY` environment variable, on the server only. `hh_test_` keys return sample data and cost nothing.
 
 ```python
 from handlehaul import HandleHaul
 hh = HandleHaul()
-page = hh.instagram.following("natgeo")  # about 200 a page; no order promised
+profile = hh.instagram.profile("natgeo").data
+transcript = hh.youtube.transcript("dQw4w9WgXcQ").data
 for user in hh.instagram.followers.iterate("natgeo", limit=100):
     print(user["username"])
-videos = hh.tiktok.posts("tiktok").data
 ```
-
-New in 0.2.0: `hh.instagram.search_following(user, q=)`, `post_likers_all(post)` (up to about 100 likers in one call; `meta["truncated"]` says when it is partial), `search_posts(q)`, `embed(url)`, `longform(user)`, `post_insights(post)`, `add_yours_template(template)`, `add_yours_participants(template)`, `add_yours_stories(template, user_ids="1,2")`, and `related(user, with_posts=True)`.
 
 ## Docs
 
-- [README](https://github.com/handlehaul/handlehaul-python#readme): install, quickstart, Instagram, TikTok, async, pagination, errors, all methods
+- [All methods](https://github.com/handlehaul/handlehaul-python/blob/main/api.md)
+- [README](https://github.com/handlehaul/handlehaul-python#readme): errors, retries, paging, async
 - [AGENTS.md](https://github.com/handlehaul/handlehaul-python/blob/main/AGENTS.md): rules for coding agents
 - [HandleHaul API docs](https://api.handlehaul.com/docs)
 - [OpenAPI 3.1](https://api.handlehaul.com/openapi.json)
 - [All API docs as one file](https://api.handlehaul.com/llms-full.txt)
 - [Errors](https://api.handlehaul.com/docs/errors.md)
-- [Pricing](https://handlehaul.com/pricing): 1 credit per successful call (+1 when a username must be looked up on a user list); failed calls are free. Plans, or pay as you go from $20
+- [Pricing](https://handlehaul.com/pricing)
 - [MCP server](https://api.handlehaul.com/docs/mcp)
 
 ## Examples

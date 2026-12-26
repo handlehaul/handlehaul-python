@@ -341,6 +341,35 @@ def test_iterate_stops_when_has_more_is_false() -> None:
 
 
 @respx.mock
+def test_paging_stops_on_a_repeated_cursor_and_exposes_truncated() -> None:
+    body = {"data": [{"id": "1"}], "pagination": {"next_cursor": "c2", "has_more": True}, "meta": meta(truncated=True)}
+    route = respx.get(f"{BASE}/instagram/users/natgeo/followers").mock(return_value=httpx.Response(200, json=body))
+    pages = list(HandleHaul(api_key="kd_live_x").instagram.followers.pages("natgeo"))
+    assert route.call_count == 2
+    assert [p.truncated for p in pages] == [True, True]
+
+
+@respx.mock
+async def test_async_paging_stops_on_a_repeated_cursor() -> None:
+    body = {"data": [{"id": "1"}], "pagination": {"next_cursor": "c2", "has_more": True}, "meta": meta()}
+    route = respx.get(f"{BASE}/bluesky/users/nasa/followers").mock(return_value=httpx.Response(200, json=body))
+    async with AsyncHandleHaul(api_key="kd_live_x") as hh:
+        pages = [p async for p in hh.bluesky.followers.pages("nasa")]
+    assert route.call_count == 2
+    assert pages[0].truncated is False
+
+
+@respx.mock
+def test_two_part_paths_and_reddit_limit() -> None:
+    hh = HandleHaul(api_key="kd_live_x")
+    route = respx.get(url__startswith=BASE).mock(return_value=httpx.Response(200, json=empty_page()))
+    hh.youtube.comment_replies("c1", video="v1", cursor="n1")
+    assert str(route.calls.last.request.url) == f"{BASE}/youtube/videos/v1/comments/c1/replies?cursor=n1"
+    hh.reddit.post_comments("p1", subreddit="python", limit=50)
+    assert str(route.calls.last.request.url) == f"{BASE}/reddit/subreddits/python/posts/p1/comments?limit=50"
+
+
+@respx.mock
 def test_iterate_limit_zero_makes_no_call() -> None:
     route = respx.get(f"{BASE}/instagram/users/natgeo/followers").mock(
         return_value=httpx.Response(200, json=page(1, 5, None))
@@ -445,6 +474,71 @@ def test_non_json_error_body() -> None:
     with pytest.raises(InvalidRequestError) as exc:
         HandleHaul(api_key="kd_live_x").instagram.profile("natgeo")
     assert exc.value.code == "invalid_request"
+
+
+@pytest.mark.parametrize(
+    "status,code", [(502, "upstream_unavailable"), (503, "service_busy"), (504, "upstream_timeout")]
+)
+@respx.mock
+def test_html_5xx_is_a_clear_server_error(status: int, code: str) -> None:
+    respx.get(f"{BASE}/reddit/users/spez").mock(return_value=httpx.Response(status, text="<html>Bad gateway</html>"))
+    with pytest.raises(ServerError) as exc:
+        HandleHaul(api_key="kd_live_x", max_retries=0).reddit.profile("spez")
+    assert (exc.value.status, exc.value.code) == (status, code)
+    assert f"HTTP {status}" in exc.value.message
+    assert "<html>" not in exc.value.message
+
+
+@respx.mock
+def test_new_error_fields_pass_through() -> None:
+    body = error_body("invalid_request", "sort must be one of: top, newest.")
+    body["error"].update(
+        doc_url="https://api.handlehaul.com/docs/errors#invalid_request",
+        retryable=False,
+        param="sort",
+        allowed=["top", "newest"],
+    )
+    respx.get(f"{BASE}/youtube/videos/v1/comments").mock(return_value=httpx.Response(400, json=body))
+    with pytest.raises(InvalidRequestError) as exc:
+        HandleHaul(api_key="kd_live_x").youtube.video_comments("v1")
+    err = exc.value
+    assert err.doc_url == "https://api.handlehaul.com/docs/errors#invalid_request"
+    assert (err.retryable, err.param, err.allowed) == (False, "sort", ["top", "newest"])
+
+
+@respx.mock
+def test_new_error_fields_are_none_when_not_sent() -> None:
+    respx.get(f"{BASE}/x/users/jack").mock(return_value=httpx.Response(400, json=error_body("invalid_request")))
+    with pytest.raises(InvalidRequestError) as exc:
+        HandleHaul(api_key="kd_live_x").x.profile("jack")
+    err = exc.value
+    assert (err.doc_url, err.retryable, err.param, err.allowed) == (None, None, None, None)
+
+
+@pytest.mark.parametrize(
+    "status,code,retryable",
+    [(404, "user_not_found", True), (408, "invalid_request", True), (503, "service_busy", False)],
+)
+@respx.mock
+def test_never_retries_other_4xx_and_respects_retryable_false(status: int, code: str, retryable: bool) -> None:
+    body = error_body(code)
+    body["error"]["retryable"] = retryable
+    route = respx.get(f"{BASE}/tiktok/users/nasa").mock(return_value=httpx.Response(status, json=body))
+    with pytest.raises(HandleHaulError):
+        HandleHaul(api_key="kd_live_x").tiktok.profile("nasa")
+    assert route.call_count == 1
+
+
+@respx.mock
+def test_non_finite_retry_after_is_ignored(no_sleep: List[float]) -> None:
+    respx.get(f"{BASE}/tiktok/users/nasa").mock(
+        side_effect=[
+            httpx.Response(429, json=error_body("rate_limited"), headers={"Retry-After": "nan"}),
+            httpx.Response(200, json={"data": {}, "meta": meta()}),
+        ]
+    )
+    HandleHaul(api_key="kd_live_x").tiktok.profile("nasa")
+    assert 0 < no_sleep[0] <= 1
 
 
 @respx.mock
