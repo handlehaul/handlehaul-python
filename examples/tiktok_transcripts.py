@@ -2,7 +2,7 @@
 
     HANDLEHAUL_API_KEY=hh_test_... python examples/tiktok_transcripts.py tiktok 5
 
-Fetches the newest posts (newest first), then the caption-based transcript of each
+Fetches the account's posts (newest first, after any pinned ones), then the caption-based transcript of each
 video. 1 credit per page of posts and 1 credit per transcript.
 """
 

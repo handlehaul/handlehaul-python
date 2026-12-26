@@ -25,5 +25,4 @@ for user in page.data[:20]:
     name = f" ({user['full_name']})" if user["full_name"] else ""
     print(f"{user['position']:>3}. @{user['username']}{name}")
 
-cached = " (cached)" if page.meta["cached"] else ""
-print(f"\nCost: {page.meta['credits_charged']} credits{cached}, {page.meta['credits_remaining']} left.")
+print(f"\nCost: {page.meta['credits_charged']} credits, {page.meta['credits_remaining']} left.")

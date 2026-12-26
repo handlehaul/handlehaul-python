@@ -23,10 +23,16 @@ hh = HandleHaul()
 user_id = hh.instagram.profile(username).data["id"]
 
 # id -> username (ids never change)
-now = {u["id"]: u["username"] for u in hh.instagram.followers.iterate(user_id, limit=MAX)}
+now = {}
+truncated = False
+for page in hh.instagram.followers.pages(user_id, limit=MAX):
+    now.update({u["id"]: u["username"] for u in page.data})
+    truncated = truncated or page.truncated
 if len(now) >= MAX:
     # A partial list cannot tell a new follower from an older one we did not read.
     sys.exit(f"@{username} has more than {MAX} followers: raise MAX to compare the whole list.")
+if truncated:
+    sys.exit(f"The list of @{username} ended early (meta.truncated), so there is nothing to compare. Try again later.")
 
 known = set()
 
