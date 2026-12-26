@@ -2,6 +2,10 @@
 
 All notable changes to this package are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- Pricing notes updated: a page of Instagram followers or following costs 2 credits. Accounts that paid before December 26, 2026 keep 1.
+
 ## 0.3.0 (2026-12-26)
 
 Typed methods for all 14 platforms. Nothing was removed or renamed.

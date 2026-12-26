@@ -2,7 +2,7 @@
 
     HANDLEHAUL_API_KEY=hh_test_... python examples/export_following_csv.py natgeo 1000
 
-About 200 accounts a page, 1 credit a page.
+About 200 accounts a page, 2 credits a page.
 """
 
 import csv

@@ -123,7 +123,7 @@ __all__ = [
 
 
 class InstagramFollowersMethod(SyncListMethod[FollowItem]):
-    """Followers of an account. Up to 25 accounts a page. 1 credit a page. The list can end long before the profile's
+    """Followers of an account. Up to 25 accounts a page. 2 credits a page. The list can end long before the profile's
     follower count: check ``page.truncated``, and read the total from ``counts["followers"]`` on the profile.
 
     Call it for one page, or walk every page::
@@ -143,7 +143,7 @@ class InstagramFollowersMethod(SyncListMethod[FollowItem]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[FollowItem]:
-        """Followers of an account. Up to 25 accounts a page. 1 credit a page. The list can end long before the profile's
+        """Followers of an account. Up to 25 accounts a page. 2 credits a page. The list can end long before the profile's
         follower count: check ``page.truncated``, and read the total from ``counts["followers"]`` on the profile.
 
         Args:
@@ -246,7 +246,7 @@ class InstagramFollowersMethod(SyncListMethod[FollowItem]):
 
 
 class InstagramFollowingMethod(SyncListMethod[FollowItem]):
-    """Accounts an account follows. Up to about 200 accounts a page. 1 credit a page.
+    """Accounts an account follows. Up to about 200 accounts a page. 2 credits a page.
 
     Call it for one page, or walk every page::
 
@@ -265,7 +265,7 @@ class InstagramFollowingMethod(SyncListMethod[FollowItem]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[FollowItem]:
-        """Accounts an account follows. Up to about 200 accounts a page. 1 credit a page.
+        """Accounts an account follows. Up to about 200 accounts a page. 2 credits a page.
 
         Args:
             user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write
@@ -4626,7 +4626,7 @@ class TwitchChannelVideosMethod(SyncListMethod[TwitchVideo]):
 
 
 class AsyncInstagramFollowersMethod(AsyncListMethod[FollowItem]):
-    """Followers of an account. Up to 25 accounts a page. 1 credit a page. The list can end long before the profile's
+    """Followers of an account. Up to 25 accounts a page. 2 credits a page. The list can end long before the profile's
     follower count: check ``page.truncated``, and read the total from ``counts["followers"]`` on the profile.
 
     Call it for one page, or walk every page::
@@ -4646,7 +4646,7 @@ class AsyncInstagramFollowersMethod(AsyncListMethod[FollowItem]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[FollowItem]:
-        """Followers of an account. Up to 25 accounts a page. 1 credit a page. The list can end long before the profile's
+        """Followers of an account. Up to 25 accounts a page. 2 credits a page. The list can end long before the profile's
         follower count: check ``page.truncated``, and read the total from ``counts["followers"]`` on the profile.
 
         Args:
@@ -4749,7 +4749,7 @@ class AsyncInstagramFollowersMethod(AsyncListMethod[FollowItem]):
 
 
 class AsyncInstagramFollowingMethod(AsyncListMethod[FollowItem]):
-    """Accounts an account follows. Up to about 200 accounts a page. 1 credit a page.
+    """Accounts an account follows. Up to about 200 accounts a page. 2 credits a page.
 
     Call it for one page, or walk every page::
 
@@ -4768,7 +4768,7 @@ class AsyncInstagramFollowingMethod(AsyncListMethod[FollowItem]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[FollowItem]:
-        """Accounts an account follows. Up to about 200 accounts a page. 1 credit a page.
+        """Accounts an account follows. Up to about 200 accounts a page. 2 credits a page.
 
         Args:
             user: Numeric user id (skips the lookup credit) or Instagram username. All digits = an id; write

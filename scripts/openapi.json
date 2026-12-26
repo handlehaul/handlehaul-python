@@ -4,7 +4,7 @@
     "title": "HandleHaul API",
     "version": "1.0.0",
     "summary": "Public Instagram and TikTok data: profiles, followers and following, posts, reels, stories, comments, hashtags, TikTok videos, transcripts and sounds, plus YouTube, Reddit, X, Telegram, Bluesky, Pinterest, Threads, Twitch, Snapchat, Facebook, SoundCloud and Linktree in beta.",
-    "description": "Public accounts only. Follow lists do not promise an order: compare rows by id. For newest-first access, write to support@handlehaul.com. Instagram does not share follow dates, and a list page can occasionally be one row short: never treat a row missing from one call as an unfollow. 1 credit per successful call, a following page included; failed calls and 429s are free; meta.credits_charged on every response. Acceptable use: https://handlehaul.com/legal/acceptable-use",
+    "description": "Public accounts only. Follow lists do not promise an order: compare rows by id. For newest-first access, write to support@handlehaul.com. Instagram does not share follow dates, and a list page can occasionally be one row short: never treat a row missing from one call as an unfollow. 1 credit per successful call (2 for an Instagram followers or following page; accounts that paid before December 26, 2026 keep 1); failed calls and 429s are free; meta.credits_charged on every response. Acceptable use: https://handlehaul.com/legal/acceptable-use",
     "contact": {
       "name": "HandleHaul API",
       "email": "support@handlehaul.com",
@@ -149,7 +149,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -199,7 +199,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -209,7 +209,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -238,28 +238,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -293,7 +273,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -343,7 +323,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -353,7 +333,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -382,28 +362,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -454,7 +414,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -504,7 +464,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -514,7 +474,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -543,28 +503,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -583,7 +523,7 @@
         ],
         "operationId": "listFollowers",
         "summary": "Followers of an account",
-        "description": "Up to 25 accounts a page. 1 credit a page.",
+        "description": "Up to 25 accounts a page. 2 credits a page.",
         "parameters": [
           {
             "name": "user",
@@ -625,7 +565,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -682,7 +622,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -692,7 +632,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -721,28 +661,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -761,7 +681,7 @@
         ],
         "operationId": "listFollowing",
         "summary": "Accounts an account follows",
-        "description": "Up to about 200 accounts a page. 1 credit a page.",
+        "description": "Up to about 200 accounts a page. 2 credits a page.",
         "parameters": [
           {
             "name": "user",
@@ -803,7 +723,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -860,7 +780,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -870,7 +790,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -899,28 +819,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -981,7 +881,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -1038,7 +938,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -1048,7 +948,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -1077,28 +977,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1143,7 +1023,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -1200,7 +1080,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -1210,7 +1090,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -1239,28 +1119,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1330,7 +1190,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -1387,7 +1247,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -1397,7 +1257,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -1426,28 +1286,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1504,7 +1344,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -1561,7 +1401,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -1571,7 +1411,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -1600,28 +1440,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1678,7 +1498,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -1735,7 +1555,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -1745,7 +1565,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -1774,28 +1594,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1852,7 +1652,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -1909,7 +1709,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -1919,7 +1719,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -1948,28 +1748,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2026,7 +1806,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -2083,7 +1863,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -2093,7 +1873,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -2122,28 +1902,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2190,7 +1950,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -2240,7 +2000,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -2250,7 +2010,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -2279,28 +2039,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2366,7 +2106,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -2431,7 +2171,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -2441,7 +2181,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -2470,28 +2210,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2525,7 +2245,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -2578,7 +2298,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -2588,7 +2308,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -2617,28 +2337,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2672,7 +2372,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -2722,7 +2422,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -2732,7 +2432,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -2761,28 +2461,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2840,7 +2520,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -2897,7 +2577,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -2907,7 +2587,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -2936,28 +2616,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3001,7 +2661,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -3058,7 +2718,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -3068,7 +2728,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -3097,28 +2757,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3171,7 +2811,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -3228,7 +2868,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -3238,7 +2878,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -3267,28 +2907,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3332,7 +2952,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -3389,7 +3009,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -3399,7 +3019,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -3428,28 +3048,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3483,7 +3083,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -3533,7 +3133,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -3543,7 +3143,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -3572,28 +3172,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3637,7 +3217,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -3694,7 +3274,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -3704,7 +3284,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -3733,28 +3313,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3799,7 +3359,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -3856,7 +3416,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -3866,7 +3426,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -3895,28 +3455,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3983,7 +3523,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -4040,7 +3580,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -4050,7 +3590,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -4079,28 +3619,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4145,7 +3665,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -4202,7 +3722,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -4212,7 +3732,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -4241,28 +3761,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4296,7 +3796,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -4346,7 +3846,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -4356,7 +3856,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -4385,28 +3885,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4450,7 +3930,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -4507,7 +3987,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -4517,7 +3997,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -4546,28 +4026,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4601,7 +4061,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -4651,7 +4111,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -4661,7 +4121,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -4690,28 +4150,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4768,7 +4208,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -4825,7 +4265,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -4835,7 +4275,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -4864,28 +4304,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4920,7 +4340,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -4977,7 +4397,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -4987,7 +4407,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -5016,28 +4436,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5071,7 +4471,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -5121,7 +4521,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -5131,7 +4531,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -5160,28 +4560,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5225,7 +4605,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -5282,7 +4662,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -5292,7 +4672,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -5321,28 +4701,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5409,7 +4769,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -5466,7 +4826,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -5476,7 +4836,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -5505,28 +4865,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5570,7 +4910,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -5627,7 +4967,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -5637,7 +4977,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -5666,28 +5006,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5732,7 +5052,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -5789,7 +5109,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -5799,7 +5119,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -5828,28 +5148,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5884,7 +5184,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -5934,7 +5234,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -5944,7 +5244,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -5973,28 +5273,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6051,7 +5331,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -6108,7 +5388,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -6118,7 +5398,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -6147,28 +5427,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6202,7 +5462,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -6252,7 +5512,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -6262,7 +5522,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -6291,28 +5551,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6346,7 +5586,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -6396,7 +5636,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -6406,7 +5646,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -6435,28 +5675,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6500,7 +5720,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -6557,7 +5777,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -6567,7 +5787,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -6596,28 +5816,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6670,7 +5870,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -6727,7 +5927,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -6737,7 +5937,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -6766,28 +5966,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6821,7 +6001,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -6880,7 +6060,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -6890,7 +6070,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -6919,28 +6099,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6984,7 +6144,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -7050,7 +6210,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -7060,7 +6220,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -7089,28 +6249,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7154,7 +6294,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -7220,7 +6360,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -7230,7 +6370,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -7259,28 +6399,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7324,7 +6444,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -7390,7 +6510,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -7400,7 +6520,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -7429,28 +6549,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7494,7 +6594,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -7560,7 +6660,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -7570,7 +6670,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -7599,28 +6699,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7664,7 +6744,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -7730,7 +6810,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -7740,7 +6820,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -7769,28 +6849,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7834,7 +6894,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -7900,7 +6960,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -7910,7 +6970,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -7939,28 +6999,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8004,7 +7044,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -8070,7 +7110,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -8080,7 +7120,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -8109,28 +7149,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8164,7 +7184,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -8230,7 +7250,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -8240,7 +7260,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -8269,28 +7289,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8324,7 +7324,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -8383,7 +7383,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -8393,7 +7393,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -8422,28 +7422,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8487,7 +7467,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -8553,7 +7533,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -8563,7 +7543,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -8592,28 +7572,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8656,7 +7616,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -8706,7 +7666,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -8716,7 +7676,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -8745,28 +7705,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8819,7 +7759,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -8885,7 +7825,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -8895,7 +7835,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -8924,28 +7864,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8979,7 +7899,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -9038,7 +7958,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -9048,7 +7968,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -9077,28 +7997,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9142,7 +8042,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -9208,7 +8108,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -9218,7 +8118,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -9247,28 +8147,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9302,7 +8182,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -9361,7 +8241,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -9371,7 +8251,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -9400,28 +8280,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9465,7 +8325,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -9531,7 +8391,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -9541,7 +8401,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -9570,28 +8430,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9663,7 +8503,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -9729,7 +8569,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -9739,7 +8579,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -9768,28 +8608,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9842,7 +8662,7 @@
             "name": "fresh",
             "in": "query",
             "required": false,
-            "description": "true skips the cache.",
+            "description": "true asks for a new lookup instead of a recent answer.",
             "schema": {
               "type": "boolean"
             }
@@ -9892,7 +8712,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -9902,7 +8722,7 @@
             }
           },
           "403": {
-            "description": "Private account, an item Instagram only shows in some countries (geo_restricted), a YouTube video only signed-in viewers can play (video_unavailable), or account suspended",
+            "description": "Private account, or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -9931,28 +8751,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10053,7 +8853,41 @@
         "security": [],
         "responses": {
           "200": {
-            "description": "Status"
+            "description": "Status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "sources"
+                      ],
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "ok",
+                            "degraded"
+                          ]
+                        },
+                        "sources": {
+                          "type": "array",
+                          "items": {},
+                          "maxItems": 0,
+                          "description": "Always empty. Kept for older clients."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -10170,7 +9004,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -10180,7 +9014,7 @@
             }
           },
           "403": {
-            "description": "Private account, or account suspended",
+            "description": "Private account, a video only signed-in viewers can play (video_unavailable), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -10209,28 +9043,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10335,7 +9149,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -10345,7 +9159,7 @@
             }
           },
           "403": {
-            "description": "Private account, or account suspended",
+            "description": "Private account, a video only signed-in viewers can play (video_unavailable), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -10374,28 +9188,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10487,7 +9281,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -10497,7 +9291,7 @@
             }
           },
           "403": {
-            "description": "Private account, or account suspended",
+            "description": "Private account, a video only signed-in viewers can play (video_unavailable), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -10526,28 +9320,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10632,7 +9406,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -10642,7 +9416,7 @@
             }
           },
           "403": {
-            "description": "Private account, or account suspended",
+            "description": "Private account, a video only signed-in viewers can play (video_unavailable), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -10671,28 +9445,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10807,7 +9561,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -10817,7 +9571,7 @@
             }
           },
           "403": {
-            "description": "Private account, or account suspended",
+            "description": "Private account, a video only signed-in viewers can play (video_unavailable), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -10846,28 +9600,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10978,7 +9712,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -10988,7 +9722,7 @@
             }
           },
           "403": {
-            "description": "Private account, or account suspended",
+            "description": "Private account, a video only signed-in viewers can play (video_unavailable), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -11017,28 +9751,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11133,7 +9847,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -11143,7 +9857,7 @@
             }
           },
           "403": {
-            "description": "Private account, or account suspended",
+            "description": "Private account, a video only signed-in viewers can play (video_unavailable), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -11172,28 +9886,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11311,7 +10005,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -11321,7 +10015,7 @@
             }
           },
           "403": {
-            "description": "Private account, or account suspended",
+            "description": "Private account, a video only signed-in viewers can play (video_unavailable), or account suspended",
             "content": {
               "application/json": {
                 "schema": {
@@ -11350,28 +10044,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11456,7 +10130,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -11495,28 +10169,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11652,7 +10306,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -11691,28 +10345,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11825,7 +10459,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -11864,28 +10498,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11970,7 +10584,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -12009,28 +10623,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12136,7 +10730,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -12175,28 +10769,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12283,7 +10857,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -12322,28 +10896,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12447,7 +11001,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -12486,28 +11040,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12594,7 +11128,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -12633,28 +11167,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12758,7 +11272,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -12797,28 +11311,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12905,7 +11399,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -12944,28 +11438,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13069,7 +11543,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -13108,28 +11582,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13233,7 +11687,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -13272,28 +11726,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13380,7 +11814,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -13419,28 +11853,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13544,7 +11958,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -13583,28 +11997,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13691,7 +12085,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -13730,28 +12124,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13845,7 +12219,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -13884,28 +12258,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13992,7 +12346,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -14031,28 +12385,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14146,7 +12480,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -14185,28 +12519,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14300,7 +12614,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -14339,28 +12653,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14447,7 +12741,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -14486,28 +12780,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14638,7 +12912,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -14677,28 +12951,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14785,7 +13039,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -14824,28 +13078,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14932,7 +13166,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -14971,28 +13205,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -15079,7 +13293,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -15118,28 +13332,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -15233,7 +13427,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -15272,28 +13466,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -15380,7 +13554,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -15419,28 +13593,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -15527,7 +13681,7 @@
             }
           },
           "402": {
-            "description": "Not enough credits",
+            "description": "Out of credits (insufficient_credits), or past the free pages of a list (promo_limit)",
             "content": {
               "application/json": {
                 "schema": {
@@ -15566,28 +13720,8 @@
               }
             }
           },
-          "502": {
-            "description": "Instagram data temporarily unavailable (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "At capacity (free)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "504": {
-            "description": "Timed out (free)",
+            "description": "Temporarily unavailable (free): upstream_unavailable, upstream_timeout or service_busy. Retry after the Retry-After delay.",
             "content": {
               "application/json": {
                 "schema": {
@@ -16279,7 +14413,7 @@
               "position": {
                 "type": "integer",
                 "minimum": 1,
-                "description": "1 = most recent, counting across pages."
+                "description": "Place in the list as returned, counting across pages. 1 is the most recent only when meta.order is \"newest_first\"."
               },
               "latest_reel_media": {
                 "type": [
@@ -16842,7 +14976,7 @@
           },
           "credits_charged": {
             "type": "number",
-            "description": "What this call cost: 1 credit, a following page included, 0 for sandbox keys and errors."
+            "description": "What this call cost: 1 credit (2 for an Instagram followers or following page; accounts that paid before December 26, 2026 keep 1), 0 for sandbox keys and errors."
           },
           "credits_remaining": {
             "type": "number"
@@ -16854,6 +14988,10 @@
           "sandbox": {
             "type": "boolean",
             "description": "Present on hh_test_ keys: sample data."
+          },
+          "warning": {
+            "type": "string",
+            "description": "A sentence for a person to read, when something about this answer needs attention (a list that ended early, a live key sent from a browser)."
           }
         }
       },
@@ -16871,7 +15009,7 @@
                   "newest_first",
                   "unspecified"
                 ],
-                "description": "Follow lists only."
+                "description": "Follow lists only. \"newest_first\" when this page is known to be newest first, \"unspecified\" when it is not. No order is promised."
               },
               "list_hidden": {
                 "type": "boolean",
@@ -16887,7 +15025,7 @@
                   "boolean",
                   "null"
                 ],
-                "description": "likers/all only: true when Instagram returned part of the likers, false when the list is complete, null when the like count is hidden on the post."
+                "description": "Follow lists: true when the list ended far below the count on the profile. Left out when that is not known, so a missing field does not mean the list is complete. likers/all only: true when Instagram returned part of the likers, false when the list is complete, null when the like count is hidden on the post."
               },
               "like_count": {
                 "type": [
@@ -16909,9 +15047,10 @@
               "payg",
               "starter",
               "growth",
-              "pro"
+              "pro",
+              "business"
             ],
-            "description": "\"payg\" without a plan, otherwise the monthly plan: starter (27,000 credits a month), growth (135,000 credits a month), pro (330,000 credits a month). credits.plan_allowance = plan credits left, rollover included; plan credits are spent before prepaid credits."
+            "description": "\"payg\" without a plan, otherwise the monthly plan: starter (27,000 credits a month), growth (135,000 credits a month), pro (330,000 credits a month), business (750,000 credits a month). credits.plan_allowance = plan credits left, rollover included; plan credits are spent before prepaid credits."
           },
           "credits": {
             "type": "object",
@@ -16994,7 +15133,9 @@
             "required": [
               "code",
               "message",
-              "request_id"
+              "request_id",
+              "doc_url",
+              "retryable"
             ],
             "properties": {
               "code": {
@@ -17036,7 +15177,8 @@
                 ]
               },
               "message": {
-                "type": "string"
+                "type": "string",
+                "description": "What happened and what to do. The wording can change: branch on code."
               },
               "request_id": {
                 "type": [
@@ -17048,7 +15190,28 @@
                 "type": "string"
               },
               "details": {
-                "type": "object"
+                "type": "object",
+                "description": "On 402: buy_url (where to add credits) and free_call_limits."
+              },
+              "doc_url": {
+                "type": "string",
+                "format": "uri",
+                "description": "The docs entry for this code."
+              },
+              "retryable": {
+                "type": "boolean",
+                "description": "True when the same request can work later (wait for Retry-After). False when something has to change first."
+              },
+              "param": {
+                "type": "string",
+                "description": "On 400: the parameter that is wrong, when one is."
+              },
+              "allowed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "On 400: the values param takes. For an unknown parameter, the parameters this endpoint takes."
               }
             }
           }
