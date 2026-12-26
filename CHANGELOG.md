@@ -2,7 +2,7 @@
 
 All notable changes to this package are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
-## 0.3.0 (unreleased)
+## 0.3.0 (2026-12-26)
 
 Typed methods for all 14 platforms. Nothing was removed or renamed.
 
