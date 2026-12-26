@@ -5,7 +5,7 @@
 Instagram does not share follow dates, so we save the follower ids to a file and
 compare on the next run (run it on a schedule, e.g. daily with cron).
 The list does not promise an order, so this reads the whole list each time:
-1 credit per 25 followers.
+2 credits per 25 followers.
 """
 
 import json
@@ -16,7 +16,7 @@ from handlehaul import HandleHaul
 
 username = sys.argv[1] if len(sys.argv) > 1 else "natgeo"
 snapshot = pathlib.Path(f"{username}-follower-ids.json")
-MAX = 5000  # stop here (200 credits). Raise it for larger accounts.
+MAX = 5000  # stop here (400 credits). Raise it for larger accounts.
 hh = HandleHaul()
 
 # Look the account up once and use its numeric id: ids skip the handle lookup credit.

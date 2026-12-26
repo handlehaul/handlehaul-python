@@ -21,7 +21,7 @@ hh = HandleHaul()  # reads the HANDLEHAUL_API_KEY environment variable
 
 1. The API key is a server-side secret. Read it from `HANDLEHAUL_API_KEY`. Never put it in client-side code, the repository, notebooks you share, or logs.
 2. Do not build an open proxy. Expose only the endpoints the app needs and check Instagram usernames with `^[A-Za-z0-9._]{1,30}$`.
-3. A successful call costs 1 credit, and each page of a list is a call. Fetch only the pages you need (`iterate(..., limit=N)`) and store results the app reads again.
+3. A successful call costs 1 credit, 2 for a page of Instagram followers or following, and each page of a list is a call. Fetch only the pages you need (`iterate(..., limit=N)`) and store results the app reads again.
 4. `hh_test_` keys return sample data and cost nothing. `hh_live_` keys return real data. The same code works with both. Never hard-code sample data.
 5. Store the `id` from profiles and list rows and send it next time. On Instagram and TikTok lists, a username that has to be looked up costs 1 extra credit.
 6. In async code, use `AsyncHandleHaul` and create it once (app lifespan), not per request.
