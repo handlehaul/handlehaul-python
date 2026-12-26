@@ -168,7 +168,8 @@ class _BaseClient:
             return None
         if isinstance(err, (HandleHaulConnectionError, HandleHaulTimeoutError)):
             return backoff(attempt)
-        if err.status not in RETRYABLE_STATUS or err.code in NO_RETRY_CODES:
+        # 4xx other than 429 is never retried, whatever the body says.
+        if err.status not in RETRYABLE_STATUS or err.code in NO_RETRY_CODES or err.retryable is False:
             return None
         if err.retry_after is not None:
             if err.retry_after > self.max_retry_after:
@@ -346,7 +347,8 @@ class SyncListMethod(Generic[T]):
             pages += 1
             rows += len(page.data)
             yield page
-            if not page.has_more:
+            # A cursor that points at the page we just read would loop (and bill) forever.
+            if not page.has_more or page.next_cursor == cursor:
                 return
             cursor = page.next_cursor
 
@@ -389,7 +391,8 @@ class AsyncListMethod(Generic[T]):
             pages += 1
             rows += len(page.data)
             yield page
-            if not page.has_more:
+            # A cursor that points at the page we just read would loop (and bill) forever.
+            if not page.has_more or page.next_cursor == cursor:
                 return
             cursor = page.next_cursor
 

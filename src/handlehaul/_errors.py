@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import email.utils
+import math
 import time
-from typing import Any, Dict, Literal, Mapping, Optional, Type
+from typing import Any, Dict, List, Literal, Mapping, Optional, Type
 
 __all__ = [
     "ErrorCode",
@@ -46,7 +47,12 @@ ErrorCode = Literal[
     "invalid_request",
     "invalid_cursor",
     "user_not_found",
+    "post_not_found",
+    "item_not_found",
+    "transcript_not_found",
     "private_account",
+    "video_unavailable",
+    "geo_restricted",
     "order_unavailable",
     "upstream_unavailable",
     "upstream_timeout",
@@ -66,7 +72,8 @@ class HandleHaulError(Exception):
 
     ``status`` is the HTTP status (0 when no answer arrived), ``code`` the stable
     ``error.code`` from the API (see :data:`ErrorCode`), ``request_id`` the id to quote
-    to support. Failed calls are never charged.
+    to support. ``doc_url``, ``retryable``, ``param`` and ``allowed`` are None when the API
+    did not send them. Failed calls are free.
     """
 
     def __init__(
@@ -80,6 +87,10 @@ class HandleHaulError(Exception):
         docs: Optional[str] = None,
         retry_after: Optional[float] = None,
         headers: Optional[Mapping[str, str]] = None,
+        doc_url: Optional[str] = None,
+        retryable: Optional[bool] = None,
+        param: Optional[str] = None,
+        allowed: Optional[List[str]] = None,
     ) -> None:
         super().__init__(message)
         self.message = message
@@ -91,6 +102,14 @@ class HandleHaulError(Exception):
         #: Seconds from the Retry-After header, when the API sent one.
         self.retry_after = retry_after
         self.headers = headers
+        #: The docs entry for this ``code``.
+        self.doc_url = doc_url
+        #: True when the same request can work later, False when something has to change first.
+        self.retryable = retryable
+        #: On a 400: the parameter that is wrong.
+        self.param = param
+        #: On a 400: the values ``param`` takes, when that is a closed list.
+        self.allowed = allowed
 
     def __repr__(self) -> str:
         return (
@@ -112,7 +131,7 @@ class InsufficientCreditsError(HandleHaulError):
 
 
 class PermissionDeniedError(HandleHaulError):
-    """403: private account, account suspended or in review, IP not allowed, purchase locked."""
+    """403: private account, video or post that is not public everywhere, account on hold or suspended, IP not allowed."""
 
 
 class PrivateAccountError(PermissionDeniedError):
@@ -120,7 +139,7 @@ class PrivateAccountError(PermissionDeniedError):
 
 
 class NotFoundError(HandleHaulError):
-    """404: no such account or object."""
+    """404: the account, post, item or transcript is not there."""
 
 
 class UserNotFoundError(NotFoundError):
@@ -128,15 +147,15 @@ class UserNotFoundError(NotFoundError):
 
 
 class RateLimitError(HandleHaulError):
-    """429: rate, concurrency or monthly key cap reached. Never charged."""
+    """429: rate, concurrency or monthly key cap reached. Free."""
 
 
 class ServerError(HandleHaulError):
-    """5xx: temporarily unavailable, at capacity, or timed out. Not charged; safe to retry."""
+    """5xx: temporarily unavailable, at capacity, or timed out. Also raised when a 5xx has no JSON body. Free."""
 
 
 class OrderUnavailableError(ServerError):
-    """503 ``order_unavailable``: a newest-first list is not available right now (with ``strict_order=True``)."""
+    """503 ``order_unavailable``. The API no longer sends it; the class stays so that existing code keeps working."""
 
 
 class PlatformDisabledError(ServerError):
@@ -168,7 +187,8 @@ def parse_retry_after(value: Optional[str]) -> Optional[float]:
     if not value:
         return None
     try:
-        return max(0.0, float(value))
+        seconds = float(value)
+        return max(0.0, seconds) if math.isfinite(seconds) else None
     except ValueError:
         pass
     try:
@@ -178,6 +198,10 @@ def parse_retry_after(value: Optional[str]) -> Optional[float]:
     if parsed is None:
         return None
     return max(0.0, parsed.timestamp() - time.time())
+
+
+#: Codes for a 5xx that reached the client without our JSON body (a proxy or gateway answered).
+_GATEWAY_CODES = {502: "upstream_unavailable", 503: "service_busy", 504: "upstream_timeout"}
 
 
 def _class_for(status: int, code: str) -> Type[HandleHaulError]:
@@ -203,8 +227,11 @@ def _class_for(status: int, code: str) -> Type[HandleHaulError]:
 def error_from_response(status: int, body: Any, headers: Mapping[str, str]) -> HandleHaulError:
     err = body.get("error") if isinstance(body, dict) else None
     err = err if isinstance(err, dict) else {}
-    code = err.get("code") or ("internal_error" if status >= 500 else "invalid_request")
+    code = err.get("code") or _GATEWAY_CODES.get(status) or ("internal_error" if status >= 500 else "invalid_request")
     message = err.get("message") or f"HandleHaul API answered HTTP {status}"
+    if status >= 500 and not err.get("message"):
+        message += " without a JSON body. This is usually temporary: try again in a moment."
+    doc_url, retryable, param, allowed = (err.get(k) for k in ("doc_url", "retryable", "param", "allowed"))
     cls = _class_for(status, code)
     return cls(
         message,
@@ -215,4 +242,8 @@ def error_from_response(status: int, body: Any, headers: Mapping[str, str]) -> H
         docs=err.get("docs"),
         retry_after=parse_retry_after(headers.get("retry-after")),
         headers=headers,
+        doc_url=doc_url if isinstance(doc_url, str) else None,
+        retryable=retryable if isinstance(retryable, bool) else None,
+        param=param if isinstance(param, str) else None,
+        allowed=[str(v) for v in allowed] if isinstance(allowed, list) else None,
     )
